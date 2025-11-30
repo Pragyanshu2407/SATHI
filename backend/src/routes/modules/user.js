@@ -169,52 +169,34 @@ userRouter.get('/leaderboard', async (req, res) => {
   const users = await prisma.user.findMany({
     include: {
       _count: { select: { posts: true, followers: true } },
-      profile: true
+      profile: true,
+      platformStats: true
     }
   })
-  const base = `${req.protocol}://${req.get('host')}`
-  const sumOverrides = (p) => [
-    p.codeforcesSolved,
-    p.leetcodeSolved,
-    p.codechefSolved,
-    p.gfgSolved,
-    p.code360Solved,
-    p.hackerearthSolved,
-    p.coderbyteSolved
-  ].filter(v => typeof v === 'number' && isFinite(v)).reduce((a, b) => a + (b || 0), 0)
-  const fetchSolved = async (path) => {
-    try {
-      const ctrl = new AbortController()
-      const t = setTimeout(() => ctrl.abort(), 3500)
-      const r = await fetch(`${base}${path}`, { signal: ctrl.signal })
-      clearTimeout(t)
-      const j = await r.json().catch(() => null)
-      const v = j && j.solvedCount
-      return (typeof v === 'number' && isFinite(v)) ? v : 0
-    } catch { return 0 }
-  }
-  const rowsRaw = await Promise.all(users.map(async (u) => {
-    const p = u.profile || {}
-    let problems = sumOverrides(p)
-    const tasks = []
-    if (typeof p.codeforcesSolved !== 'number' && p.codeforces) tasks.push(fetchSolved(`/api/integrations/codeforces/${encodeURIComponent(p.codeforces)}`))
-    if (typeof p.leetcodeSolved !== 'number' && p.leetcode) tasks.push(fetchSolved(`/api/integrations/leetcode/${encodeURIComponent(p.leetcode)}`))
-    if (typeof p.codechefSolved !== 'number' && p.codechef) tasks.push(fetchSolved(`/api/integrations/codechef/${encodeURIComponent(p.codechef)}`))
-    if (typeof p.gfgSolved !== 'number' && p.gfg) tasks.push(fetchSolved(`/api/integrations/gfg/${encodeURIComponent(p.gfg)}`))
-    if (typeof p.code360Solved !== 'number' && p.code360) tasks.push(fetchSolved(`/api/integrations/code360/${encodeURIComponent(p.code360)}`))
-    if (typeof p.hackerearthSolved !== 'number' && p.hackerearth) tasks.push(fetchSolved(`/api/integrations/hackerearth/${encodeURIComponent(p.hackerearth)}`))
-    if (typeof p.coderbyteSolved !== 'number' && p.coderbyte) tasks.push(fetchSolved(`/api/integrations/coderbyte/${encodeURIComponent(p.coderbyte)}`))
-    if (tasks.length) {
-      const vals = await Promise.all(tasks)
-      problems += vals.reduce((a, b) => a + (b || 0), 0)
+
+  const rowsRaw = users.map((u) => {
+    let problems = 0
+    if (u.platformStats && u.platformStats.length > 0) {
+      problems = u.platformStats.reduce((acc, curr) => acc + (curr.problemsSolved || 0), 0)
+    } else if (u.profile) {
+      // Fallback for legacy data if no platformStats exist yet
+      const p = u.profile
+      const overrides = [
+        p.codeforcesSolved, p.leetcodeSolved, p.codechefSolved, p.gfgSolved,
+        p.code360Solved,
+        p.hackerearthSolved, p.coderbyteSolved
+      ].filter(v => typeof v === 'number' && isFinite(v))
+      problems = overrides.reduce((a, b) => a + (b || 0), 0)
     }
+
     return {
       user: { id: u.id, displayName: u.displayName, username: u.username, avatarUrl: u.avatarUrl },
       posts: u._count.posts || 0,
       followers: u._count.followers || 0,
       problems
     }
-  }))
+  })
+
   const rowsSorted = rowsRaw
     .sort((a, b) => b.problems - a.problems || b.followers - a.followers || b.posts - a.posts)
     .map((row, i) => ({ rank: i + 1, ...row }))

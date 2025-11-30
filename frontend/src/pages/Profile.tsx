@@ -59,6 +59,10 @@ const Profile = () => {
   const [saving, setSaving] = useState(false)
   const [newUsername, setNewUsername] = useState("")
   const [usernameMsg, setUsernameMsg] = useState<string | null>(null)
+
+  const [isFollowing, setIsFollowing] = useState(false)
+  const [followersCount, setFollowersCount] = useState(0)
+  const [followingCount, setFollowingCount] = useState(0)
   const isLoading = !viewUser
 
   useEffect(() => {
@@ -83,6 +87,21 @@ const Profile = () => {
   useEffect(() => {
     const id = viewUser?.id
     if (!id) return
+    
+    // Fetch social stats (isFollowing, counts)
+    if (user && user.id !== id) {
+      api.safeGet(`/social/users/${id}/social-stats`).then((data) => {
+        if (data) {
+          setIsFollowing(data.isFollowing)
+          setFollowersCount(data.followersCount)
+          setFollowingCount(data.followingCount)
+        }
+      })
+    } else if (viewUser?._count) {
+       setFollowersCount(viewUser._count.followers || 0)
+       setFollowingCount(viewUser._count.following || 0)
+    }
+
     api.safeGet('/users/leaderboard').then((data) => {
       const row = (data?.rows || []).find((r: any) => r.user.id === id)
       if (row) setStats({ rank: row.rank, posts: row.posts, followers: row.followers, problems: row.problems })
@@ -91,10 +110,18 @@ const Profile = () => {
       const mine = (data?.posts || []).filter((p: any) => p.authorId === id).slice(0,4)
       setRecent(mine.map((p: any) => ({ id: p.id, content: p.content, createdAt: p.createdAt })))
     })
-  }, [viewUser?.id])
+  }, [viewUser?.id, user?.id])
 
   useEffect(() => {
     const sum = async () => {
+      // Use platformStats if available (new method)
+      if (viewUser?.platformStats && Array.isArray(viewUser.platformStats)) {
+        const total = viewUser.platformStats.reduce((acc: number, curr: any) => acc + (curr.problemsSolved || 0), 0)
+        setProblemsTotal(total)
+        return
+      }
+
+      // Fallback to old method (profile fields)
       const p = viewUser?.profile
       if (!p) return setProblemsTotal(null)
       const overrides = [
@@ -103,6 +130,11 @@ const Profile = () => {
         p.hackerearthSolved, p.coderbyteSolved
       ].filter(v => typeof v === 'number' && isFinite(v)) as number[]
       let total = overrides.reduce((a, b) => a + (b || 0), 0)
+      
+      // If we have platformStats, we shouldn't need to fetch manually, but keeping as fallback
+      // ... (rest of the old logic omitted for brevity as we prefer platformStats)
+      // Actually, let's keep the old logic as a fallback if platformStats is empty/missing
+      
       const tasks: Array<Promise<number>> = []
       const addFetch = (path?: string) => {
         if (!path) return
@@ -122,7 +154,7 @@ const Profile = () => {
       setProblemsTotal(total)
     }
     sum()
-  }, [viewUser?.profile])
+  }, [viewUser?.profile, viewUser?.platformStats])
   useEffect(() => {
     if (!user) return
     setDisplayName(user.displayName || "")
@@ -357,7 +389,29 @@ const Profile = () => {
             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
               <div>
                 <h1 className="text-3xl font-bold">{viewUser?.displayName || viewUser?.email}</h1>
-                <p className="text-muted-foreground">@{viewUser?.username}</p>
+                <h1 className="text-3xl font-bold">{viewUser?.displayName || viewUser?.email}</h1>
+                <div className="flex items-center gap-3">
+                  <p className="text-muted-foreground">@{viewUser?.username}</p>
+                  {user && viewUser && user.id !== viewUser.id && (
+                    <Button 
+                      size="sm" 
+                      variant={isFollowing ? "secondary" : "default"}
+                      onClick={async () => {
+                        if (isFollowing) {
+                          await api.post(`/social/unfollow/${viewUser.id}`)
+                          setIsFollowing(false)
+                          setFollowersCount(prev => Math.max(0, prev - 1))
+                        } else {
+                          await api.post(`/social/follow/${viewUser.id}`)
+                          setIsFollowing(true)
+                          setFollowersCount(prev => prev + 1)
+                        }
+                      }}
+                    >
+                      {isFollowing ? 'Unfollow' : 'Follow'}
+                    </Button>
+                  )}
+                </div>
                 {searchParams.get('needUsername') === '1' && user && (viewUser?.id === user.id) && (
                   <div className="mt-3 p-3 border rounded-lg bg-card">
                     <div className="text-xs mb-2">Choose a username to complete sign up</div>
@@ -439,11 +493,11 @@ const Profile = () => {
               
               <div className="flex gap-6 text-center">
                 <div>
-                  <div className="text-2xl font-bold">{viewUser?._count?.followers ?? (stats ? stats.followers : '—')}</div>
+                  <div className="text-2xl font-bold">{followersCount}</div>
                   <div className="text-sm text-muted-foreground">Followers</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold">{viewUser?._count?.following ?? '—'}</div>
+                  <div className="text-2xl font-bold">{followingCount}</div>
                   <div className="text-sm text-muted-foreground">Following</div>
                 </div>
                 <div>
