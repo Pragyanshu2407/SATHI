@@ -9,6 +9,7 @@ import Profile from "./pages/Profile";
 import Leaderboard from "./pages/Leaderboard";
 import Contests from "./pages/Contests";
 import Study from "./pages/Study";
+import SheetDetail from "./pages/SheetDetail";
 import Problems from "./pages/Problems";
 import Feed from "./pages/Feed";
 import NotFound from "./pages/NotFound";
@@ -36,6 +37,7 @@ const App = () => (
             <Route path="/leaderboard" element={<RequireAuth><Leaderboard /></RequireAuth>} />
             <Route path="/contests" element={<RequireAuth><Contests /></RequireAuth>} />
             <Route path="/study" element={<RequireAuth><Study /></RequireAuth>} />
+            <Route path="/study/sheet/:id" element={<RequireAuth><SheetDetail /></RequireAuth>} />
             <Route path="/problems" element={<RequireAuth><Problems /></RequireAuth>} />
             <Route path="/feed" element={<RequireAuth><Feed /></RequireAuth>} />
             <Route path="*" element={<NotFound />} />

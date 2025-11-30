@@ -8,6 +8,7 @@ const requireAuth = (req, res, next) => {
   try {
     const payload = jwt.verify(token, env.jwtSecret)
     req.userId = payload.sub
+    req.user = { userId: payload.sub }
     next()
   } catch {
     res.status(401).json({ error: 'unauthorized' })

@@ -1,0 +1,328 @@
+const express = require('express')
+const { prisma } = require('../../db/client')
+const { requireAuth } = require('../../security/auth')
+
+const router = express.Router()
+
+// Get all sheets
+router.get('/sheets', requireAuth, async (req, res) => {
+  try {
+    const sheets = await prisma.sheet.findMany({
+      where: {
+        OR: [
+          { type: 'SYSTEM' },
+          { authorId: req.user.userId },
+          { isPublic: true }
+        ]
+      },
+      include: {
+        author: {
+          select: { username: true, displayName: true, avatarUrl: true }
+        },
+        _count: {
+          select: { problems: true }
+        },
+        userProgress: {
+          where: { userId: req.user.userId },
+          select: { completedProblems: true }
+        }
+      },
+      orderBy: { createdAt: 'desc' }
+    })
+
+    const formatted = sheets.map(s => {
+      const total = s._count.problems
+      const completed = s.userProgress[0]?.completedProblems.length || 0
+      return {
+        ...s,
+        progress: total > 0 ? Math.round((completed / total) * 100) : 0,
+        completedCount: completed,
+        totalCount: total,
+        followersCount: 0, // Placeholder
+        isFollowing: false // Placeholder
+      }
+    })
+
+    res.json(formatted)
+  } catch (error) {
+    console.error('Get sheets error:', error)
+    res.status(500).json({ error: 'Failed to fetch sheets' })
+  }
+})
+
+// Get single sheet details
+router.get('/sheets/:id', requireAuth, async (req, res) => {
+  try {
+    const sheet = await prisma.sheet.findUnique({
+      where: { id: req.params.id },
+      include: {
+        author: {
+          select: { username: true, displayName: true, avatarUrl: true }
+        },
+        sections: {
+          orderBy: { order: 'asc' }
+        },
+        problems: {
+          include: {
+            problem: true
+          },
+          orderBy: { order: 'asc' }
+        },
+        userProgress: {
+          where: { userId: req.user.userId }
+        },
+        followers: {
+          where: { userId: req.user.userId }
+        },
+        _count: {
+          select: { followers: true }
+        }
+      }
+    })
+
+    if (!sheet) return res.status(404).json({ error: 'Sheet not found' })
+
+    if (!sheet.isPublic && sheet.type !== 'SYSTEM' && sheet.authorId !== req.user.userId) {
+      return res.status(403).json({ error: 'Access denied' })
+    }
+
+    const completedSet = new Set(sheet.userProgress[0]?.completedProblems || [])
+    
+    // Group problems by section
+    const problemsBySection = {} // sectionId -> problems[]
+    const ungroupedProblems = []
+
+    sheet.problems.forEach(sp => {
+      const p = {
+        ...sp.problem,
+        order: sp.order,
+        category: sp.category,
+        isSolved: completedSet.has(sp.problemId)
+      }
+      if (sp.sectionId) {
+        if (!problemsBySection[sp.sectionId]) problemsBySection[sp.sectionId] = []
+        problemsBySection[sp.sectionId].push(p)
+      } else {
+        ungroupedProblems.push(p)
+      }
+    })
+
+    const sections = sheet.sections.map(s => ({
+      ...s,
+      problems: problemsBySection[s.id] || []
+    }))
+
+    res.json({
+      ...sheet,
+      sections,
+      ungroupedProblems,
+      completedCount: completedSet.size,
+      totalCount: sheet.problems.length,
+      progress: sheet.problems.length > 0 ? Math.round((completedSet.size / sheet.problems.length) * 100) : 0,
+      followersCount: sheet._count.followers,
+      isFollowing: sheet.followers.length > 0
+    })
+  } catch (error) {
+    console.error('Get sheet detail error:', error)
+    res.status(500).json({ error: 'Failed to fetch sheet details' })
+  }
+})
+
+// Follow/Unfollow sheet
+router.post('/sheets/:id/follow', requireAuth, async (req, res) => {
+  try {
+    const sheetId = req.params.id
+    const userId = req.user.userId
+
+    const existing = await prisma.userSheetFollow.findUnique({
+      where: { userId_sheetId: { userId, sheetId } }
+    })
+
+    if (existing) {
+      await prisma.userSheetFollow.delete({
+        where: { id: existing.id }
+      })
+      res.json({ following: false })
+    } else {
+      await prisma.userSheetFollow.create({
+        data: { userId, sheetId }
+      })
+      res.json({ following: true })
+    }
+  } catch (error) {
+    console.error('Follow sheet error:', error)
+    res.status(500).json({ error: 'Failed to follow sheet' })
+  }
+})
+
+// Create custom sheet
+router.post('/sheets', requireAuth, async (req, res) => {
+  try {
+    const { title, description, isPublic } = req.body
+    if (!title) return res.status(400).json({ error: 'Title is required' })
+
+    const sheet = await prisma.sheet.create({
+      data: {
+        title,
+        description,
+        isPublic: isPublic || false,
+        authorId: req.user.userId,
+        type: 'USER'
+      }
+    })
+
+    res.json(sheet)
+  } catch (error) {
+    console.error('Create sheet error:', error)
+    res.status(500).json({ error: 'Failed to create sheet' })
+  }
+})
+
+// Create section
+router.post('/sheets/:id/sections', requireAuth, async (req, res) => {
+  try {
+    const sheetId = req.params.id
+    const { title } = req.body
+    
+    const sheet = await prisma.sheet.findUnique({ where: { id: sheetId } })
+    if (!sheet) return res.status(404).json({ error: 'Sheet not found' })
+    if (sheet.authorId !== req.user.userId) return res.status(403).json({ error: 'Not authorized' })
+
+    const lastSection = await prisma.sheetSection.findFirst({
+      where: { sheetId },
+      orderBy: { order: 'desc' }
+    })
+    const order = (lastSection?.order || 0) + 1
+
+    const section = await prisma.sheetSection.create({
+      data: { sheetId, title, order }
+    })
+
+    res.json(section)
+  } catch (error) {
+    console.error('Create section error:', error)
+    res.status(500).json({ error: 'Failed to create section' })
+  }
+})
+
+// Add problems to sheet (updated for sections)
+router.post('/sheets/:id/problems', requireAuth, async (req, res) => {
+  try {
+    const { problemIds, sectionId, category } = req.body // Array of problem IDs
+    const sheetId = req.params.id
+
+    const sheet = await prisma.sheet.findUnique({ where: { id: sheetId } })
+    if (!sheet) return res.status(404).json({ error: 'Sheet not found' })
+    if (sheet.authorId !== req.user.userId) return res.status(403).json({ error: 'Not authorized' })
+
+    // Get current max order in the target scope (sheet or section)
+    // Actually, order is global per sheet usually, or per section?
+    // Schema has `order` in `SheetProblem`.
+    // Let's just append to the end of the sheet for simplicity, or end of section.
+    // If sectionId is provided, we should probably find max order in that section?
+    // But `SheetProblem` order is unique per sheet usually?
+    // Schema: `@@unique([sheetId, order])`? No, `@@unique([sheetId, problemId])`.
+    // Order is just an Int.
+    
+    const lastProblem = await prisma.sheetProblem.findFirst({
+      where: { sheetId },
+      orderBy: { order: 'desc' }
+    })
+    let nextOrder = (lastProblem?.order || 0) + 1
+
+    const created = []
+    for (const problemId of problemIds) {
+      // Check if already exists
+      const exists = await prisma.sheetProblem.findUnique({
+        where: { sheetId_problemId: { sheetId, problemId } }
+      })
+      if (!exists) {
+        const sp = await prisma.sheetProblem.create({
+          data: {
+            sheetId,
+            problemId,
+            sectionId: sectionId || null,
+            category: category || null,
+            order: nextOrder++
+          }
+        })
+        created.push(sp)
+      }
+    }
+
+    res.json({ added: created.length })
+  } catch (error) {
+    console.error('Add problems error:', error)
+    res.status(500).json({ error: 'Failed to add problems' })
+  }
+})
+
+// Mark problem as completed (for manual tracking or sync)
+// Actually, sync should update this automatically?
+// For now, let's allow manual toggle
+router.post('/sheets/:id/toggle/:problemId', requireAuth, async (req, res) => {
+  try {
+    const { id: sheetId, problemId } = req.params
+    
+    // Find or create progress
+    let progress = await prisma.userSheetProgress.findUnique({
+      where: { userId_sheetId: { userId: req.user.userId, sheetId } }
+    })
+
+    if (!progress) {
+      progress = await prisma.userSheetProgress.create({
+        data: {
+          userId: req.user.userId,
+          sheetId,
+          completedProblems: []
+        }
+      })
+    }
+
+    let completed = progress.completedProblems
+    if (completed.includes(problemId)) {
+      completed = completed.filter(id => id !== problemId)
+    } else {
+      completed.push(problemId)
+    }
+
+    await prisma.userSheetProgress.update({
+      where: { id: progress.id },
+      data: { completedProblems: completed, lastAccessedAt: new Date() }
+    })
+
+    res.json({ completed: completed.includes(problemId) })
+  } catch (error) {
+    console.error('Toggle progress error:', error)
+    res.status(500).json({ error: 'Failed to update progress' })
+  }
+})
+
+// AI Suggestor (Stub)
+router.get('/ai/suggest', requireAuth, async (req, res) => {
+  try {
+    // Heuristic: Find user's weakest topics
+    // 1. Get user's solved problems
+    // 2. Count topics
+    // 3. Find topics with low counts but high global popularity?
+    // For now, just return random easy problems the user hasn't solved.
+    
+    // Fetch random 5 unsolved EASY problems
+    // This is expensive in SQL without proper exclusion logic.
+    // Simplified: Fetch 50 random EASY problems, filter in JS.
+    
+    const suggestions = await prisma.problem.findMany({
+      where: { difficulty: 'EASY' },
+      take: 5,
+      orderBy: { createdAt: 'desc' } // Just recent ones for now
+    })
+
+    res.json(suggestions)
+  } catch (error) {
+    console.error('AI suggest error:', error)
+    res.status(500).json({ error: 'Failed to get suggestions' })
+  }
+})
+
+const studyRouter = router
+module.exports = { studyRouter }

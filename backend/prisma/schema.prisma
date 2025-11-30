@@ -25,6 +25,9 @@ model User {
   platformStats PlatformStat[]
   notifications Notification[] @relation("notifications")
   sentNotifications Notification[] @relation("notificationActor")
+  createdSheets Sheet[]
+  sheetProgress UserSheetProgress[]
+  followedSheets UserSheetFollow[]
 }
 
 model Notification {
@@ -157,4 +160,72 @@ model Problem {
   updatedAt   DateTime @updatedAt
 
   @@unique([platform, externalId])
+  sheetProblems SheetProblem[]
+}
+
+model Sheet {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  authorId    String?  // Null for SYSTEM sheets
+  isPublic    Boolean  @default(false)
+  type        String   @default("USER") // USER, SYSTEM
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  author      User?    @relation(fields: [authorId], references: [id])
+  sections    SheetSection[]
+  problems    SheetProblem[]
+  userProgress UserSheetProgress[]
+  followers   UserSheetFollow[]
+}
+
+model SheetSection {
+  id        String   @id @default(uuid())
+  sheetId   String
+  title     String
+  order     Int      @default(0)
+  
+  sheet     Sheet    @relation(fields: [sheetId], references: [id], onDelete: Cascade)
+  problems  SheetProblem[]
+}
+
+model SheetProblem {
+  id        String   @id @default(uuid())
+  sheetId   String
+  sectionId String?
+  problemId String
+  order     Int      @default(0)
+  category  String?  // e.g. "Lec 1: Easy"
+  
+  sheet     Sheet    @relation(fields: [sheetId], references: [id], onDelete: Cascade)
+  section   SheetSection? @relation(fields: [sectionId], references: [id])
+  problem   Problem  @relation(fields: [problemId], references: [id])
+
+  @@unique([sheetId, problemId])
+}
+
+model UserSheetProgress {
+  id        String   @id @default(uuid())
+  userId    String
+  sheetId   String
+  completedProblems String[] // Array of Problem IDs
+  lastAccessedAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
+  sheet     Sheet    @relation(fields: [sheetId], references: [id])
+
+  @@unique([userId, sheetId])
+}
+
+model UserSheetFollow {
+  id        String   @id @default(uuid())
+  userId    String
+  sheetId   String
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
+  sheet     Sheet    @relation(fields: [sheetId], references: [id])
+
+  @@unique([userId, sheetId])
 }

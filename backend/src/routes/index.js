@@ -7,6 +7,7 @@ const { storageRouter } = require('./modules/storage')
 const { contestsRouter } = require('./modules/contests')
 const { integrationsRouter } = require('./modules/integrations')
 const { problemsRouter } = require('./modules/problems')
+const { studyRouter } = require('./modules/study')
 
 const router = Router()
 router.use('/auth', authRouter)
@@ -17,5 +18,5 @@ router.use('/storage', storageRouter)
 router.use('/contests', contestsRouter)
 router.use('/integrations', integrationsRouter)
 router.use('/problems', problemsRouter)
-
+router.use('/study', studyRouter)
 module.exports = { router }
