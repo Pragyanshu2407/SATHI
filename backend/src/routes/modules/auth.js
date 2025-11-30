@@ -7,6 +7,14 @@ const { env } = require('../../config/env')
 const { requireAuth } = require('../../security/auth')
 const passport = require('passport')
 const { oauthEnabled } = require('../../security/passport')
+const fs = require('fs')
+const path = require('path')
+
+const logError = (msg) => {
+  const logPath = path.join(__dirname, '../../../../auth_debug.log')
+  const timestamp = new Date().toISOString()
+  fs.appendFileSync(logPath, `[${timestamp}] ${msg}\n`)
+}
 
 const authRouter = Router()
 
@@ -42,9 +50,15 @@ authRouter.post('/login', async (req, res) => {
       platformStats: true
     } 
   })
-  if (!user || !user.passwordHash) return res.status(401).json({ error: 'invalid_credentials' })
+  if (!user || !user.passwordHash) {
+    logError(`Login failed: User not found or no password hash for identifier: ${identifier}`)
+    return res.status(401).json({ error: 'invalid_credentials' })
+  }
   const ok = await bcrypt.compare(password, user.passwordHash)
-  if (!ok) return res.status(401).json({ error: 'invalid_credentials' })
+  if (!ok) {
+    logError(`Login failed: Invalid password for identifier: ${identifier}`)
+    return res.status(401).json({ error: 'invalid_credentials' })
+  }
   const token = jwt.sign({ sub: user.id }, env.jwtSecret, { expiresIn: '7d' })
   res.json({ token, user })
 })

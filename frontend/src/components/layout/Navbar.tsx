@@ -28,8 +28,8 @@ const navLinks = [
   { href: "/profile", label: "Profile", icon: User },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
   { href: "/contests", label: "Contests", icon: Calendar },
-  { href: "/study", label: "Study", icon: BookOpen },
   { href: "/problems", label: "Problems", icon: Code },
+  { href: "/study", label: "Study", icon: BookOpen },
   { href: "/feed", label: "Feed", icon: MessageSquare },
 ];
 
@@ -121,7 +121,9 @@ export function Navbar() {
                     <div className="p-4 border-b font-semibold">Notifications</div>
                     <div className="max-h-[300px] overflow-y-auto">
                       {notifications.length === 0 ? (
-                        <div className="p-4 text-center text-sm text-muted-foreground">No notifications</div>
+                        <div className="p-4 text-center text-sm text-muted-foreground">
+                          No notifications
+                        </div>
                       ) : (
                         notifications.map(n => (
                           <Link 

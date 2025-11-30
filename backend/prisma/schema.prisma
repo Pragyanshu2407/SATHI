@@ -143,3 +143,18 @@ enum Difficulty {
   MEDIUM
   HARD
 }
+
+model Problem {
+  id          String   @id @default(uuid())
+  platform    String   // CODEFORCES, LEETCODE, etc.
+  externalId  String
+  title       String
+  url         String
+  difficulty  String   // EASY, MEDIUM, HARD
+  rating      Int?     // For Codeforces/AtCoder
+  topics      String[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([platform, externalId])
+}

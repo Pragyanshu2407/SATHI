@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,7 +18,13 @@ const Auth = () => {
   const [name, setName] = useState("");
   const [username, setUsername] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const { login, register } = useAuth();
+  const { login, register, user } = useAuth();
+
+  useEffect(() => {
+    if (user) {
+      navigate(`/profile?u=${encodeURIComponent(user.username)}`, { replace: true });
+    }
+  }, [user, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,23 +33,23 @@ const Auth = () => {
       if (isSignUp) {
         const uname = username || email.split('@')[0];
         const displayName = name || uname;
+        // Check username availability first
         const ok = await api.safeGet(`/auth/check-username?username=${encodeURIComponent(uname)}`)
         if (!ok?.available) throw new Error('username_taken');
-        const res = await api.safePost('/auth/register', { email, password, username: uname, displayName });
-        if (!res) throw new Error('register_failed');
-        setToken(res.token);
-        navigate(`/profile?u=${encodeURIComponent(uname)}`);
+        
+        await register(email, password, uname, displayName);
+        // Navigation handled by useEffect when user state updates
       } else {
-        const identifier = email;
-        const res = await api.safePost('/auth/login', { identifier, password });
-        if (!res) throw new Error('login_failed');
-        setToken(res.token);
-        const me = await api.safeGet('/auth/me')
-        const uname = me?.user?.username || ''
-        navigate(`/profile?u=${encodeURIComponent(uname)}`);
+        await login(email, password);
+        // Navigation handled by useEffect when user state updates
       }
-    } catch {
-      setError(isSignUp ? 'Sign up failed. Try again later or use another email.' : 'Sign in failed. Check your credentials.');
+    } catch (err: any) {
+      console.error(err)
+      if (err.message === 'username_taken') {
+        setError('Username is already taken.');
+      } else {
+        setError(isSignUp ? 'Sign up failed. Try again later.' : 'Sign in failed. Check your credentials.');
+      }
     }
   };
 
