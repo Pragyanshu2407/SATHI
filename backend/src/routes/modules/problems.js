@@ -72,7 +72,10 @@ problemsRouter.get('/', async (req, res) => {
         where,
         skip,
         take: limit,
-        orderBy: { createdAt: 'desc' }
+        orderBy: [
+          { platform: 'desc' },
+          { createdAt: 'desc' }
+        ]
       }),
       prisma.problem.count({ where })
     ])
