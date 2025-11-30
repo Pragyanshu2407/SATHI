@@ -131,7 +131,7 @@ export function Navbar() {
                           >
                             <Avatar className="h-8 w-8">
                               <AvatarImage src={n.actor?.avatarUrl} />
-                              <AvatarFallback>{n.actor?.username?.[0]}</AvatarFallback>
+                              <AvatarFallback>{n.actor?.displayName?.[0] || n.actor?.username?.[0]}</AvatarFallback>
                             </Avatar>
                             <div>
                               <p>{n.message}</p>

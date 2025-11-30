@@ -26,6 +26,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useSearchParams } from "react-router-dom";
+import { cn } from "@/lib/utils";
  
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -58,6 +59,7 @@ const Profile = () => {
   const [twitter, setTwitter] = useState("")
   const [saving, setSaving] = useState(false)
   const [newUsername, setNewUsername] = useState("")
+  const [avatarUrl, setAvatarUrl] = useState("")
   const [usernameMsg, setUsernameMsg] = useState<string | null>(null)
 
   const [isFollowing, setIsFollowing] = useState(false)
@@ -171,6 +173,7 @@ const Profile = () => {
     setGithub(user.profile?.github || "")
     setLinkedin(user.profile?.linkedin || "")
     setTwitter(user.profile?.twitter || "")
+    setAvatarUrl(user.avatarUrl || "")
   }, [user])
   if (isLoading) {
     return (
@@ -228,8 +231,10 @@ const Profile = () => {
             {/* Profile info overlay */}
             <div className="absolute -bottom-16 left-8 flex items-end gap-6">
               <Avatar className="h-32 w-32 border-4 border-background shadow-xl">
-                <AvatarImage src={viewUser?.avatarUrl || "https://api.dicebear.com/7.x/avataaars/svg?seed=OneProfile"} />
-                <AvatarFallback>{viewUser?.displayName?.slice(0,2) || "OP"}</AvatarFallback>
+                <AvatarImage src={viewUser?.avatarUrl} />
+                <AvatarFallback className="text-4xl font-bold bg-primary/10 text-primary">
+                  {viewUser?.displayName?.[0]?.toUpperCase() || viewUser?.username?.[0]?.toUpperCase() || "U"}
+                </AvatarFallback>
               </Avatar>
             </div>
             
@@ -258,6 +263,7 @@ const Profile = () => {
                 <Tabs defaultValue="basic" className="mt-6 grid md:grid-cols-[220px_1fr] gap-6 items-start">
                   <TabsList className="md:flex md:flex-col gap-2 bg-transparent p-0 mt-4 md:mt-8">
                     <TabsTrigger value="basic" className="justify-start w-full data-[state=active]:bg-muted">Basic Info</TabsTrigger>
+                    <TabsTrigger value="avatar" className="justify-start w-full data-[state=active]:bg-muted">Avatar</TabsTrigger>
                     <TabsTrigger value="platforms" className="justify-start w-full data-[state=active]:bg-muted">Coding Platforms</TabsTrigger>
                     <TabsTrigger value="social" className="justify-start w-full data-[state=active]:bg-muted">Social Links</TabsTrigger>
                   </TabsList>
@@ -275,6 +281,48 @@ const Profile = () => {
                         <div className="grid gap-2">
                           <Label htmlFor="website">Website</Label>
                           <Input id="website" value={website} onChange={(e) => setWebsite(e.target.value)} />
+                        </div>
+                      </div>
+                    </TabsContent>
+                    <TabsContent value="avatar">
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-4 mb-6">
+                          <Avatar className="h-20 w-20 border-2 border-border">
+                            <AvatarImage src={avatarUrl} />
+                            <AvatarFallback className="text-2xl font-bold">
+                              {displayName?.[0]?.toUpperCase() || "U"}
+                            </AvatarFallback>
+                          </Avatar>
+                          <div>
+                            <h3 className="font-medium">Current Avatar</h3>
+                            <p className="text-sm text-muted-foreground">Select a preset below or clear to use initials</p>
+                            <Button 
+                              variant="outline" 
+                              size="sm" 
+                              className="mt-2"
+                              onClick={() => setAvatarUrl("")}
+                            >
+                              Reset to Initials
+                            </Button>
+                          </div>
+                        </div>
+                        
+                        <div className="grid grid-cols-3 sm:grid-cols-4 gap-4">
+                          {["Felix", "Aneka", "Zack", "Molly", "Bear", "Caleb", "Jack", "Aiden", "Sarah", "Luna"].map((seed) => {
+                            const url = `https://api.dicebear.com/7.x/avataaars/svg?seed=${seed}`
+                            return (
+                              <button
+                                key={seed}
+                                className={cn(
+                                  "relative aspect-square rounded-xl overflow-hidden border-2 transition-all hover:scale-105",
+                                  avatarUrl === url ? "border-primary ring-2 ring-primary/20" : "border-border hover:border-primary/50"
+                                )}
+                                onClick={() => setAvatarUrl(url)}
+                              >
+                                <img src={url} alt={seed} className="w-full h-full object-cover" />
+                              </button>
+                            )
+                          })}
                         </div>
                       </div>
                     </TabsContent>
@@ -360,6 +408,7 @@ const Profile = () => {
                       const solved: any = {}
                       const body: any = {
                         displayName: displayName?.trim() || undefined,
+                        avatarUrl: avatarUrl || null,
                         bio: bio?.trim() || undefined,
                         website: websiteValue,
                         handles: Object.keys(handles).length ? handles : undefined,

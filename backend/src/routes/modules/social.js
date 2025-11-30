@@ -83,7 +83,7 @@ socialRouter.get('/notifications', requireAuth, async (req, res) => {
     where: { userId: req.userId },
     orderBy: { createdAt: 'desc' },
     take: 50,
-    include: { actor: { select: { id: true, username: true, avatarUrl: true } } }
+    include: { actor: { select: { id: true, username: true, displayName: true, avatarUrl: true } } }
   })
   res.json({ notifications })
 })

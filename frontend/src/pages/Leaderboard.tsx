@@ -73,7 +73,7 @@ const Leaderboard = () => {
                   <div className="absolute top-4 right-4 text-4xl font-bold opacity-20">#{row.rank}</div>
                   <div className="flex flex-col items-center text-center">
                     <Avatar className="h-20 w-20 border-2 border-primary/20 mb-4">
-                      <AvatarImage src={row.user.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${row.user.username}`} />
+                      <AvatarImage src={row.user.avatarUrl} />
                       <AvatarFallback>{row.user.displayName[0]}</AvatarFallback>
                     </Avatar>
                     <h3 className="text-xl font-bold">{row.user.displayName}</h3>
@@ -132,7 +132,7 @@ const Leaderboard = () => {
                       <td className="px-6 py-4">
                         <Link to={`/profile?u=${row.user.username}`} className="flex items-center gap-3">
                           <Avatar className="h-10 w-10">
-                            <AvatarImage src={row.user.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${row.user.username}`} />
+                            <AvatarImage src={row.user.avatarUrl} />
                             <AvatarFallback>{row.user.displayName[0]}</AvatarFallback>
                           </Avatar>
                           <span className="font-medium hover:text-primary transition-colors">{row.user.displayName}</span>
