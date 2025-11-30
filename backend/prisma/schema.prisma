@@ -1,0 +1,145 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String                 @id @default(uuid())
+  email        String                 @unique
+  passwordHash String?
+  username     String                 @unique
+  displayName  String
+  avatarUrl    String?
+  createdAt    DateTime               @default(now())
+  updatedAt    DateTime               @updatedAt
+  followers    Follow[]               @relation("followers")
+  following    Follow[]               @relation("following")
+  messages     Message[]              @relation("messageSender")
+  posts        Post[]
+  profile      Profile?
+  threads      ThreadParticipant[]
+  platformStats PlatformStat[]
+  notifications Notification[] @relation("notifications")
+  sentNotifications Notification[] @relation("notificationActor")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  actorId   String?
+  type      String   // "FOLLOW", "LIKE", "COMMENT"
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation("notifications", fields: [userId], references: [id])
+  actor     User?    @relation("notificationActor", fields: [actorId], references: [id])
+}
+
+model Profile {
+  id             String  @id @default(uuid())
+  userId         String  @unique
+  bio            String?
+  website        String?
+  realTimeChats  Boolean @default(true)
+  threadMessages Boolean @default(true)
+  github         String?
+  linkedin       String?
+  twitter        String?
+  
+  // Platform Handles
+  codeforces     String?
+  leetcode       String?
+  codechef       String?
+  hackerearth    String?
+  gfg            String?
+  atcoder        String?
+  code360        String?
+  coderbyte      String?
+
+  // Platform Solved Counts
+  codeforcesSolved   Int?
+  leetcodeSolved     Int?
+  codechefSolved     Int?
+  hackerearthSolved  Int?
+  gfgSolved          Int?
+  atcoderSolved      Int?
+  code360Solved      Int?
+  coderbyteSolved    Int?
+  user           User    @relation(fields: [userId], references: [id])
+}
+
+model PlatformStat {
+  id             String   @id @default(uuid())
+  userId         String
+  platformName   String
+  username       String
+  problemsSolved Int      @default(0)
+  currentRating  Int?
+  lastUpdatedAt  DateTime @updatedAt
+  user           User     @relation(fields: [userId], references: [id])
+
+  @@unique([userId, platformName])
+}
+
+// ... (Follow, Post, etc. unchanged)
+
+model Follow {
+  id          String   @id @default(uuid())
+  followerId  String
+  followingId String
+  createdAt   DateTime @default(now())
+  follower    User     @relation("followers", fields: [followerId], references: [id])
+  following   User     @relation("following", fields: [followingId], references: [id])
+
+  @@unique([followerId, followingId])
+}
+
+model Post {
+  id        String   @id @default(uuid())
+  authorId  String
+  content   String
+  imageUrl  String?
+  achievementTitle String?
+  achievementPlatform String?
+  createdAt DateTime @default(now())
+  author    User     @relation(fields: [authorId], references: [id])
+}
+
+model MessageThread {
+  id           String              @id @default(uuid())
+  subject      String?
+  createdAt    DateTime            @default(now())
+  messages     Message[]
+  participants ThreadParticipant[]
+}
+
+model ThreadParticipant {
+  id       String        @id @default(uuid())
+  threadId String
+  userId   String
+  thread   MessageThread @relation(fields: [threadId], references: [id])
+  user     User          @relation(fields: [userId], references: [id])
+
+  @@unique([threadId, userId])
+}
+
+model Message {
+  id        String        @id @default(uuid())
+  threadId  String
+  senderId  String
+  content   String
+  realtime  Boolean       @default(false)
+  createdAt DateTime      @default(now())
+  sender    User          @relation("messageSender", fields: [senderId], references: [id])
+  thread    MessageThread @relation(fields: [threadId], references: [id])
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}

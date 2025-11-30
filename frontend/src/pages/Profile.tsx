@@ -1,0 +1,533 @@
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { BentoCard } from "@/components/profile/BentoCard";
+import { ContributionHeatmap } from "@/components/profile/ContributionHeatmap";
+import { PlatformStats } from "@/components/profile/PlatformStats";
+import { SkillsRadar } from "@/components/profile/SkillsRadar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
+  User,
+  MapPin,
+  Calendar,
+  Link as LinkIcon,
+  Github,
+  Twitter,
+  Edit,
+  Settings,
+  Trophy,
+  Target,
+  TrendingUp,
+  Code,
+  Activity
+} from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { useEffect, useState } from "react";
+import { api } from "@/lib/api";
+import { useSearchParams } from "react-router-dom";
+ 
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+
+type LeaderRow = { rank: number, posts: number, followers: number, problems: number }
+
+const Profile = () => {
+  const { user, refresh } = useAuth()
+  const [searchParams] = useSearchParams()
+  const [viewUser, setViewUser] = useState<any | null>(null)
+  const [stats, setStats] = useState<LeaderRow | null>(null)
+  const [problemsTotal, setProblemsTotal] = useState<number | null>(null)
+  const [recent, setRecent] = useState<Array<{ id: string, content: string, createdAt: string }>>([])
+  const [open, setOpen] = useState(false)
+  const [displayName, setDisplayName] = useState("")
+  const [bio, setBio] = useState("")
+  const [website, setWebsite] = useState("")
+  const [codeforces, setCodeforces] = useState("")
+  const [codechef, setCodechef] = useState("")
+  const [leetcode, setLeetcode] = useState("")
+  const [atcoder, setAtcoder] = useState("")
+  const [hackerearth, setHackerearth] = useState("")
+  const [gfg, setGfg] = useState("")
+  const [code360, setCode360] = useState("")
+  const [coderbyte, setCoderbyte] = useState("")
+  const [github, setGithub] = useState("")
+  const [linkedin, setLinkedin] = useState("")
+  const [twitter, setTwitter] = useState("")
+  const [saving, setSaving] = useState(false)
+  const [newUsername, setNewUsername] = useState("")
+  const [usernameMsg, setUsernameMsg] = useState<string | null>(null)
+  const isLoading = !viewUser
+
+  useEffect(() => {
+    const targetKey = searchParams.get('u')
+    if (targetKey && (!viewUser || (viewUser.id !== targetKey && viewUser.username !== targetKey))) {
+      setViewUser(null)
+      window.scrollTo(0, 0)
+      api.safeGet(`/users/${targetKey}`).then((data) => {
+        if (data && data.user) {
+          setViewUser(data.user)
+        } else {
+          return api.safeGet(`/users/by-username/${targetKey}`).then((d2) => {
+            if (d2 && d2.user) setViewUser(d2.user)
+          })
+        }
+      })
+    } else if (!targetKey) {
+      setViewUser(user || null)
+    }
+  }, [searchParams, user?.id])
+
+  useEffect(() => {
+    const id = viewUser?.id
+    if (!id) return
+    api.safeGet('/users/leaderboard').then((data) => {
+      const row = (data?.rows || []).find((r: any) => r.user.id === id)
+      if (row) setStats({ rank: row.rank, posts: row.posts, followers: row.followers, problems: row.problems })
+    })
+    api.safeGet('/social/feed').then((data) => {
+      const mine = (data?.posts || []).filter((p: any) => p.authorId === id).slice(0,4)
+      setRecent(mine.map((p: any) => ({ id: p.id, content: p.content, createdAt: p.createdAt })))
+    })
+  }, [viewUser?.id])
+
+  useEffect(() => {
+    const sum = async () => {
+      const p = viewUser?.profile
+      if (!p) return setProblemsTotal(null)
+      const overrides = [
+        p.codeforcesSolved, p.leetcodeSolved, p.codechefSolved, p.gfgSolved,
+        p.code360Solved,
+        p.hackerearthSolved, p.coderbyteSolved
+      ].filter(v => typeof v === 'number' && isFinite(v)) as number[]
+      let total = overrides.reduce((a, b) => a + (b || 0), 0)
+      const tasks: Array<Promise<number>> = []
+      const addFetch = (path?: string) => {
+        if (!path) return
+        tasks.push(api.safeGet(path).then((d) => (Number.isFinite(d?.solvedCount) ? d.solvedCount : 0)).catch(() => 0))
+      }
+      if (typeof p.codeforcesSolved !== 'number' && p.codeforces) addFetch(`/integrations/codeforces/${encodeURIComponent(p.codeforces)}`)
+      if (typeof p.leetcodeSolved !== 'number' && p.leetcode) addFetch(`/integrations/leetcode/${encodeURIComponent(p.leetcode)}`)
+      if (typeof p.codechefSolved !== 'number' && p.codechef) addFetch(`/integrations/codechef/${encodeURIComponent(p.codechef)}`)
+      if (typeof p.gfgSolved !== 'number' && p.gfg) addFetch(`/integrations/gfg/${encodeURIComponent(p.gfg)}`)
+      if (typeof p.code360Solved !== 'number' && p.code360) addFetch(`/integrations/code360/${encodeURIComponent(p.code360)}`)
+      if (typeof p.hackerearthSolved !== 'number' && p.hackerearth) addFetch(`/integrations/hackerearth/${encodeURIComponent(p.hackerearth)}`)
+      if (typeof p.coderbyteSolved !== 'number' && p.coderbyte) addFetch(`/integrations/coderbyte/${encodeURIComponent(p.coderbyte)}`)
+      if (tasks.length) {
+        const vals = await Promise.all(tasks)
+        total += vals.reduce((a, b) => a + (b || 0), 0)
+      }
+      setProblemsTotal(total)
+    }
+    sum()
+  }, [viewUser?.profile])
+  useEffect(() => {
+    if (!user) return
+    setDisplayName(user.displayName || "")
+    setBio(user.profile?.bio || "")
+    setWebsite(user.profile?.website || "")
+    setCodeforces(user.profile?.codeforces || "")
+    setCodechef(user.profile?.codechef || "")
+    setLeetcode(user.profile?.leetcode || "")
+    setAtcoder(user.profile?.atcoder || "")
+    setHackerearth(user.profile?.hackerearth || "")
+    setGfg(user.profile?.gfg || "")
+    setCode360(user.profile?.code360 || "")
+    setCoderbyte(user.profile?.coderbyte || "")
+    setGithub(user.profile?.github || "")
+    setLinkedin(user.profile?.linkedin || "")
+    setTwitter(user.profile?.twitter || "")
+  }, [user])
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <main className="pt-20 pb-12">
+          <div className="container mx-auto px-4">
+            <div className="relative mb-8">
+              <div className="h-48 rounded-2xl bg-gradient-to-r from-primary/20 via-primary/10 to-transparent animate-pulse" />
+              <div className="absolute -bottom-16 left-8 flex items-end gap-6">
+                <div className="h-32 w-32 rounded-full bg-secondary animate-pulse border-4 border-background" />
+              </div>
+            </div>
+            <div className="mt-20 mb-8 px-8">
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                <div className="space-y-2 w-full max-w-md">
+                  <div className="h-8 w-48 bg-secondary rounded-md animate-pulse" />
+                  <div className="h-4 w-32 bg-secondary/80 rounded-md animate-pulse" />
+                  <div className="h-16 w-full bg-card rounded-xl border border-border/50 animate-pulse" />
+                </div>
+                <div className="flex gap-6 text-center">
+                  {[1,2,3].map((i) => (
+                    <div key={i} className="space-y-1">
+                      <div className="h-7 w-12 bg-secondary rounded-md animate-pulse" />
+                      <div className="h-3 w-16 bg-secondary/80 rounded-md animate-pulse" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 px-4 md:px-8">
+              <div className="md:col-span-2 lg:col-span-3 h-56 rounded-2xl bg-card border border-border/50 animate-pulse" />
+              <div className="md:col-span-2 h-40 rounded-2xl bg-card border border-border/50 animate-pulse" />
+              <div className="h-40 rounded-2xl bg-card border border-border/50 animate-pulse" />
+              <div className="lg:col-span-2 h-56 rounded-2xl bg-card border border-border/50 animate-pulse" />
+              <div className="h-48 rounded-2xl bg-card border border-border/50 animate-pulse" />
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    )
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <main className="pt-20 pb-12">
+        <div className="container mx-auto px-4">
+          {/* Header Section */}
+          <div className="relative mb-8">
+            {/* Cover gradient */}
+            <div className="h-48 rounded-2xl bg-gradient-to-r from-primary/20 via-primary/10 to-transparent" />
+            
+            {/* Profile info overlay */}
+            <div className="absolute -bottom-16 left-8 flex items-end gap-6">
+              <Avatar className="h-32 w-32 border-4 border-background shadow-xl">
+                <AvatarImage src={viewUser?.avatarUrl || "https://api.dicebear.com/7.x/avataaars/svg?seed=OneProfile"} />
+                <AvatarFallback>{viewUser?.displayName?.slice(0,2) || "OP"}</AvatarFallback>
+              </Avatar>
+            </div>
+            
+            {/* Edit button */}
+            <div className="absolute bottom-4 right-4 flex gap-2">
+              <Button variant="outline" size="sm">
+                <Settings className="h-4 w-4 mr-2" />
+                Settings
+              </Button>
+              {(!searchParams.get('u') || searchParams.get('u') === user?.id || searchParams.get('u') === user?.username) && (
+              <Button variant="glow" size="sm" onClick={() => setOpen(true)}>
+                <Edit className="h-4 w-4 mr-2" />
+                Edit Profile
+              </Button>
+              )}
+            </div>
+          </div>
+
+          {open && (
+            <div className="fixed inset-0 z-50 bg-background">
+              <div className="container mx-auto px-4 py-6">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-2xl font-semibold">Edit Profile</h2>
+                  <Button variant="outline" onClick={() => setOpen(false)}>Close</Button>
+                </div>
+                <Tabs defaultValue="basic" className="mt-6 grid md:grid-cols-[220px_1fr] gap-6 items-start">
+                  <TabsList className="md:flex md:flex-col gap-2 bg-transparent p-0 mt-4 md:mt-8">
+                    <TabsTrigger value="basic" className="justify-start w-full data-[state=active]:bg-muted">Basic Info</TabsTrigger>
+                    <TabsTrigger value="platforms" className="justify-start w-full data-[state=active]:bg-muted">Coding Platforms</TabsTrigger>
+                    <TabsTrigger value="social" className="justify-start w-full data-[state=active]:bg-muted">Social Links</TabsTrigger>
+                  </TabsList>
+                  <div className="max-h-[calc(100vh-180px)] overflow-y-auto pr-2">
+                    <TabsContent value="basic">
+                      <div className="space-y-4">
+                        <div className="grid gap-2">
+                          <Label htmlFor="displayName">Name</Label>
+                          <Input id="displayName" value={displayName} onChange={(e) => setDisplayName(e.target.value)} />
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor="bio">Summary</Label>
+                          <Textarea id="bio" value={bio} onChange={(e) => setBio(e.target.value)} rows={4} />
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor="website">Website</Label>
+                          <Input id="website" value={website} onChange={(e) => setWebsite(e.target.value)} />
+                        </div>
+                      </div>
+                    </TabsContent>
+                    <TabsContent value="platforms">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="grid gap-2">
+                          <Label htmlFor="codeforces">Codeforces</Label>
+                          <Input id="codeforces" value={codeforces} onChange={(e) => setCodeforces(e.target.value)} />
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor="codechef">CodeChef</Label>
+                          <Input id="codechef" value={codechef} onChange={(e) => setCodechef(e.target.value)} />
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor="leetcode">LeetCode</Label>
+                          <Input id="leetcode" value={leetcode} onChange={(e) => setLeetcode(e.target.value)} />
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor="atcoder">AtCoder</Label>
+                          <Input id="atcoder" value={atcoder} onChange={(e) => setAtcoder(e.target.value)} />
+                        </div>
+
+                        <div className="grid gap-2">
+                          <Label htmlFor="hackerearth">HackerEarth</Label>
+                          <Input id="hackerearth" value={hackerearth} onChange={(e) => setHackerearth(e.target.value)} />
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor="gfg">GeeksforGeeks</Label>
+                          <Input id="gfg" value={gfg} onChange={(e) => setGfg(e.target.value)} />
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor="code360">Code360</Label>
+                          <Input id="code360" value={code360} onChange={(e) => setCode360(e.target.value)} />
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor="coderbyte">Coderbyte</Label>
+                          <Input id="coderbyte" value={coderbyte} onChange={(e) => setCoderbyte(e.target.value)} />
+                        </div>
+                        
+                      </div>
+                    </TabsContent>
+                    <TabsContent value="social">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="grid gap-2">
+                          <Label htmlFor="github">GitHub</Label>
+                          <Input id="github" value={github} onChange={(e) => setGithub(e.target.value)} />
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor="linkedin">LinkedIn</Label>
+                          <Input id="linkedin" value={linkedin} onChange={(e) => setLinkedin(e.target.value)} />
+                        </div>
+                        <div className="grid gap-2 md:col-span-2">
+                          <Label htmlFor="twitter">X (Twitter)</Label>
+                          <Input id="twitter" value={twitter} onChange={(e) => setTwitter(e.target.value)} />
+                        </div>
+                      </div>
+                    </TabsContent>
+                  </div>
+                </Tabs>
+                <div className="sticky bottom-0 left-0 right-0 bg-background mt-6 border-t">
+                  <div className="container mx-auto px-4 py-4 flex justify-end gap-2">
+                    <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
+                    <Button variant="glow" disabled={saving} onClick={async () => {
+                      setSaving(true)
+                      const websiteValue = (() => {
+                        const w = (website || '').trim()
+                        if (!w) return undefined
+                        if (w.startsWith('http://') || w.startsWith('https://')) return w
+                        return undefined
+                      })()
+                      const handles: any = {}
+                      if (codeforces?.trim()) handles.codeforces = codeforces.trim()
+                      if (codechef?.trim()) handles.codechef = codechef.trim()
+                      if (leetcode?.trim()) handles.leetcode = leetcode.trim()
+                      if (atcoder?.trim()) handles.atcoder = atcoder.trim()
+                      if (hackerearth?.trim()) handles.hackerearth = hackerearth.trim()
+                      if (gfg?.trim()) handles.gfg = gfg.trim()
+                      if (code360?.trim()) handles.code360 = code360.trim()
+                      if (coderbyte?.trim()) handles.coderbyte = coderbyte.trim()
+                      if (github?.trim()) handles.github = github.trim()
+                      if (linkedin?.trim()) handles.linkedin = linkedin.trim()
+                      if (twitter?.trim()) handles.twitter = twitter.trim()
+                      const solved: any = {}
+                      const body: any = {
+                        displayName: displayName?.trim() || undefined,
+                        bio: bio?.trim() || undefined,
+                        website: websiteValue,
+                        handles: Object.keys(handles).length ? handles : undefined,
+                        settings: {},
+                        solved: Object.keys(solved).length ? solved : undefined
+                      }
+                      try {
+                        const res = await api.put('/users/me', body)
+                        if (res && res.user) {
+                          await refresh()
+                          setOpen(false)
+                        }
+                      } catch (e) {
+                        // ignore
+                      } finally {
+                        setSaving(false)
+                      }
+                    }}>Save</Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Profile Details */}
+          <div className="mt-20 mb-8 px-8">
+            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+              <div>
+                <h1 className="text-3xl font-bold">{viewUser?.displayName || viewUser?.email}</h1>
+                <p className="text-muted-foreground">@{viewUser?.username}</p>
+                {searchParams.get('needUsername') === '1' && user && (viewUser?.id === user.id) && (
+                  <div className="mt-3 p-3 border rounded-lg bg-card">
+                    <div className="text-xs mb-2">Choose a username to complete sign up</div>
+                    <div className="flex gap-2">
+                      <Input placeholder="yourhandle" value={newUsername} onChange={(e) => setNewUsername(e.target.value)} />
+                      <Button size="sm" onClick={async () => {
+                        setUsernameMsg(null)
+                        if (!newUsername) { setUsernameMsg('Enter a username'); return }
+                        const ok = await api.safeGet(`/auth/check-username?username=${encodeURIComponent(newUsername)}`)
+                        if (!ok?.available) { setUsernameMsg('Username is taken'); return }
+                        const res = await api.safePost('/users/me/username', { username: newUsername })
+                        if (res && res.user) {
+                          await refresh()
+                          setUsernameMsg('Saved')
+                          const params = new URLSearchParams(window.location.search)
+                          params.set('u', newUsername)
+                          params.delete('needUsername')
+                          const url = `${window.location.pathname}?${params.toString()}`
+                          window.history.replaceState(null, '', url)
+                        }
+                      }}>Save</Button>
+                    </div>
+                    {usernameMsg && (<div className="text-xs mt-2 text-muted-foreground">{usernameMsg}</div>)}
+                  </div>
+                )}
+                <p className="mt-2 text-muted-foreground max-w-lg">
+                  {user?.profile?.bio || ""}
+                </p>
+                <div className="flex flex-wrap gap-4 mt-4 text-sm text-muted-foreground">
+                  <span className="flex items-center gap-1">
+                    <Calendar className="h-4 w-4" />
+                    Joined {viewUser?.createdAt ? new Date(viewUser.createdAt).toLocaleDateString() : ''}
+                  </span>
+                  {viewUser?.profile?.website && (
+                    <a href={viewUser.profile.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors">
+                      <LinkIcon className="h-4 w-4" />
+                      {viewUser.profile.website}
+                    </a>
+                  )}
+                  {viewUser?.profile?.codeforces && (
+                    <a href={`https://codeforces.com/profile/${viewUser.profile.codeforces}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors">
+                      <Github className="h-4 w-4" />
+                      Codeforces @{viewUser.profile.codeforces}
+                    </a>
+                  )}
+                  {viewUser?.profile?.leetcode && (
+                    <a href={`https://leetcode.com/${viewUser.profile.leetcode}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors">
+                      <LinkIcon className="h-4 w-4" />
+                      LeetCode @{viewUser.profile.leetcode}
+                    </a>
+                  )}
+                  {viewUser?.profile?.coderbyte && (
+                    <a href={`https://coderbyte.com/profile/${viewUser.profile.coderbyte}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors">
+                      <LinkIcon className="h-4 w-4" />
+                      Coderbyte @{viewUser.profile.coderbyte}
+                    </a>
+                  )}
+                  {viewUser?.profile?.github && (
+                    <a href={`https://github.com/${viewUser.profile.github.replace('https://github.com/','')}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors">
+                      <Github className="h-4 w-4" />
+                      GitHub @{viewUser.profile.github.replace('https://github.com/','')}
+                    </a>
+                  )}
+                  {viewUser?.profile?.linkedin && (
+                    <a href={viewUser.profile.linkedin.startsWith('http') ? viewUser.profile.linkedin : `https://linkedin.com/in/${viewUser.profile.linkedin}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors">
+                      <LinkIcon className="h-4 w-4" />
+                      LinkedIn
+                    </a>
+                  )}
+                  {viewUser?.profile?.twitter && (
+                    <a href={viewUser.profile.twitter.startsWith('http') ? viewUser.profile.twitter : `https://twitter.com/${viewUser.profile.twitter}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors">
+                      <Twitter className="h-4 w-4" />
+                      X @{viewUser.profile.twitter.replace('https://twitter.com/','')}
+                    </a>
+                  )}
+                </div>
+                <div className="flex gap-2 mt-4" />
+              </div>
+              
+              <div className="flex gap-6 text-center">
+                <div>
+                  <div className="text-2xl font-bold">{viewUser?._count?.followers ?? (stats ? stats.followers : '—')}</div>
+                  <div className="text-sm text-muted-foreground">Followers</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold">{viewUser?._count?.following ?? '—'}</div>
+                  <div className="text-sm text-muted-foreground">Following</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold">{viewUser?._count?.posts ?? (stats ? stats.posts : '—')}</div>
+                  <div className="text-sm text-muted-foreground">Posts</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-primary">{problemsTotal ?? '—'}</div>
+                  <div className="text-sm text-muted-foreground">Problems</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bento Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 px-4 md:px-8">
+            {/* Contribution Heatmap - Full width */}
+            <BentoCard 
+              className="md:col-span-2 lg:col-span-3"
+              title="Contribution Activity"
+              subtitle="Your coding activity over the past year"
+              icon={<Activity className="h-5 w-5" />}
+            >
+              <ContributionHeatmap profile={viewUser?.profile} />
+            </BentoCard>
+
+            {/* Platform Stats - 2 columns */}
+            <BentoCard 
+              className="md:col-span-2"
+              title="Platform Stats"
+              subtitle="Your performance across platforms"
+              icon={<Code className="h-5 w-5" />}
+            >
+              <PlatformStats 
+                platformStats={viewUser?.platformStats} 
+                userId={viewUser?.id} 
+                onUpdate={refresh} 
+              />
+            </BentoCard>
+
+            {/* Global Rank */}
+            <BentoCard 
+              title="Global Rank"
+              subtitle="OneProfile leaderboard"
+              icon={<Trophy className="h-5 w-5" />}
+            >
+              <div className="flex flex-col items-center justify-center py-8">
+                <div className="text-5xl font-bold text-gradient">{stats ? `#${stats.rank}` : '—'}</div>
+                <div className="text-sm text-muted-foreground mt-2">Your rank on OneProfile</div>
+              </div>
+            </BentoCard>
+
+            {/* Skills Radar */}
+            <BentoCard 
+              className="lg:col-span-2"
+              title="Skills Analysis"
+              subtitle="Based on problems solved"
+              icon={<Target className="h-5 w-5" />}
+            >
+              <SkillsRadar profile={viewUser?.profile} />
+            </BentoCard>
+
+            {/* Recent Activity */}
+            <BentoCard 
+              title="Recent Activity"
+              subtitle="Latest submissions"
+              icon={<Activity className="h-5 w-5" />}
+            >
+              <div className="space-y-3">
+                {recent.length === 0 && <div className="text-muted-foreground text-sm">No recent posts</div>}
+                {recent.map((a) => (
+                  <div key={a.id} className="flex items-center justify-between py-2 border-b border-border/50 last:border-0">
+                    <div className="text-sm font-medium max-w-md truncate">{a.content}</div>
+                    <div className="text-xs text-muted-foreground">{new Date(a.createdAt).toLocaleString()}</div>
+                  </div>
+                ))}
+              </div>
+            </BentoCard>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default Profile;
