@@ -14,11 +14,18 @@ const platformColors: Record<string, string> = {
   LeetCode: "bg-yellow-500/10 text-yellow-500 border-yellow-500/20",
   AtCoder: "bg-blue-500/10 text-blue-500 border-blue-500/20",
   CodeChef: "bg-orange-500/10 text-orange-500 border-orange-500/20",
+  HackerRank: "bg-green-500/10 text-green-500 border-green-500/20",
+  HackerEarth: "bg-blue-500/10 text-blue-500 border-blue-500/20",
 };
 
 const Contests = () => {
   const [contests, setContests] = useState<Contest[]>([])
   const [loading, setLoading] = useState(true)
+  const [filter, setFilter] = useState("All Platforms")
+  
+  const filteredContests = filter === "All Platforms" 
+    ? contests 
+    : contests.filter(c => c.source === filter)
   useEffect(() => {
     api.safeGet('/contests/upcoming').then((data) => {
       setContests(data?.contests || [])
@@ -59,9 +66,20 @@ const Contests = () => {
 
           {/* Filters */}
           <div className="flex flex-wrap gap-2 mb-8">
-            <Button variant="secondary" size="sm">All Platforms</Button>
+            <Button 
+              variant={filter === "All Platforms" ? "secondary" : "outline"} 
+              size="sm"
+              onClick={() => setFilter("All Platforms")}
+            >
+              All Platforms
+            </Button>
             {Object.keys(platformColors).map((platform) => (
-              <Button key={platform} variant="outline" size="sm">
+              <Button 
+                key={platform} 
+                variant={filter === platform ? "secondary" : "outline"} 
+                size="sm"
+                onClick={() => setFilter(platform)}
+              >
                 {platform}
               </Button>
             ))}
@@ -75,8 +93,8 @@ const Contests = () => {
             </h2>
             <div className="grid gap-4">
               {loading && <div className="text-muted-foreground">Loading contests...</div>}
-              {!loading && contests.length === 0 && <div className="text-muted-foreground">No upcoming contests</div>}
-              {contests.map((contest) => (
+              {!loading && filteredContests.length === 0 && <div className="text-muted-foreground">No upcoming contests found</div>}
+              {filteredContests.map((contest) => (
                 <div 
                   key={contest.id}
                   className="group p-6 rounded-2xl bg-card border border-border/50 hover:border-primary/30 transition-all"
@@ -103,16 +121,17 @@ const Contests = () => {
                         </span>
                         <span className="flex items-center gap-1">
                           <Clock className="h-4 w-4" />
-                          {Math.round(contest.durationSeconds / 60)} minutes
+                          {Math.floor(contest.durationSeconds / 3600)} hours
                         </span>
                       </div>
                     </div>
-                    <div className="flex gap-2">
-                      <Button variant="outline" size="sm">
+                    
+                    <div className="flex items-center gap-2 w-full md:w-auto">
+                      <Button variant="outline" size="sm" className="flex-1 md:flex-none">
                         <Bell className="h-4 w-4 mr-2" />
                         Remind Me
                       </Button>
-                      <Button variant="glow" size="sm" asChild>
+                      <Button variant="glow" size="sm" className="flex-1 md:flex-none" asChild>
                         <a href={contest.url} target="_blank" rel="noopener noreferrer">
                           <ExternalLink className="h-4 w-4 mr-2" />
                           Register
