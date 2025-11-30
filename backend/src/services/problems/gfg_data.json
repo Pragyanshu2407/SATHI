@@ -1,0 +1,142 @@
+[
+  {
+    "id": "subarray-with-given-sum",
+    "title": "Subarray with given sum",
+    "url": "https://practice.geeksforgeeks.org/problems/subarray-with-given-sum/1",
+    "difficulty": "EASY",
+    "topics": ["Arrays", "Two Pointers", "Prefix Sum"]
+  },
+  {
+    "id": "missing-number-in-array",
+    "title": "Missing number in array",
+    "url": "https://practice.geeksforgeeks.org/problems/missing-number-in-array/1",
+    "difficulty": "EASY",
+    "topics": ["Arrays", "Bit Manipulation", "Math"]
+  },
+  {
+    "id": "kadanes-algorithm",
+    "title": "Kadane's Algorithm",
+    "url": "https://practice.geeksforgeeks.org/problems/kadanes-algorithm/1",
+    "difficulty": "MEDIUM",
+    "topics": ["Arrays", "Dynamic Programming"]
+  },
+  {
+    "id": "minimum-number-of-jumps",
+    "title": "Minimum number of jumps",
+    "url": "https://practice.geeksforgeeks.org/problems/minimum-number-of-jumps/1",
+    "difficulty": "MEDIUM",
+    "topics": ["Dynamic Programming", "Greedy", "Arrays"]
+  },
+  {
+    "id": "sort-an-array-of-0s-1s-and-2s",
+    "title": "Sort an array of 0s, 1s and 2s",
+    "url": "https://practice.geeksforgeeks.org/problems/sort-an-array-of-0s-1s-and-2s/1",
+    "difficulty": "EASY",
+    "topics": ["Arrays", "Sorting", "Two Pointers"]
+  },
+  {
+    "id": "leaders-in-an-array",
+    "title": "Leaders in an array",
+    "url": "https://practice.geeksforgeeks.org/problems/leaders-in-an-array/1",
+    "difficulty": "EASY",
+    "topics": ["Arrays"]
+  },
+  {
+    "id": "kth-smallest-element",
+    "title": "Kth smallest element",
+    "url": "https://practice.geeksforgeeks.org/problems/kth-smallest-element/1",
+    "difficulty": "MEDIUM",
+    "topics": ["Arrays", "Sorting", "Heap"]
+  },
+  {
+    "id": "majority-element",
+    "title": "Majority Element",
+    "url": "https://practice.geeksforgeeks.org/problems/majority-element/1",
+    "difficulty": "MEDIUM",
+    "topics": ["Arrays", "Sorting"]
+  },
+  {
+    "id": "parenthesis-checker",
+    "title": "Parenthesis Checker",
+    "url": "https://practice.geeksforgeeks.org/problems/parenthesis-checker/1",
+    "difficulty": "EASY",
+    "topics": ["Stack", "Strings"]
+  },
+  {
+    "id": "minimize-the-heights",
+    "title": "Minimize the Heights II",
+    "url": "https://practice.geeksforgeeks.org/problems/minimize-the-heights3351/1",
+    "difficulty": "MEDIUM",
+    "topics": ["Arrays", "Greedy"]
+  },
+  {
+    "id": "check-for-bst",
+    "title": "Check for BST",
+    "url": "https://practice.geeksforgeeks.org/problems/check-for-bst/1",
+    "difficulty": "EASY",
+    "topics": ["Trees", "Binary Search Tree"]
+  },
+  {
+    "id": "detect-loop-in-linked-list",
+    "title": "Detect Loop in linked list",
+    "url": "https://practice.geeksforgeeks.org/problems/detect-loop-in-linked-list/1",
+    "difficulty": "EASY",
+    "topics": ["Linked List", "Two Pointers"]
+  },
+  {
+    "id": "reverse-a-linked-list",
+    "title": "Reverse a linked list",
+    "url": "https://practice.geeksforgeeks.org/problems/reverse-a-linked-list/1",
+    "difficulty": "EASY",
+    "topics": ["Linked List"]
+  },
+  {
+    "id": "find-duplicates-in-an-array",
+    "title": "Find duplicates in an array",
+    "url": "https://practice.geeksforgeeks.org/problems/find-duplicates-in-an-array/1",
+    "difficulty": "EASY",
+    "topics": ["Arrays"]
+  },
+  {
+    "id": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "url": "https://practice.geeksforgeeks.org/problems/trapping-rain-water/1",
+    "difficulty": "MEDIUM",
+    "topics": ["Arrays", "Two Pointers", "Stack"]
+  },
+  {
+    "id": "pythagorean-triplet",
+    "title": "Pythagorean Triplet",
+    "url": "https://practice.geeksforgeeks.org/problems/pythagorean-triplet/1",
+    "difficulty": "MEDIUM",
+    "topics": ["Arrays", "Math"]
+  },
+  {
+    "id": "chocolate-distribution-problem",
+    "title": "Chocolate Distribution Problem",
+    "url": "https://practice.geeksforgeeks.org/problems/chocolate-distribution-problem/1",
+    "difficulty": "EASY",
+    "topics": ["Arrays", "Sorting"]
+  },
+  {
+    "id": "stock-buy-and-sell",
+    "title": "Stock buy and sell",
+    "url": "https://practice.geeksforgeeks.org/problems/stock-buy-and-sell/1",
+    "difficulty": "MEDIUM",
+    "topics": ["Arrays", "Dynamic Programming"]
+  },
+  {
+    "id": "longest-common-subsequence",
+    "title": "Longest Common Subsequence",
+    "url": "https://practice.geeksforgeeks.org/problems/longest-common-subsequence/1",
+    "difficulty": "MEDIUM",
+    "topics": ["Dynamic Programming", "Strings"]
+  },
+  {
+    "id": "0-1-knapsack-problem",
+    "title": "0 - 1 Knapsack Problem",
+    "url": "https://practice.geeksforgeeks.org/problems/0-1-knapsack-problem/1",
+    "difficulty": "MEDIUM",
+    "topics": ["Dynamic Programming"]
+  }
+]
