@@ -168,7 +168,7 @@ module.exports = { userRouter }
 userRouter.get('/leaderboard', async (req, res) => {
   const users = await prisma.user.findMany({
     include: {
-      _count: { select: { posts: true, followers: true } },
+      _count: { select: { posts: true, following: true } },
       profile: true,
       platformStats: true
     }
@@ -192,7 +192,7 @@ userRouter.get('/leaderboard', async (req, res) => {
     return {
       user: { id: u.id, displayName: u.displayName, username: u.username, avatarUrl: u.avatarUrl },
       posts: u._count.posts || 0,
-      followers: u._count.followers || 0,
+      followers: u._count.following || 0,
       problems
     }
   })
