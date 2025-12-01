@@ -41,10 +41,17 @@ socialRouter.post('/unfollow/:userId', requireAuth, async (req, res) => {
 })
 
 socialRouter.get('/feed', requireAuth, async (req, res) => {
-  const following = await prisma.follow.findMany({ where: { followerId: req.userId } })
-  const ids = [req.userId, ...following.map(f => f.followingId)]
+  const type = req.query.type || 'following'
+  let where = {}
+
+  if (type === 'following') {
+    const following = await prisma.follow.findMany({ where: { followerId: req.userId } })
+    const ids = [req.userId, ...following.map(f => f.followingId)]
+    where = { authorId: { in: ids } }
+  }
+  
   const posts = await prisma.post.findMany({ 
-    where: { authorId: { in: ids } }, 
+    where, 
     orderBy: { createdAt: 'desc' }, 
     take: 50, 
     include: { author: { select: { id: true, username: true, displayName: true, avatarUrl: true } } } 

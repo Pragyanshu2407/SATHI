@@ -24,12 +24,15 @@ export default function Feed() {
   const [posting, setPosting] = useState(false)
   const { user } = useAuth()
 
+  const [feedType, setFeedType] = useState<'following' | 'global'>('following')
+
   useEffect(() => {
-    api.safeGet('/social/feed').then(data => {
+    setLoading(true)
+    api.safeGet(`/social/feed?type=${feedType}`).then(data => {
       if (data && data.posts) setPosts(data.posts)
       setLoading(false)
     })
-  }, [])
+  }, [feedType])
 
   const handlePost = async () => {
     if (!newPost.trim()) return
@@ -41,7 +44,9 @@ export default function Feed() {
       achievementPlatform: achievementPlatform || undefined
     })
     if (res && res.post) {
-      setPosts([res.post, ...posts])
+      if (feedType === 'following' || feedType === 'global') {
+         setPosts([res.post, ...posts])
+      }
       setNewPost("")
       setImageUrl("")
       setAchievementTitle("")
@@ -52,7 +57,7 @@ export default function Feed() {
     setPosting(false)
   }
 
-  if (loading) {
+  if (loading && posts.length === 0) {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
@@ -69,7 +74,23 @@ export default function Feed() {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main className="pt-24 pb-12 container mx-auto px-4 max-w-2xl">
-        <h1 className="text-3xl font-bold mb-8">Your Feed</h1>
+        <div className="flex items-center justify-between mb-8">
+          <h1 className="text-3xl font-bold">Your Feed</h1>
+          <div className="flex bg-muted rounded-lg p-1">
+            <button 
+              onClick={() => setFeedType('following')}
+              className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${feedType === 'following' ? 'bg-background shadow-sm text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+            >
+              Following
+            </button>
+            <button 
+              onClick={() => setFeedType('global')}
+              className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${feedType === 'global' ? 'bg-background shadow-sm text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+            >
+              Global
+            </button>
+          </div>
+        </div>
         
         {/* Create Post */}
         <Card className="mb-8 border-border/50 bg-card/50 backdrop-blur-sm">
