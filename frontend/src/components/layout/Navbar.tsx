@@ -66,8 +66,8 @@ export function Navbar() {
             <div className="h-8 w-8 rounded-lg bg-gradient-primary flex items-center justify-center shadow-lg shadow-primary/20 group-hover:shadow-primary/40 transition-shadow">
               <Code className="h-5 w-5 text-primary-foreground" />
             </div>
-            <span className="text-xl font-bold">
-              One<span className="text-gradient">Profile</span>
+            <span className="text-3xl font-bold" style={{ fontFamily: "'Great Vibes', cursive" }}>
+              Sathi
             </span>
           </Link>
 
