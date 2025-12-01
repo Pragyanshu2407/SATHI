@@ -454,29 +454,112 @@ router.get('/problems/search', requireAuth, async (req, res) => {
   }
 })
 
-// AI Suggestor (Stub)
+
+
+// AI Suggestor / Daily Recommendations
 router.get('/ai/suggest', requireAuth, async (req, res) => {
   try {
-    // Heuristic: Find user's weakest topics
-    // 1. Get user's solved problems
-    // 2. Count topics
-    // 3. Find topics with low counts but high global popularity?
-    // For now, just return random easy problems the user hasn't solved.
-    
-    // Fetch random 5 unsolved EASY problems
-    // This is expensive in SQL without proper exclusion logic.
-    // Simplified: Fetch 50 random EASY problems, filter in JS.
-    
-    const suggestions = await prisma.problem.findMany({
-      where: { difficulty: 'EASY' },
-      take: 5,
-      orderBy: { createdAt: 'desc' } // Just recent ones for now
+    // 1. Get today's date in IST (UTC+5:30)
+    const now = new Date()
+    const istOffset = 5.5 * 60 * 60 * 1000
+    const istDate = new Date(now.getTime() + istOffset)
+    const dateStr = istDate.toISOString().split('T')[0]
+
+    // 2. Check if daily challenge exists
+    let challenge = await prisma.dailyChallenge.findUnique({
+      where: { date: dateStr },
+      include: { items: { include: { problem: true } } }
     })
+
+    if (!challenge) {
+      // 3. Generate new challenge
+      const { getLeetCodeDailyProblem } = require('../../services/scraper')
+      
+      // a. Fetch LC Daily
+      const lcDaily = await getLeetCodeDailyProblem()
+      let lcProblemId = null
+      
+      if (lcDaily) {
+        // Find or create LC problem
+        let p = await prisma.problem.findUnique({
+          where: { platform_externalId: { platform: 'LEETCODE', externalId: lcDaily.titleSlug } }
+        })
+        if (!p) {
+          p = await prisma.problem.create({
+            data: {
+              platform: 'LEETCODE',
+              externalId: lcDaily.titleSlug,
+              title: lcDaily.title,
+              url: lcDaily.url,
+              difficulty: lcDaily.difficulty,
+              topics: []
+            }
+          })
+        }
+        lcProblemId = p.id
+      }
+
+      // b. Fetch random problems
+      // 1 Easy, 2 Medium, 1 Hard OR CF<2000, 1 CF>2000
+      const getRandom = async (where, count) => {
+        const total = await prisma.problem.count({ where })
+        if (total === 0) return []
+        const skip = Math.max(0, Math.floor(Math.random() * total) - count)
+        return prisma.problem.findMany({ where, take: count, skip })
+      }
+
+      const easy = await getRandom({ difficulty: 'EASY' }, 1)
+      const medium = await getRandom({ difficulty: 'MEDIUM' }, 2)
+      
+      // Hard or CF < 2000
+      const hardOrCfLow = Math.random() > 0.5 
+        ? await getRandom({ difficulty: 'HARD' }, 1)
+        : await getRandom({ platform: 'CODEFORCES', rating: { lt: 2000 } }, 1)
+
+      // CF > 2000
+      const cfHigh = await getRandom({ platform: 'CODEFORCES', rating: { gt: 2000 } }, 1)
+
+      const selectedProblems = [
+        ...easy,
+        ...medium,
+        ...hardOrCfLow,
+        ...cfHigh
+      ].filter(p => p.id !== lcProblemId) // Avoid duplicate if LC daily is picked randomly
+
+      // Create Challenge
+      challenge = await prisma.dailyChallenge.create({
+        data: {
+          date: dateStr,
+          items: {
+            create: [
+              ...(lcProblemId ? [{ problemId: lcProblemId, isLeetCodeDaily: true }] : []),
+              ...selectedProblems.map(p => ({ problemId: p.id, isLeetCodeDaily: false }))
+            ]
+          }
+        },
+        include: { items: { include: { problem: true } } }
+      })
+    }
+
+    // Format response
+    const suggestions = challenge.items.map(item => ({
+      ...item.problem,
+      isLeetCodeDaily: item.isLeetCodeDaily
+    }))
 
     res.json(suggestions)
   } catch (error) {
-    console.error('AI suggest error:', error)
-    res.status(500).json({ error: 'Failed to get suggestions' })
+    console.error('Daily suggest error:', error)
+    // Fallback to random if DB fails (e.g. schema not updated yet)
+    try {
+      const suggestions = await prisma.problem.findMany({
+        where: { difficulty: 'EASY' },
+        take: 6
+      })
+      res.json(suggestions)
+    } catch (e) {
+      res.status(500).json({ error: 'Failed to get suggestions' })
+    }
   }
 })
 

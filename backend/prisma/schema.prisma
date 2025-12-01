@@ -166,6 +166,7 @@ model Problem {
   @@unique([platform, externalId])
   sheetProblems SheetProblem[]
   messages      Message[]
+  dailyChallengeItems DailyChallengeItem[]
 }
 
 model Sheet {
@@ -234,4 +235,23 @@ model UserSheetFollow {
   sheet     Sheet    @relation(fields: [sheetId], references: [id])
 
   @@unique([userId, sheetId])
+}
+
+model DailyChallenge {
+  id        String   @id @default(uuid())
+  date      String   @unique // YYYY-MM-DD
+  createdAt DateTime @default(now())
+  items     DailyChallengeItem[]
+}
+
+model DailyChallengeItem {
+  id               String         @id @default(uuid())
+  dailyChallengeId String
+  problemId        String
+  isLeetCodeDaily  Boolean        @default(false)
+  
+  dailyChallenge   DailyChallenge @relation(fields: [dailyChallengeId], references: [id])
+  problem          Problem        @relation(fields: [problemId], references: [id])
+
+  @@unique([dailyChallengeId, problemId])
 }

@@ -269,6 +269,45 @@ async function getCodeChefHeatmap(username) {
   }
 }
 
+
+async function getLeetCodeDailyProblem() {
+  try {
+    const query = `
+      query questionOfToday {
+        activeDailyCodingChallengeQuestion {
+          date
+          link
+          question {
+            title
+            titleSlug
+            difficulty
+          }
+        }
+      }
+    `
+    const resp = await fetch('https://leetcode.com/graphql', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...headers },
+      body: JSON.stringify({ query })
+    })
+    
+    const data = await resp.json()
+    const q = data?.data?.activeDailyCodingChallengeQuestion
+    if (!q) return null
+
+    return {
+      title: q.question.title,
+      titleSlug: q.question.titleSlug,
+      difficulty: q.question.difficulty.toUpperCase(),
+      url: `https://leetcode.com${q.link}`,
+      date: q.date
+    }
+  } catch (e) {
+    console.error('LeetCode daily error:', e)
+    return null
+  }
+}
+
 module.exports = {
   scrapeLeetcode,
   scrapeCodeforces,
@@ -280,5 +319,6 @@ module.exports = {
   scrapeCoderbyte,
   getLeetCodeHeatmap,
   getCodeforcesHeatmap,
-  getCodeChefHeatmap
+  getCodeChefHeatmap,
+  getLeetCodeDailyProblem
 }

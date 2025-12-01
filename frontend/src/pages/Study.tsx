@@ -36,6 +36,7 @@ type Suggestion = {
   url: string;
   difficulty: string;
   platform: string;
+  isLeetCodeDaily?: boolean;
 }
 
 const Study = () => {
@@ -120,7 +121,7 @@ const Study = () => {
               {/* AI Recommendations */}
               <div className="p-5 rounded-2xl bg-gradient-to-br from-primary/5 to-transparent border border-primary/20">
                 <h3 className="font-semibold mb-4 flex items-center gap-2 text-primary">
-                  <Sparkles className="h-4 w-4" /> Recommended
+                  <Sparkles className="h-4 w-4" /> Today's Recommendations
                 </h3>
                 <div className="space-y-3">
                   {suggestions.length === 0 ? (
@@ -132,9 +133,17 @@ const Study = () => {
                         href={p.url} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="block p-3 rounded-lg bg-background/50 border hover:border-primary/30 transition-all"
+                        className={cn(
+                          "block p-3 rounded-lg border transition-all",
+                          p.isLeetCodeDaily 
+                            ? "bg-yellow-500/10 border-yellow-500/50 hover:border-yellow-500" 
+                            : "bg-background/50 border-border hover:border-primary/30"
+                        )}
                       >
-                        <div className="font-medium text-sm truncate">{p.title}</div>
+                        <div className="font-medium text-sm truncate flex items-center gap-2">
+                          {p.title}
+                          {p.isLeetCodeDaily && <Badge variant="outline" className="text-[10px] border-yellow-500 text-yellow-500 h-4 px-1">Daily</Badge>}
+                        </div>
                         <div className="flex gap-2 mt-1">
                           <Badge variant="secondary" className="text-[10px] h-5">{p.difficulty}</Badge>
                           <span className="text-[10px] text-muted-foreground uppercase">{p.platform}</span>
