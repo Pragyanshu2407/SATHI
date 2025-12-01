@@ -103,6 +103,7 @@ router.get('/sheets/:id', requireAuth, async (req, res) => {
     sheet.problems.forEach(sp => {
       const p = {
         ...sp.problem,
+        sheetProblemId: sp.id, // Add this
         order: sp.order,
         category: sp.category,
         isSolved: completedSet.has(sp.problemId)
@@ -166,20 +167,66 @@ router.post('/sheets/:id/follow', requireAuth, async (req, res) => {
 // Create custom sheet
 router.post('/sheets', requireAuth, async (req, res) => {
   try {
-    const { title, description, isPublic } = req.body
+    const { title, description, isPublic, sections, ungroupedProblems } = req.body
     if (!title) return res.status(400).json({ error: 'Title is required' })
 
-    const sheet = await prisma.sheet.create({
-      data: {
-        title,
-        description,
-        isPublic: isPublic || false,
-        authorId: req.user.userId,
-        type: 'USER'
+    const result = await prisma.$transaction(async (tx) => {
+      // 1. Create Sheet
+      const sheet = await tx.sheet.create({
+        data: {
+          title,
+          description,
+          isPublic: isPublic || false,
+          authorId: req.user.userId,
+          type: 'USER'
+        }
+      })
+
+      let problemOrder = 0
+
+      // 2. Create Sections and their problems
+      if (sections && Array.isArray(sections)) {
+        for (const [index, sectionData] of sections.entries()) {
+          const section = await tx.sheetSection.create({
+            data: {
+              sheetId: sheet.id,
+              title: sectionData.title,
+              order: index
+            }
+          })
+
+          if (sectionData.problems && Array.isArray(sectionData.problems)) {
+            for (const problemId of sectionData.problems) {
+              await tx.sheetProblem.create({
+                data: {
+                  sheetId: sheet.id,
+                  sectionId: section.id,
+                  problemId: problemId,
+                  order: problemOrder++
+                }
+              })
+            }
+          }
+        }
       }
+
+      // 3. Create Ungrouped Problems
+      if (ungroupedProblems && Array.isArray(ungroupedProblems)) {
+        for (const problemId of ungroupedProblems) {
+          await tx.sheetProblem.create({
+            data: {
+              sheetId: sheet.id,
+              problemId: problemId,
+              order: problemOrder++
+            }
+          })
+        }
+      }
+
+      return sheet
     })
 
-    res.json(sheet)
+    res.json(result)
   } catch (error) {
     console.error('Create sheet error:', error)
     res.status(500).json({ error: 'Failed to create sheet' })
@@ -240,22 +287,17 @@ router.post('/sheets/:id/problems', requireAuth, async (req, res) => {
 
     const created = []
     for (const problemId of problemIds) {
-      // Check if already exists
-      const exists = await prisma.sheetProblem.findUnique({
-        where: { sheetId_problemId: { sheetId, problemId } }
+      // Allow duplicates as per schema design (no unique constraint)
+      const sp = await prisma.sheetProblem.create({
+        data: {
+          sheetId,
+          problemId,
+          sectionId: sectionId || null,
+          category: category || null,
+          order: nextOrder++
+        }
       })
-      if (!exists) {
-        const sp = await prisma.sheetProblem.create({
-          data: {
-            sheetId,
-            problemId,
-            sectionId: sectionId || null,
-            category: category || null,
-            order: nextOrder++
-          }
-        })
-        created.push(sp)
-      }
+      created.push(sp)
     }
 
     res.json({ added: created.length })
@@ -303,6 +345,102 @@ router.post('/sheets/:id/toggle/:problemId', requireAuth, async (req, res) => {
   } catch (error) {
     console.error('Toggle progress error:', error)
     res.status(500).json({ error: 'Failed to update progress' })
+  }
+})
+
+// Update sheet
+router.put('/sheets/:id', requireAuth, async (req, res) => {
+  try {
+    const { title, description, isPublic } = req.body
+    const sheet = await prisma.sheet.findUnique({ where: { id: req.params.id } })
+    
+    if (!sheet) return res.status(404).json({ error: 'Sheet not found' })
+    if (sheet.authorId !== req.user.userId) return res.status(403).json({ error: 'Not authorized' })
+
+    const updated = await prisma.sheet.update({
+      where: { id: req.params.id },
+      data: { title, description, isPublic }
+    })
+    res.json(updated)
+  } catch (error) {
+    console.error('Update sheet error:', error)
+    res.status(500).json({ error: 'Failed to update sheet' })
+  }
+})
+
+// Delete sheet
+router.delete('/sheets/:id', requireAuth, async (req, res) => {
+  try {
+    const sheet = await prisma.sheet.findUnique({ where: { id: req.params.id } })
+    if (!sheet) return res.status(404).json({ error: 'Sheet not found' })
+    if (sheet.authorId !== req.user.userId) return res.status(403).json({ error: 'Not authorized' })
+
+    // Cascade delete is handled by Prisma schema for sections/problems if configured, 
+    // but let's check. Schema says `onDelete: Cascade` for `SheetSection` and `SheetProblem` (relation to Sheet).
+    // So deleting sheet is enough.
+    await prisma.sheet.delete({ where: { id: req.params.id } })
+    res.json({ success: true })
+  } catch (error) {
+    console.error('Delete sheet error:', error)
+    res.status(500).json({ error: 'Failed to delete sheet' })
+  }
+})
+
+// Delete section
+router.delete('/sheets/:id/sections/:sectionId', requireAuth, async (req, res) => {
+  try {
+    const { id: sheetId, sectionId } = req.params
+    const sheet = await prisma.sheet.findUnique({ where: { id: sheetId } })
+    if (!sheet) return res.status(404).json({ error: 'Sheet not found' })
+    if (sheet.authorId !== req.user.userId) return res.status(403).json({ error: 'Not authorized' })
+
+    // Delete section. Problems in this section need to be handled.
+    // Schema: `SheetProblem` -> `section` relation does NOT have cascade.
+    // We should delete the problems in this section first.
+    await prisma.sheetProblem.deleteMany({
+      where: { sectionId }
+    })
+
+    await prisma.sheetSection.delete({ where: { id: sectionId } })
+    res.json({ success: true })
+  } catch (error) {
+    console.error('Delete section error:', error)
+    res.status(500).json({ error: 'Failed to delete section' })
+  }
+})
+
+// Remove problem from sheet
+router.delete('/sheets/:id/problems/:sheetProblemId', requireAuth, async (req, res) => {
+  try {
+    const { id: sheetId, sheetProblemId } = req.params
+    const sheet = await prisma.sheet.findUnique({ where: { id: sheetId } })
+    if (!sheet) return res.status(404).json({ error: 'Sheet not found' })
+    if (sheet.authorId !== req.user.userId) return res.status(403).json({ error: 'Not authorized' })
+
+    await prisma.sheetProblem.delete({ where: { id: sheetProblemId } })
+    res.json({ success: true })
+  } catch (error) {
+    console.error('Delete problem error:', error)
+    res.status(500).json({ error: 'Failed to delete problem' })
+  }
+})
+
+// Search problems
+router.get('/problems/search', requireAuth, async (req, res) => {
+  try {
+    const { q } = req.query
+    if (!q || q.length < 2) return res.json([])
+
+    const problems = await prisma.problem.findMany({
+      where: {
+        title: { contains: q, mode: 'insensitive' }
+      },
+      take: 20
+    })
+    res.json(problems)
+  } catch (error) {
+    console.error('Search problems error:', error)
+    res.status(500).json({ error: 'Failed to search problems' })
   }
 })
 

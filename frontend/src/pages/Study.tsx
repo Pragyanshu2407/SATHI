@@ -9,7 +9,6 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
 import { useNavigate } from "react-router-dom";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -50,11 +49,8 @@ const Study = () => {
   const [loading, setLoading] = useState(true)
   
   // Create Sheet State
-  const [isCreateOpen, setIsCreateOpen] = useState(false)
-  const [newSheet, setNewSheet] = useState({ title: '', description: '', isPublic: false })
-
   const [filter, setFilter] = useState('all')
-
+  
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -88,19 +84,6 @@ const Study = () => {
     fetchData()
   }, [user, filter])
 
-  const handleCreateSheet = async () => {
-    try {
-      const res = await api.post('/study/sheets', newSheet)
-      setSheets([res, ...sheets])
-      setIsCreateOpen(false)
-      setNewSheet({ title: '', description: '', isPublic: false })
-      toast({ title: "Success", description: "Sheet created successfully" })
-      navigate(`/study/sheet/${res.id}`)
-    } catch (e) {
-      toast({ title: "Error", description: "Failed to create sheet", variant: "destructive" })
-    }
-  }
-
   const handleFollow = async (e: React.MouseEvent, sheetId: string) => {
     e.stopPropagation()
     try {
@@ -126,47 +109,9 @@ const Study = () => {
               <h1 className="text-3xl font-bold mb-2">Study Sheets</h1>
               <p className="text-muted-foreground">Curated paths to master Data Structures & Algorithms</p>
             </div>
-            <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
-              <DialogTrigger asChild>
-                <Button className="gap-2">
-                  <Plus className="h-4 w-4" /> Create Custom Sheet
-                </Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Create New Sheet</DialogTitle>
-                </DialogHeader>
-                <div className="space-y-4 py-4">
-                  <div className="space-y-2">
-                    <Label>Title</Label>
-                    <Input 
-                      value={newSheet.title} 
-                      onChange={e => setNewSheet({...newSheet, title: e.target.value})}
-                      placeholder="e.g., DP Practice"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label>Description</Label>
-                    <Textarea 
-                      value={newSheet.description} 
-                      onChange={e => setNewSheet({...newSheet, description: e.target.value})}
-                      placeholder="What is this sheet about?"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <Label>Public Sheet</Label>
-                    <Switch 
-                      checked={newSheet.isPublic}
-                      onCheckedChange={c => setNewSheet({...newSheet, isPublic: c})}
-                    />
-                  </div>
-                </div>
-                <DialogFooter>
-                  <Button variant="outline" onClick={() => setIsCreateOpen(false)}>Cancel</Button>
-                  <Button onClick={handleCreateSheet}>Create</Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
+            <Button className="gap-2" onClick={() => navigate('/study/create')}>
+              <Plus className="h-4 w-4" /> Create Custom Sheet
+            </Button>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">

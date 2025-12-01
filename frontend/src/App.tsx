@@ -14,6 +14,9 @@ import Problems from "./pages/Problems";
 import Feed from "./pages/Feed";
 import NotFound from "./pages/NotFound";
 
+import { AuthProvider, useAuth } from "@/hooks/useAuth";
+import CreateSheet from "./pages/CreateSheet";
+
 const queryClient = new QueryClient();
 
 const RequireAuth = ({ children }: { children: JSX.Element }) => {
@@ -37,6 +40,7 @@ const App = () => (
             <Route path="/leaderboard" element={<RequireAuth><Leaderboard /></RequireAuth>} />
             <Route path="/contests" element={<RequireAuth><Contests /></RequireAuth>} />
             <Route path="/study" element={<RequireAuth><Study /></RequireAuth>} />
+            <Route path="/study/create" element={<RequireAuth><CreateSheet /></RequireAuth>} />
             <Route path="/study/sheet/:id" element={<RequireAuth><SheetDetail /></RequireAuth>} />
             <Route path="/problems" element={<RequireAuth><Problems /></RequireAuth>} />
             <Route path="/feed" element={<RequireAuth><Feed /></RequireAuth>} />
@@ -49,4 +53,3 @@ const App = () => (
 );
 
 export default App;
-import { AuthProvider, useAuth } from "@/hooks/useAuth";

@@ -26,6 +26,7 @@ type Problem = {
   isSolved: boolean;
   category?: string;
   topics: string[];
+  sheetProblemId?: string; // Added
 };
 
 type Section = {
@@ -61,12 +62,79 @@ const SheetDetail = () => {
   const [loading, setLoading] = useState(true);
 
   // Edit State
+  const [isEditing, setIsEditing] = useState(false);
+  const [editForm, setEditForm] = useState({ title: '', description: '', isPublic: false });
+
+  // Add Topic State
   const [isAddTopicOpen, setIsAddTopicOpen] = useState(false);
   const [newTopicTitle, setNewTopicTitle] = useState("");
+
+  // Add Problem State
   const [isAddProblemOpen, setIsAddProblemOpen] = useState(false);
+  const [selectedSectionId, setSelectedSectionId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<Problem[]>([]);
-  const [selectedSectionId, setSelectedSectionId] = useState<string | null>(null);
+  useEffect(() => {
+    if (sheet) {
+      setEditForm({ title: sheet.title, description: sheet.description, isPublic: sheet.isPublic });
+    }
+  }, [sheet]);
+
+  const handleUpdateSheet = async () => {
+    if (!sheet) return;
+    try {
+      const res = await api.put(`/study/sheets/${sheet.id}`, editForm);
+      setSheet(prev => prev ? { ...prev, ...res } : null);
+      setIsEditing(false);
+      toast({ title: "Success", description: "Sheet updated" });
+    } catch (e) {
+      toast({ title: "Error", description: "Failed to update sheet", variant: "destructive" });
+    }
+  };
+
+  const handleDeleteSheet = async () => {
+    if (!sheet || !confirm("Are you sure you want to delete this sheet? This action cannot be undone.")) return;
+    try {
+      await api.delete(`/study/sheets/${sheet.id}`);
+      toast({ title: "Success", description: "Sheet deleted" });
+      navigate('/study');
+    } catch (e) {
+      toast({ title: "Error", description: "Failed to delete sheet", variant: "destructive" });
+    }
+  };
+
+  const handleDeleteSection = async (sectionId: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!sheet || !confirm("Delete this section and all its questions?")) return;
+    try {
+      await api.delete(`/study/sheets/${sheet.id}/sections/${sectionId}`);
+      setSheet(prev => prev ? { ...prev, sections: prev.sections.filter(s => s.id !== sectionId) } : null);
+      toast({ title: "Success", description: "Section deleted" });
+    } catch (e) {
+      toast({ title: "Error", description: "Failed to delete section", variant: "destructive" });
+    }
+  };
+
+  const handleRemoveProblem = async (sheetProblemId: string) => {
+    if (!sheet || !confirm("Remove this question?")) return;
+    try {
+      await api.delete(`/study/sheets/${sheet.id}/problems/${sheetProblemId}`);
+      // Optimistic update
+      setSheet(prev => {
+          if (!prev) return null;
+          const newSections = prev.sections.map(s => ({
+              ...s,
+              problems: s.problems.filter(p => p.sheetProblemId !== sheetProblemId)
+          }));
+          const newUngrouped = prev.ungroupedProblems.filter(p => p.sheetProblemId !== sheetProblemId);
+          return { ...prev, sections: newSections, ungroupedProblems: newUngrouped, totalCount: prev.totalCount - 1 };
+      });
+      toast({ title: "Success", description: "Problem removed" });
+    } catch (e) {
+      toast({ title: "Error", description: "Failed to remove problem", variant: "destructive" });
+    }
+  };
+
 
   useEffect(() => {
     if (!id) return;
@@ -153,7 +221,7 @@ const SheetDetail = () => {
     }
   };
 
-  const isAuthor = user?.userId === sheet?.authorId;
+  const isAuthor = user?.id === sheet?.authorId;
 
   const ProblemRow = ({ problem }: { problem: Problem }) => (
     <div className={cn(
@@ -186,8 +254,18 @@ const SheetDetail = () => {
         )}>
           {problem.difficulty}
         </span>
-        <Youtube className="h-4 w-4 text-muted-foreground hover:text-red-500 cursor-pointer" />
-        <Star className="h-4 w-4 text-muted-foreground hover:text-yellow-500 cursor-pointer" />
+        {isEditing && problem.sheetProblemId && (
+            <Button variant="ghost" size="sm" className="h-6 w-6 p-0 text-red-500 hover:text-red-600 hover:bg-red-50" onClick={() => handleRemoveProblem(problem.sheetProblemId!)}>
+                <span className="sr-only">Remove</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </Button>
+        )}
+        {!isEditing && (
+            <>
+                <Youtube className="h-4 w-4 text-muted-foreground hover:text-red-500 cursor-pointer" />
+                <Star className="h-4 w-4 text-muted-foreground hover:text-yellow-500 cursor-pointer" />
+            </>
+        )}
       </div>
     </div>
   );
@@ -237,10 +315,47 @@ const SheetDetail = () => {
           <div className="mb-8 flex items-start justify-between">
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-2">
-                <h1 className="text-3xl font-bold">{sheet.title}</h1>
-                {sheet.isPublic ? <Globe className="h-4 w-4 text-muted-foreground" /> : <Lock className="h-4 w-4 text-muted-foreground" />}
+                {isEditing ? (
+                    <Input 
+                        value={editForm.title} 
+                        onChange={e => setEditForm({...editForm, title: e.target.value})} 
+                        className="text-3xl font-bold h-auto p-0 border-0 focus-visible:ring-0 bg-transparent"
+                    />
+                ) : (
+                    <h1 className="text-3xl font-bold">{sheet.title}</h1>
+                )}
+                {isEditing ? (
+                    <Button variant="ghost" size="sm" onClick={() => setEditForm({...editForm, isPublic: !editForm.isPublic})}>
+                        {editForm.isPublic ? <Globe className="h-4 w-4 text-green-500" /> : <Lock className="h-4 w-4 text-red-500" />}
+                    </Button>
+                ) : (
+                    sheet.isPublic ? <Globe className="h-4 w-4 text-muted-foreground" /> : <Lock className="h-4 w-4 text-muted-foreground" />
+                )}
               </div>
-              <p className="text-muted-foreground max-w-3xl mb-4">{sheet.description}</p>
+              {isEditing ? (
+                  <textarea 
+                    value={editForm.description} 
+                    onChange={e => setEditForm({...editForm, description: e.target.value})}
+                    className="w-full bg-transparent text-muted-foreground resize-none focus:outline-none"
+                    rows={3}
+                  />
+              ) : (
+                  <p className="text-muted-foreground max-w-3xl mb-4">{sheet.description}</p>
+              )}
+              
+              {isAuthor && (
+                  <div className="flex gap-2 mt-4">
+                      {isEditing ? (
+                          <>
+                            <Button size="sm" onClick={handleUpdateSheet}>Save Changes</Button>
+                            <Button size="sm" variant="outline" onClick={() => setIsEditing(false)}>Cancel</Button>
+                            <Button size="sm" variant="destructive" onClick={handleDeleteSheet}>Delete Sheet</Button>
+                          </>
+                      ) : (
+                          <Button size="sm" variant="outline" onClick={() => setIsEditing(true)}>Edit Sheet</Button>
+                      )}
+                  </div>
+              )}
             </div>
             {/* Progress Circle (Mocking the image) */}
             <div className="relative h-24 w-24 flex items-center justify-center">
@@ -294,6 +409,12 @@ const SheetDetail = () => {
                             <span className="font-semibold text-lg">{section.title}</span>
                             <div className="ml-auto flex items-center gap-4 text-sm text-muted-foreground font-normal">
                               <span>{solvedInSection} / {section.problems.length}</span>
+                              {isEditing && (
+                                  <Button variant="ghost" size="sm" className="h-6 w-6 p-0 text-red-500" onClick={(e) => handleDeleteSection(section.id, e)}>
+                                      <span className="sr-only">Delete Section</span>
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                                  </Button>
+                              )}
                             </div>
                           </div>
                         </AccordionTrigger>
@@ -322,7 +443,7 @@ const SheetDetail = () => {
                   </div>
                 )}
                 
-                {isAuthor && (
+                {isAuthor && isEditing && (
                   <div className="flex justify-center mt-8">
                      <DropdownMenu>
                       <DropdownMenuTrigger asChild>

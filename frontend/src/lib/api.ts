@@ -72,6 +72,14 @@ export const api = {
     }))
     if (!res.ok) throw new Error('api_error')
     return res.json()
+  },
+  async delete(path: string) {
+    const res = await withFallback((base) => fetch(`${base}${path}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${getToken()}` }
+    }))
+    if (!res.ok) throw new Error('api_error')
+    return res.json()
   }
 }
 
