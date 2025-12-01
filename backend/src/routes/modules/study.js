@@ -28,14 +28,22 @@ router.get('/sheets', requireAuth, async (req, res) => {
           select: { username: true, displayName: true, avatarUrl: true }
         },
         _count: {
-          select: { problems: true }
+          select: { problems: true, followers: true }
         },
         userProgress: {
           where: { userId: req.user.userId },
           select: { completedProblems: true }
+        },
+        followers: {
+          where: { userId: req.user.userId },
+          select: { id: true }
         }
       },
-      orderBy: { createdAt: 'desc' }
+      orderBy: [
+        { type: 'asc' },
+        { isPublic: 'desc' },
+        { followers: { _count: 'desc' } }
+      ]
     })
 
     const formatted = sheets.map(s => {
@@ -46,8 +54,8 @@ router.get('/sheets', requireAuth, async (req, res) => {
         progress: total > 0 ? Math.round((completed / total) * 100) : 0,
         completedCount: completed,
         totalCount: total,
-        followersCount: 0, // Placeholder
-        isFollowing: false // Placeholder
+        followersCount: s._count.followers,
+        isFollowing: s.followers.length > 0
       }
     })
 
