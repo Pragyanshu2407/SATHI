@@ -57,19 +57,6 @@ export default function Feed() {
     setPosting(false)
   }
 
-  if (loading && posts.length === 0) {
-    return (
-      <div className="min-h-screen bg-background">
-        <Navbar />
-        <main className="pt-24 pb-12 container mx-auto px-4 max-w-2xl">
-          {[1, 2, 3].map(i => (
-            <div key={i} className="mb-6 h-48 rounded-xl bg-card border border-border/50 animate-pulse" />
-          ))}
-        </main>
-      </div>
-    )
-  }
-
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -169,18 +156,30 @@ export default function Feed() {
           </CardContent>
         </Card>
         
-        {posts.length === 0 ? (
+        {loading ? (
+          <div className="space-y-6">
+            {[1, 2, 3].map(i => (
+              <div key={i} className="h-48 rounded-xl bg-card border border-border/50 animate-pulse" />
+            ))}
+          </div>
+        ) : posts.length === 0 ? (
           <div className="text-center py-12 border rounded-xl bg-card/50">
             <div className="h-16 w-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
               <UserPlus className="h-8 w-8 text-muted-foreground" />
             </div>
-            <h2 className="text-xl font-semibold mb-2">Your feed is empty</h2>
+            <h2 className="text-xl font-semibold mb-2">
+              {feedType === 'following' ? "Your feed is empty" : "No posts yet"}
+            </h2>
             <p className="text-muted-foreground mb-6 max-w-sm mx-auto">
-              Follow other developers to see their posts, achievements, and updates here.
+              {feedType === 'following' 
+                ? "Follow other developers to see their posts, achievements, and updates here."
+                : "Be the first to post something!"}
             </p>
-            <Button asChild>
-              <Link to="/leaderboard">Find People to Follow</Link>
-            </Button>
+            {feedType === 'following' && (
+              <Button asChild>
+                <Link to="/leaderboard">Find People to Follow</Link>
+              </Button>
+            )}
           </div>
         ) : (
           <div className="space-y-6">
