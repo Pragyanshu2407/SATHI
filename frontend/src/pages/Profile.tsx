@@ -22,7 +22,13 @@ import {
   Code,
   Activity,
   Mail,
-  MessageSquare
+  MessageSquare,
+  Linkedin,
+  Clock,
+  ExternalLink,
+  Bell,
+  Filter,
+  X
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useEffect, useState } from "react";
@@ -36,6 +42,31 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+
+function PlatformInput({ icon: Icon, name, prefix, value, onChange }: { icon: any, name: string, prefix: string, value: string, onChange: (val: string) => void }) {
+  return (
+    <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
+      <div className="flex items-center gap-2 w-40 shrink-0 text-muted-foreground">
+        <Icon className="h-5 w-5" />
+        <span className="font-medium text-foreground">{name}</span>
+      </div>
+      <div className="flex-1 flex items-center border rounded-md px-3 py-2 bg-background focus-within:ring-1 focus-within:ring-ring transition-all">
+        <span className="text-muted-foreground whitespace-nowrap select-none mr-0.5 text-sm">{prefix}</span>
+        <input 
+          className="flex-1 bg-transparent outline-none min-w-0 text-sm"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="username"
+        />
+        {value && (
+          <button onClick={() => onChange('')} className="ml-2 text-muted-foreground hover:text-foreground transition-colors">
+            <X className="h-4 w-4" />
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
 
 type LeaderRow = { rank: number, posts: number, followers: number, problems: number }
 
@@ -337,56 +368,40 @@ const Profile = () => {
                       </div>
                     </TabsContent>
                     <TabsContent value="platforms">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="grid gap-2">
-                          <Label htmlFor="codeforces">Codeforces</Label>
-                          <Input id="codeforces" value={codeforces} onChange={(e) => setCodeforces(e.target.value)} />
-                        </div>
-                        <div className="grid gap-2">
-                          <Label htmlFor="codechef">CodeChef</Label>
-                          <Input id="codechef" value={codechef} onChange={(e) => setCodechef(e.target.value)} />
-                        </div>
-                        <div className="grid gap-2">
-                          <Label htmlFor="leetcode">LeetCode</Label>
-                          <Input id="leetcode" value={leetcode} onChange={(e) => setLeetcode(e.target.value)} />
-                        </div>
-                        <div className="grid gap-2">
-                          <Label htmlFor="atcoder">AtCoder</Label>
-                          <Input id="atcoder" value={atcoder} onChange={(e) => setAtcoder(e.target.value)} />
-                        </div>
-
-                        <div className="grid gap-2">
-                          <Label htmlFor="hackerearth">HackerEarth</Label>
-                          <Input id="hackerearth" value={hackerearth} onChange={(e) => setHackerearth(e.target.value)} />
-                        </div>
-                        <div className="grid gap-2">
-                          <Label htmlFor="gfg">GeeksforGeeks</Label>
-                          <Input id="gfg" value={gfg} onChange={(e) => setGfg(e.target.value)} />
-                        </div>
-                        <div className="grid gap-2">
-                          <Label htmlFor="code360">Code360</Label>
-                          <Input id="code360" value={code360} onChange={(e) => setCode360(e.target.value)} />
-                        </div>
-                        <div className="grid gap-2">
-                          <Label htmlFor="coderbyte">Coderbyte</Label>
-                          <Input id="coderbyte" value={coderbyte} onChange={(e) => setCoderbyte(e.target.value)} />
-                        </div>
-                        
+                      <div className="space-y-4">
+                        <PlatformInput icon={Code} name="Codeforces" prefix="codeforces.com/profile/" value={codeforces} onChange={setCodeforces} />
+                        <PlatformInput icon={Code} name="LeetCode" prefix="leetcode.com/" value={leetcode} onChange={setLeetcode} />
+                        <PlatformInput icon={Code} name="CodeChef" prefix="codechef.com/users/" value={codechef} onChange={setCodechef} />
+                        <PlatformInput icon={Code} name="AtCoder" prefix="atcoder.jp/users/" value={atcoder} onChange={setAtcoder} />
+                        <PlatformInput icon={Code} name="HackerEarth" prefix="hackerearth.com/@" value={hackerearth} onChange={setHackerearth} />
+                        <PlatformInput icon={Code} name="GeeksforGeeks" prefix="geeksforgeeks.org/user/" value={gfg} onChange={setGfg} />
+                        <PlatformInput icon={Code} name="Code360" prefix="naukri.com/code360/profile/" value={code360} onChange={setCode360} />
+                        <PlatformInput icon={Code} name="Coderbyte" prefix="coderbyte.com/profile/" value={coderbyte} onChange={setCoderbyte} />
                       </div>
                     </TabsContent>
                     <TabsContent value="social">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="grid gap-2">
-                          <Label htmlFor="github">GitHub</Label>
-                          <Input id="github" value={github} onChange={(e) => setGithub(e.target.value)} />
-                        </div>
-                        <div className="grid gap-2">
-                          <Label htmlFor="linkedin">LinkedIn</Label>
-                          <Input id="linkedin" value={linkedin} onChange={(e) => setLinkedin(e.target.value)} />
-                        </div>
-                        <div className="grid gap-2 md:col-span-2">
-                          <Label htmlFor="twitter">X (Twitter)</Label>
-                          <Input id="twitter" value={twitter} onChange={(e) => setTwitter(e.target.value)} />
+                      <div className="space-y-4">
+                        <PlatformInput icon={Github} name="GitHub" prefix="github.com/" value={github} onChange={setGithub} />
+                        <PlatformInput icon={Linkedin} name="LinkedIn" prefix="linkedin.com/in/" value={linkedin} onChange={setLinkedin} />
+                        <PlatformInput icon={Twitter} name="X (Twitter)" prefix="twitter.com/" value={twitter} onChange={setTwitter} />
+                        <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
+                          <div className="flex items-center gap-2 w-40 shrink-0 text-muted-foreground">
+                            <LinkIcon className="h-5 w-5" />
+                            <span className="font-medium text-foreground">Website</span>
+                          </div>
+                          <div className="flex-1 flex items-center border rounded-md px-3 py-2 bg-background focus-within:ring-1 focus-within:ring-ring transition-all">
+                            <input 
+                              className="flex-1 bg-transparent outline-none min-w-0 text-sm"
+                              value={website}
+                              onChange={(e) => setWebsite(e.target.value)}
+                              placeholder="https://your-website.com"
+                            />
+                            {website && (
+                              <button onClick={() => setWebsite('')} className="ml-2 text-muted-foreground hover:text-foreground transition-colors">
+                                <X className="h-4 w-4" />
+                              </button>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </TabsContent>
@@ -503,13 +518,16 @@ const Profile = () => {
               <div>
                 <h1 className="text-3xl font-bold">{viewUser?.displayName || viewUser?.email}</h1>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-col gap-1">
                   <p className="text-muted-foreground">@{viewUser?.username}</p>
+                  
+                  {/* Action Buttons Row */}
                   {user && viewUser && user.id !== viewUser.id && (
-                    <>
+                    <div className="flex items-center gap-2 mt-2">
                       <Button 
                         size="sm" 
                         variant={isFollowing ? "secondary" : "default"}
+                        className="h-8"
                         onClick={async () => {
                           if (isFollowing) {
                             await api.post(`/social/unfollow/${viewUser.id}`)
@@ -526,23 +544,24 @@ const Profile = () => {
                       </Button>
                       {viewUser?.id && viewUser?.profile?.realTimeChats !== false && (
                         <Link to={`/chats/${viewUser.id}`}>
-                          <Button size="sm" variant="outline">
-                            <MessageSquare className="h-4 w-4 mr-2" />
+                          <Button size="sm" variant="outline" className="h-8">
+                            <MessageSquare className="h-3.5 w-3.5 mr-2" />
                             Message
                           </Button>
                         </Link>
                       )}
                       {viewUser?.username && viewUser?.profile?.threadMessages !== false && (
                         <Link to={`/threads?compose=${viewUser.username}`}>
-                          <Button size="sm" variant="outline">
-                            <Mail className="h-4 w-4 mr-2" />
+                          <Button size="sm" variant="outline" className="h-8">
+                            <Mail className="h-3.5 w-3.5 mr-2" />
                             Thread
                           </Button>
                         </Link>
                       )}
-                    </>
+                    </div>
                   )}
                 </div>
+
                 {searchParams.get('needUsername') === '1' && user && (viewUser?.id === user.id) && (
                   <div className="mt-3 p-3 border rounded-lg bg-card">
                     <div className="text-xs mb-2">Choose a username to complete sign up</div>
@@ -568,55 +587,79 @@ const Profile = () => {
                     {usernameMsg && (<div className="text-xs mt-2 text-muted-foreground">{usernameMsg}</div>)}
                   </div>
                 )}
-                <p className="mt-2 text-muted-foreground max-w-lg">
+                <p className="mt-4 text-muted-foreground max-w-lg">
                   {user?.profile?.bio || ""}
                 </p>
-                <div className="flex flex-wrap gap-4 mt-4 text-sm text-muted-foreground">
-                  <span className="flex items-center gap-1">
-                    <Calendar className="h-4 w-4" />
-                    Joined {viewUser?.createdAt ? new Date(viewUser.createdAt).toLocaleDateString() : ''}
-                  </span>
-                  {viewUser?.profile?.website && (
-                    <a href={viewUser.profile.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors">
-                      <LinkIcon className="h-4 w-4" />
-                      {viewUser.profile.website}
-                    </a>
-                  )}
-                  {viewUser?.profile?.codeforces && (
-                    <a href={`https://codeforces.com/profile/${viewUser.profile.codeforces}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors">
-                      <Github className="h-4 w-4" />
-                      Codeforces @{viewUser.profile.codeforces}
-                    </a>
-                  )}
-                  {viewUser?.profile?.leetcode && (
-                    <a href={`https://leetcode.com/${viewUser.profile.leetcode}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors">
-                      <LinkIcon className="h-4 w-4" />
-                      LeetCode @{viewUser.profile.leetcode}
-                    </a>
-                  )}
-                  {viewUser?.profile?.coderbyte && (
-                    <a href={`https://coderbyte.com/profile/${viewUser.profile.coderbyte}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors">
-                      <LinkIcon className="h-4 w-4" />
-                      Coderbyte @{viewUser.profile.coderbyte}
-                    </a>
-                  )}
-                  {viewUser?.profile?.github && (
-                    <a href={`https://github.com/${viewUser.profile.github.replace('https://github.com/','')}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors">
-                      <Github className="h-4 w-4" />
-                      GitHub @{viewUser.profile.github.replace('https://github.com/','')}
-                    </a>
-                  )}
-                  {viewUser?.profile?.linkedin && (
-                    <a href={viewUser.profile.linkedin.startsWith('http') ? viewUser.profile.linkedin : `https://linkedin.com/in/${viewUser.profile.linkedin}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors">
-                      <LinkIcon className="h-4 w-4" />
-                      LinkedIn
-                    </a>
-                  )}
-                  {viewUser?.profile?.twitter && (
-                    <a href={viewUser.profile.twitter.startsWith('http') ? viewUser.profile.twitter : `https://twitter.com/${viewUser.profile.twitter}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors">
-                      <Twitter className="h-4 w-4" />
-                      X @{viewUser.profile.twitter.replace('https://twitter.com/','')}
-                    </a>
+
+                <div className="flex flex-col gap-4 mt-6">
+                  {/* Socials */}
+                  <div className="flex flex-wrap gap-2">
+                    {viewUser?.profile?.website && (
+                      <a href={viewUser.profile.website} target="_blank" rel="noopener noreferrer">
+                        <Badge variant="secondary" className="gap-1.5 py-1 px-3 hover:bg-secondary/80">
+                          <LinkIcon className="h-3.5 w-3.5" />
+                          Website
+                        </Badge>
+                      </a>
+                    )}
+                    {viewUser?.profile?.github && (
+                      <a href={`https://github.com/${viewUser.profile.github.replace('https://github.com/','')}`} target="_blank" rel="noopener noreferrer">
+                        <Badge variant="secondary" className="gap-1.5 py-1 px-3 hover:bg-secondary/80">
+                          <Github className="h-3.5 w-3.5" />
+                          GitHub
+                        </Badge>
+                      </a>
+                    )}
+                    {viewUser?.profile?.linkedin && (
+                      <a href={viewUser.profile.linkedin.startsWith('http') ? viewUser.profile.linkedin : `https://linkedin.com/in/${viewUser.profile.linkedin}`} target="_blank" rel="noopener noreferrer">
+                        <Badge variant="secondary" className="gap-1.5 py-1 px-3 hover:bg-secondary/80">
+                          <Linkedin className="h-3.5 w-3.5" />
+                          LinkedIn
+                        </Badge>
+                      </a>
+                    )}
+                    {viewUser?.profile?.twitter && (
+                      <a href={viewUser.profile.twitter.startsWith('http') ? viewUser.profile.twitter : `https://twitter.com/${viewUser.profile.twitter}`} target="_blank" rel="noopener noreferrer">
+                        <Badge variant="secondary" className="gap-1.5 py-1 px-3 hover:bg-secondary/80">
+                          <Twitter className="h-3.5 w-3.5" />
+                          Twitter
+                        </Badge>
+                      </a>
+                    )}
+                    <span className="flex items-center gap-1.5 text-xs text-muted-foreground ml-1 px-2 py-1">
+                      <Calendar className="h-3.5 w-3.5" />
+                      Joined {viewUser?.createdAt ? new Date(viewUser.createdAt).toLocaleDateString() : ''}
+                    </span>
+                  </div>
+
+                  {/* Coding Platforms */}
+                  {(viewUser?.profile?.codeforces || viewUser?.profile?.leetcode || viewUser?.profile?.coderbyte) && (
+                    <div className="flex flex-wrap gap-2">
+                      {viewUser?.profile?.codeforces && (
+                        <a href={`https://codeforces.com/profile/${viewUser.profile.codeforces}`} target="_blank" rel="noopener noreferrer">
+                          <Badge variant="outline" className="gap-1.5 py-1 px-3 hover:bg-secondary/50 border-red-500/30 text-red-500">
+                            <Code className="h-3.5 w-3.5" />
+                            Codeforces
+                          </Badge>
+                        </a>
+                      )}
+                      {viewUser?.profile?.leetcode && (
+                        <a href={`https://leetcode.com/${viewUser.profile.leetcode}`} target="_blank" rel="noopener noreferrer">
+                          <Badge variant="outline" className="gap-1.5 py-1 px-3 hover:bg-secondary/50 border-yellow-500/30 text-yellow-500">
+                            <Code className="h-3.5 w-3.5" />
+                            LeetCode
+                          </Badge>
+                        </a>
+                      )}
+                      {viewUser?.profile?.coderbyte && (
+                        <a href={`https://coderbyte.com/profile/${viewUser.profile.coderbyte}`} target="_blank" rel="noopener noreferrer">
+                          <Badge variant="outline" className="gap-1.5 py-1 px-3 hover:bg-secondary/50 border-blue-500/30 text-blue-500">
+                            <Code className="h-3.5 w-3.5" />
+                            Coderbyte
+                          </Badge>
+                        </a>
+                      )}
+                    </div>
                   )}
                 </div>
                 <div className="flex gap-2 mt-4" />
