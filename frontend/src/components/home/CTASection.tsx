@@ -19,7 +19,7 @@ export function CTASection() {
           
           <p className="text-lg text-muted-foreground">
             Join thousands of competitive programmers who are already tracking their progress 
-            across multiple platforms with OneProfile.
+            across multiple platforms with Sathi.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

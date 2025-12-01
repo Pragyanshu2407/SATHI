@@ -73,8 +73,8 @@ export function FeaturesSection() {
             <br />
             <span className="text-gradient">Level Up</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            OneProfile brings together all the tools you need to track, analyze, and improve your competitive programming skills.
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            Sathi brings together all the tools you need to track, analyze, and improve your competitive programming skills.
           </p>
         </div>
 

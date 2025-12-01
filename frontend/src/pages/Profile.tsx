@@ -672,12 +672,12 @@ const Profile = () => {
             {/* Global Rank */}
             <BentoCard 
               title="Global Rank"
-              subtitle="OneProfile leaderboard"
+              subtitle="Sathi leaderboard"
               icon={<Trophy className="h-5 w-5" />}
             >
               <div className="flex flex-col items-center justify-center py-8">
                 <div className="text-5xl font-bold text-gradient">{stats ? `#${stats.rank}` : '—'}</div>
-                <div className="text-sm text-muted-foreground mt-2">Your rank on OneProfile</div>
+                <div className="text-sm text-muted-foreground mt-2">Your rank on Sathi</div>
               </div>
             </BentoCard>
 
