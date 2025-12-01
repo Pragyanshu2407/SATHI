@@ -612,35 +612,7 @@ const Profile = () => {
                     </span>
                   </div>
 
-                  {/* Coding Platforms */}
-                  {(viewUser?.profile?.codeforces || viewUser?.profile?.leetcode || viewUser?.profile?.coderbyte) && (
-                    <div className="flex flex-wrap gap-2">
-                      {viewUser?.profile?.codeforces && (
-                        <a href={`https://codeforces.com/profile/${viewUser.profile.codeforces}`} target="_blank" rel="noopener noreferrer">
-                          <Badge variant="outline" className="gap-1.5 py-1 px-3 hover:bg-secondary/50 border-red-500/30 text-red-500">
-                            <Code className="h-3.5 w-3.5" />
-                            Codeforces
-                          </Badge>
-                        </a>
-                      )}
-                      {viewUser?.profile?.leetcode && (
-                        <a href={`https://leetcode.com/${viewUser.profile.leetcode}`} target="_blank" rel="noopener noreferrer">
-                          <Badge variant="outline" className="gap-1.5 py-1 px-3 hover:bg-secondary/50 border-yellow-500/30 text-yellow-500">
-                            <Code className="h-3.5 w-3.5" />
-                            LeetCode
-                          </Badge>
-                        </a>
-                      )}
-                      {viewUser?.profile?.coderbyte && (
-                        <a href={`https://coderbyte.com/profile/${viewUser.profile.coderbyte}`} target="_blank" rel="noopener noreferrer">
-                          <Badge variant="outline" className="gap-1.5 py-1 px-3 hover:bg-secondary/50 border-blue-500/30 text-blue-500">
-                            <Code className="h-3.5 w-3.5" />
-                            Coderbyte
-                          </Badge>
-                        </a>
-                      )}
-                    </div>
-                  )}
+
                 </div>
                 <div className="flex gap-2 mt-4" />
               </div>

@@ -11,6 +11,7 @@ interface PlatformStat {
   rating?: number | null;
   solved: number;
   color: string;
+  url: string;
 }
 
 interface PlatformStatRecord {
@@ -53,7 +54,8 @@ export function PlatformStats({ platformStats, userId, onUpdate }: { platformSta
               handle: map['LEETCODE'].username,
               rating: map['LEETCODE'].currentRating,
               solved: map['LEETCODE'].problemsSolved,
-              color: 'text-yellow-500'
+              color: 'text-yellow-500',
+              url: `https://leetcode.com/${map['LEETCODE'].username}`
           })
       }
       // 2. Codeforces
@@ -63,7 +65,8 @@ export function PlatformStats({ platformStats, userId, onUpdate }: { platformSta
               handle: map['CODEFORCES'].username,
               rating: map['CODEFORCES'].currentRating,
               solved: map['CODEFORCES'].problemsSolved,
-              color: 'text-red-500'
+              color: 'text-red-500',
+              url: `https://codeforces.com/profile/${map['CODEFORCES'].username}`
           })
       }
       // 3. CodeChef
@@ -73,7 +76,8 @@ export function PlatformStats({ platformStats, userId, onUpdate }: { platformSta
               handle: map['CODECHEF'].username,
               rating: map['CODECHEF'].currentRating,
               solved: map['CODECHEF'].problemsSolved,
-              color: 'text-orange-500' // or brown?
+              color: 'text-orange-500',
+              url: `https://www.codechef.com/users/${map['CODECHEF'].username}`
           })
       }
       // 4. HackerEarth
@@ -83,7 +87,8 @@ export function PlatformStats({ platformStats, userId, onUpdate }: { platformSta
               handle: map['HACKEREARTH'].username,
               rating: map['HACKEREARTH'].currentRating,
               solved: map['HACKEREARTH'].problemsSolved,
-              color: 'text-blue-600'
+              color: 'text-blue-600',
+              url: `https://www.hackerearth.com/@${map['HACKEREARTH'].username}`
           })
       }
       
@@ -95,7 +100,8 @@ export function PlatformStats({ platformStats, userId, onUpdate }: { platformSta
               handle: map['GEEKSFORGEEKS'].username,
               rating: null, // No rating shown
               solved: map['GEEKSFORGEEKS'].problemsSolved,
-              color: 'text-green-500'
+              color: 'text-green-500',
+              url: `https://auth.geeksforgeeks.org/user/${map['GEEKSFORGEEKS'].username}`
           })
       }
       // 6. AtCoder
@@ -105,7 +111,8 @@ export function PlatformStats({ platformStats, userId, onUpdate }: { platformSta
               handle: map['ATCODER'].username,
               rating: map['ATCODER'].currentRating,
               solved: map['ATCODER'].problemsSolved,
-              color: 'text-gray-800 dark:text-gray-200'
+              color: 'text-gray-800 dark:text-gray-200',
+              url: `https://atcoder.jp/users/${map['ATCODER'].username}`
           })
       }
       // 7. CodeStudio
@@ -115,7 +122,8 @@ export function PlatformStats({ platformStats, userId, onUpdate }: { platformSta
               handle: map['CODE360'].username,
               rating: null,
               solved: map['CODE360'].problemsSolved,
-              color: 'text-orange-600'
+              color: 'text-orange-600',
+              url: `https://www.naukri.com/code360/profile/${map['CODE360'].username}`
           })
       }
       // 8. Coderbyte
@@ -125,7 +133,8 @@ export function PlatformStats({ platformStats, userId, onUpdate }: { platformSta
               handle: map['CODERBYTE'].username,
               rating: null,
               solved: map['CODERBYTE'].problemsSolved,
-              color: 'text-purple-500'
+              color: 'text-purple-500',
+              url: `https://coderbyte.com/profile/${map['CODERBYTE'].username}`
           })
       }
   }
@@ -145,12 +154,15 @@ export function PlatformStats({ platformStats, userId, onUpdate }: { platformSta
           <div className="p-4 rounded-xl bg-secondary/50 col-span-full text-center text-sm text-muted-foreground">Connect a platform handle in your profile to see stats.</div>
         )}
         {stats.map((stat) => (
-          <div
+          <a
             key={stat.platform}
-            className="flex items-center justify-between p-4 rounded-xl bg-secondary/50 hover:bg-secondary/80 transition-colors"
+            href={stat.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between p-4 rounded-xl bg-secondary/50 hover:bg-secondary/80 transition-colors cursor-pointer group"
           >
             <div className="space-y-1">
-              <div className="font-medium">{stat.platform}</div>
+              <div className="font-medium group-hover:text-primary transition-colors">{stat.platform}</div>
               <div className="text-sm text-muted-foreground">@{stat.handle}</div>
             </div>
             <div className="text-right space-y-1">
@@ -159,7 +171,7 @@ export function PlatformStats({ platformStats, userId, onUpdate }: { platformSta
               )}
               <div className="text-sm text-foreground">{stat.solved} solved</div>
             </div>
-          </div>
+          </a>
         ))}
       </div>
     </div>
