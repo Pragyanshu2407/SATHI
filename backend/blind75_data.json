@@ -1,0 +1,427 @@
+[
+  {
+    "title": "Day 1: Array",
+    "problems": [
+      {
+        "title": "2Sum Problem",
+        "url": "https://leetcode.com/problems/two-sum/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Best Time to Buy and Sell Stock |(DP-35)",
+        "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Contains Duplicate",
+        "url": "https://leetcode.com/problems/contains-duplicate/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Product of Array Except Self",
+        "url": "https://leetcode.com/problems/product-of-array-except-self/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Kadane's Algorithm, maximum subarray sum",
+        "url": "https://leetcode.com/problems/maximum-subarray/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Maximum Product Subarray",
+        "url": "https://leetcode.com/problems/maximum-product-subarray/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Find minimum in Rotated Sorted Array",
+        "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Search in Rotated Sorted Array I",
+        "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "3 sum",
+        "url": "https://leetcode.com/problems/3sum/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Container with most water",
+        "url": "https://leetcode.com/problems/container-with-most-water/",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Day 2: Binary",
+    "problems": [
+      {
+        "title": "Sum of Two Integers",
+        "url": "https://leetcode.com/problems/sum-of-two-integers/description/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Number of 1 Bits",
+        "url": "https://leetcode.com/problems/number-of-1-bits/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Counting Bits",
+        "url": "https://leetcode.com/problems/counting-bits/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Find missing number in an array",
+        "url": "https://leetcode.com/problems/missing-number/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Reverse Bits",
+        "url": "https://leetcode.com/problems/reverse-bits/",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Day 3: Dynamic Programming",
+    "problems": [
+      {
+        "title": "Climbing Stars",
+        "url": "https://leetcode.com/problems/climbing-stairs/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Coin change",
+        "url": "https://leetcode.com/problems/coin-change/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Longest Increasing Subsequence",
+        "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Longest Common Subsequence",
+        "url": "https://leetcode.com/problems/longest-common-subsequence/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Word Break",
+        "url": "https://leetcode.com/problems/word-break/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Combination Sum",
+        "url": "https://leetcode.com/problems/combination-sum/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Maximum sum of non-adjacent elements (DP 5)",
+        "url": "https://leetcode.com/problems/house-robber/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "House Robber (DP 6)",
+        "url": "https://leetcode.com/problems/house-robber-ii/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Decode Ways",
+        "url": "https://leetcode.com/problems/decode-ways/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Grid Unique Paths",
+        "url": "https://leetcode.com/problems/unique-paths/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Jump Game",
+        "url": "https://leetcode.com/problems/jump-game/",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Day 4: Graph",
+    "problems": [
+      {
+        "title": "Clone Graph",
+        "url": "https://leetcode.com/problems/clone-graph/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Course Schedule - I",
+        "url": "https://leetcode.com/problems/course-schedule/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Pacific Atlantic Water Flow",
+        "url": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Number of islands(Do in Grid and Graph Both)",
+        "url": "https://leetcode.com/problems/number-of-islands/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Longest Consecutive Sequence",
+        "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Alien dictionary",
+        "url": "https://leetcode.com/problems/alien-dictionary/solution/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Graph Valid Tree",
+        "url": "https://leetcode.com/problems/graph-valid-tree/solutions/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Connected Components | Logic Explanation",
+        "url": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Day 5: Interval",
+    "problems": [
+      {
+        "title": "Insert Interval",
+        "url": "https://leetcode.com/problems/insert-interval/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Merge Intervals",
+        "url": "https://leetcode.com/problems/merge-intervals/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Non-overlapping Intervals",
+        "url": "https://leetcode.com/problems/non-overlapping-intervals/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Repeat and Missing Number",
+        "url": "https://takeuforward.org/plus/dsa/problems/find-the-repeating-and-missing-number",
+        "platform": "TUF_PLUS"
+      },
+      {
+        "title": "Meeting Rooms (Leetcode Premium).",
+        "url": "https://leetcode.com/problems/meeting-rooms/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Meeting Rooms II (Leetcode Premium)",
+        "url": "https://leetcode.com/problems/meeting-rooms-ii/",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Day 6: Linked List",
+    "problems": [
+      {
+        "title": "Reverse a LinkedList",
+        "url": "https://leetcode.com/problems/reverse-linked-list/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Detect a cycle in Linked List",
+        "url": "https://leetcode.com/problems/linked-list-cycle/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Merge two sorted Linked List (use method used in mergeSort)",
+        "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Merge K sorted arrays",
+        "url": "https://takeuforward.org/plus/dsa/problems/merge-k-sorted-arrays",
+        "platform": "TUF_PLUS"
+      },
+      {
+        "title": "Remove N-th node from back of LinkedList",
+        "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Reorder List",
+        "url": "https://leetcode.com/problems/reorder-list/",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Day 7: Matrix",
+    "problems": [
+      {
+        "title": "Set Matrix Zeros",
+        "url": "https://leetcode.com/problems/set-matrix-zeroes/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Print the matrix in spiral manner",
+        "url": "https://leetcode.com/problems/spiral-matrix/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Rotate Matrix by 90 degrees",
+        "url": "https://leetcode.com/problems/rotate-image/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Word Search",
+        "url": "https://leetcode.com/problems/word-search/",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Day 8: String",
+    "problems": [
+      {
+        "title": "Longest Substring Without Repeating Characters",
+        "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "longest repeating character replacement",
+        "url": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Minimum Window Substring",
+        "url": "https://leetcode.com/problems/minimum-window-substring/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Check for Anagrams",
+        "url": "https://leetcode.com/problems/valid-anagram/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Group Anagrams",
+        "url": "https://leetcode.com/problems/group-anagrams/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Check for balanced paranthesis",
+        "url": "https://leetcode.com/problems/valid-parentheses/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Check Palindrome",
+        "url": "https://leetcode.com/problems/palindrome-number/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Longest Palindromic Substring[Do it without DP]",
+        "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Palindromic Substrings",
+        "url": "https://leetcode.com/problems/palindromic-substrings/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Encode and Decode Strings (Leetcode Premium)",
+        "url": "https://leetcode.com/problems/encode-and-decode-strings/",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Day 9: Tree",
+    "problems": [
+      {
+        "title": "Height of a Binary Tree",
+        "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Check if two trees are identical or not",
+        "url": "https://leetcode.com/problems/same-tree/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Invert/Flip Binary Tree (Create)",
+        "url": "https://leetcode.com/problems/invert-binary-tree/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Maximum path sum",
+        "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Level order Traversal / Level order traversal in spiral form",
+        "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Serialize and deserialize Binary Tree",
+        "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Subtree of Another Tree",
+        "url": "https://leetcode.com/problems/subtree-of-another-tree/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Construct the Binary Tree from Postorder and Inorder Traversal",
+        "url": "https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Check if a tree is a BST or BT",
+        "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Find K-th smallest element in BST",
+        "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Find LCA of two nodes in BST",
+        "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Implement Trie (Prefix Tree)",
+        "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Implement Trie - 2 (Prefix Tree)",
+        "url": "https://takeuforward.org/plus/dsa/problems/trie-implementation-and-advanced-operations",
+        "platform": "TUF_PLUS"
+      }
+    ]
+  },
+  {
+    "title": "Day 10: Heap",
+    "problems": [
+      {
+        "title": "K most frequent elements",
+        "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Find Median from Data Stream",
+        "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+        "platform": "LEETCODE"
+      }
+    ]
+  }
+]

@@ -1,0 +1,2667 @@
+[
+  {
+    "title": "Step 1 : Learn the basics",
+    "topics": [
+      {
+        "title": "Lec 1: Things to Know in C++/Java/Python or any language",
+        "problems": [
+          {
+            "title": "User Input / Output",
+            "url": "https://takeuforward.org/plus/dsa/problems/input-output",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Data Types",
+            "url": "https://takeuforward.org/plus/dsa/problems/cpp",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "If Else statements",
+            "url": "https://takeuforward.org/plus/dsa/problems/if-elseif",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Switch Statement",
+            "url": "https://takeuforward.org/plus/dsa/problems/switch-case",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "What are arrays, strings?",
+            "url": "https://takeuforward.org/plus/dsa/problems/cpp",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "For loops",
+            "url": "https://takeuforward.org/plus/dsa/problems/cpp",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "While loops",
+            "url": "https://takeuforward.org/plus/dsa/problems/cpp",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Functions (Pass by Reference and Value)",
+            "url": "https://takeuforward.org/plus/dsa/problems/cpp",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Time Complexity [Learn Basics, and then analyse in next Steps]",
+            "url": "https://takeuforward.org/time-complexity/time-and-space-complexity-strivers-a2z-dsa-course/",
+            "platform": "ARTICLE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: Build-up Logical Thinking",
+        "problems": [
+          {
+            "title": "Patterns",
+            "url": "https://takeuforward.org/plus/dsa/problems/easy-and-medium",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 3: Learn STL/Java-Collections or similar thing in your language",
+        "problems": [
+          {
+            "title": "C++ STL",
+            "url": "https://takeuforward.org/c/c-stl-tutorial-most-frequent-used-stl-containers/",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Java Collections",
+            "url": "https://takeuforward.org/data-structure/java-collections",
+            "platform": "ARTICLE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 4: Know Basic Maths",
+        "problems": [
+          {
+            "title": "Count Digits",
+            "url": "https://takeuforward.org/plus/dsa/problems/count-all-digits-of-a-number",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Reverse a Number",
+            "url": "https://leetcode.com/problems/reverse-integer/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Check Palindrome",
+            "url": "https://leetcode.com/problems/palindrome-number/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "GCD Or HCF",
+            "url": "https://takeuforward.org/plus/dsa/problems/gcd-of-two-numbers",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Armstrong Numbers",
+            "url": "https://leetcode.com/problems/armstrong-number/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Print all Divisors",
+            "url": "https://takeuforward.org/plus/dsa/problems/divisors-of-a-number",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Check for Prime",
+            "url": "https://takeuforward.org/plus/dsa/problems/check-for-prime-number",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 5: Learn Basic Recursion",
+        "problems": [
+          {
+            "title": "Understand recursion by print something N times",
+            "url": "https://takeuforward.org/recursion/introduction-to-recursion-understand-recursion-by-printing-something-n-times/",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Print name N times using recursion",
+            "url": "https://takeuforward.org/recursion/print-name-n-times-using-recursion/",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Print 1 to N using recursion",
+            "url": "https://takeuforward.org/plus/dsa/problems/print-1-to-n-using-recursion",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Print N to 1 using recursion",
+            "url": "https://takeuforward.org/plus/dsa/problems/print-n-to-1-using-recursion",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Sum of first N numbers",
+            "url": "https://takeuforward.org/plus/dsa/problems/sum-of-first-n-numbers",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Factorial of N numbers",
+            "url": "https://takeuforward.org/plus/dsa/problems/factorial-of-a-given-number",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Reverse an array",
+            "url": "https://takeuforward.org/plus/dsa/problems/reverse-an-array",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Check if a string is palindrome or not",
+            "url": "https://leetcode.com/problems/valid-palindrome/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Fibonacci Number",
+            "url": "https://leetcode.com/problems/fibonacci-number/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 6: Learn Basic Hashing",
+        "problems": [
+          {
+            "title": "Hashing Theory",
+            "url": "https://takeuforward.org/hashing/hashing-maps-time-complexity-collisions-division-rule-of-hashing-strivers-a2z-dsa-course/",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Counting frequencies of array elements",
+            "url": "https://takeuforward.org/plus/dsa/problems/counting-frequencies-of-array-elements",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Find the highest/lowest frequency element",
+            "url": "https://leetcode.com/problems/frequency-of-the-most-frequent-element/",
+            "platform": "LEETCODE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 2 : Learn Important Sorting Techniques",
+    "topics": [
+      {
+        "title": "Lec 1: Sorting-I",
+        "problems": [
+          {
+            "title": "Selection Sort",
+            "url": "https://takeuforward.org/plus/dsa/problems/selection-sort",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Bubble Sort",
+            "url": "https://takeuforward.org/plus/dsa/problems/bubble-sort",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Insertion Sort",
+            "url": "https://takeuforward.org/plus/dsa/problems/insertion-sorting",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: Sorting-II",
+        "problems": [
+          {
+            "title": "Merge Sort",
+            "url": "https://takeuforward.org/plus/dsa/problems/merge-sorting",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Recursive Bubble Sort",
+            "url": "https://takeuforward.org/plus/dsa/problems/recursive-bubble-sort",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Recursive Insertion Sort",
+            "url": "https://takeuforward.org/plus/dsa/problems/recursive-insertion-sort",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Quick Sort",
+            "url": "https://takeuforward.org/plus/dsa/problems/quick-sorting",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 3 : Solve Problems on Arrays [Easy -> Medium -> Hard]",
+    "topics": [
+      {
+        "title": "Lec 1: Easy",
+        "problems": [
+          {
+            "title": "Largest Element in an Array",
+            "url": "https://takeuforward.org/plus/dsa/problems/largest-element",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Second Largest Element in an Array without sorting",
+            "url": "https://takeuforward.org/plus/dsa/problems/second-largest-element",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Check if the array is sorted",
+            "url": "https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/#:~:text=Input%3A%20nums%20%3D%20%5B2%2C,no%20rotation)%20to%20make%20nums.",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Remove duplicates from Sorted array",
+            "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/#:~:text=Input%3A%20nums%20%3D%20%5B0%2C,%2C%203%2C%20and%204%20respectively.",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Left Rotate an array by one place",
+            "url": "https://leetcode.com/problems/rotate-array/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Left rotate an array by D places",
+            "url": "https://leetcode.com/problems/rotate-array/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Move Zeros to end",
+            "url": "https://leetcode.com/problems/move-zeroes/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Linear Search",
+            "url": "https://takeuforward.org/plus/dsa/problems/linear-search",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Find the Union",
+            "url": "https://takeuforward.org/plus/dsa/problems/union-of-two-sorted-arrays",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Find missing number in an array",
+            "url": "https://leetcode.com/problems/missing-number/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Maximum Consecutive Ones",
+            "url": "https://leetcode.com/problems/max-consecutive-ones/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Find the number that appears once, and other numbers twice.",
+            "url": "https://leetcode.com/problems/single-number/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Longest subarray with given sum K(positives)",
+            "url": "https://takeuforward.org/plus/dsa/problems/longest-subarray-with-sum-k",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Longest subarray with sum K (Positives + Negatives)",
+            "url": "https://takeuforward.org/plus/dsa/problems/longest-subarray-with-sum-k",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: Medium",
+        "problems": [
+          {
+            "title": "2Sum Problem",
+            "url": "https://leetcode.com/problems/two-sum/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Sort an array of 0's 1's and 2's",
+            "url": "https://leetcode.com/problems/sort-colors/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Majority Element (>n/2 times)",
+            "url": "https://leetcode.com/problems/majority-element/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Kadane's Algorithm, maximum subarray sum",
+            "url": "https://leetcode.com/problems/maximum-subarray/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Print subarray with maximum subarray sum (extended version of above problem)",
+            "url": "https://takeuforward.org/plus/dsa/problems/kadane's-algorithm",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Stock Buy and Sell",
+            "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Rearrange the array in alternating positive and negative items",
+            "url": "https://leetcode.com/problems/rearrange-array-elements-by-sign/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Next Permutation",
+            "url": "https://leetcode.com/problems/next-permutation/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Leaders in an Array problem",
+            "url": "https://takeuforward.org/plus/dsa/problems/leaders-in-an-array",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Longest Consecutive Sequence in an Array",
+            "url": "https://leetcode.com/problems/longest-consecutive-sequence/solution/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Set Matrix Zeros",
+            "url": "https://leetcode.com/problems/set-matrix-zeroes/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Rotate Matrix by 90 degrees",
+            "url": "https://leetcode.com/problems/rotate-image/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Print the matrix in spiral manner",
+            "url": "https://leetcode.com/problems/spiral-matrix/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Count subarrays with given sum",
+            "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 3: Hard",
+        "problems": [
+          {
+            "title": "Pascal's Triangle",
+            "url": "https://leetcode.com/problems/pascals-triangle/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Majority Element (n/3 times)",
+            "url": "https://leetcode.com/problems/majority-element-ii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "3-Sum Problem",
+            "url": "https://leetcode.com/problems/3sum/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "4-Sum Problem",
+            "url": "https://leetcode.com/problems/4sum/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Largest Subarray with 0 Sum",
+            "url": "https://takeuforward.org/plus/dsa/problems/largest-subarray-with-sum-0",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Count number of subarrays with given xor K",
+            "url": "https://takeuforward.org/plus/dsa/problems/count-subarrays-with-given-xor-k",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Merge Overlapping Subintervals",
+            "url": "https://leetcode.com/problems/merge-intervals/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Merge two sorted arrays without extra space",
+            "url": "https://leetcode.com/problems/merge-sorted-array/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Find the repeating and missing number",
+            "url": "https://takeuforward.org/plus/dsa/problems/find-the-repeating-and-missing-number",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Count Inversions",
+            "url": "https://takeuforward.org/plus/dsa/problems/count-inversions",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Reverse Pairs",
+            "url": "https://leetcode.com/problems/reverse-pairs/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Maximum Product Subarray",
+            "url": "https://leetcode.com/problems/maximum-product-subarray/",
+            "platform": "LEETCODE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 4 : Binary Search [1D, 2D Arrays, Search Space]",
+    "topics": [
+      {
+        "title": "Lec 1: BS on 1D Arrays",
+        "problems": [
+          {
+            "title": "Binary Search to find X in sorted array",
+            "url": "https://leetcode.com/problems/binary-search/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Implement Lower Bound",
+            "url": "https://takeuforward.org/plus/dsa/problems/lower-bound-",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Implement Upper Bound",
+            "url": "https://takeuforward.org/plus/dsa/problems/upper-bound",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Search Insert Position",
+            "url": "https://leetcode.com/problems/search-insert-position/#:~:text=Search%20Insert%20Position%20%2D%20LeetCode&text=Given%20a%20sorted%20array%20of,(log%20n)%20runtime%20complexity.",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Floor/Ceil in Sorted Array",
+            "url": "https://takeuforward.org/plus/dsa/problems/floor-and-ceil-in-sorted-array",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Find the first or last occurrence of a given number in a sorted array",
+            "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Count occurrences of a number in a sorted array with duplicates",
+            "url": "https://takeuforward.org/plus/dsa/problems/count-occurrences-in-a-sorted-array",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Search in Rotated Sorted Array I",
+            "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Search in Rotated Sorted Array II",
+            "url": "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Find minimum in Rotated Sorted Array",
+            "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Find out how many times has an array been rotated",
+            "url": "https://takeuforward.org/plus/dsa/problems/find-out-how-many-times-the-array-is-rotated",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Single element in a Sorted Array",
+            "url": "https://leetcode.com/problems/single-element-in-a-sorted-array/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Find peak element",
+            "url": "https://leetcode.com/problems/find-peak-element/#:~:text=Find%20Peak%20Element%20%2D%20LeetCode&text=A%20peak%20element%20is%20an,to%20any%20of%20the%20peaks.",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: BS on Answers",
+        "problems": [
+          {
+            "title": "Find square root of a number in log n",
+            "url": "https://takeuforward.org/plus/dsa/problems/find-square-root-of-a-number",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Find the Nth root of a number using binary search",
+            "url": "https://takeuforward.org/plus/dsa/problems/find-nth-root-of-a-number",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Koko Eating Bananas",
+            "url": "https://leetcode.com/problems/koko-eating-bananas/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Minimum days to make M bouquets",
+            "url": "https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Find the smallest Divisor",
+            "url": "https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Capacity to Ship Packages within D Days",
+            "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Kth Missing Positive Number",
+            "url": "https://leetcode.com/problems/kth-missing-positive-number/#:~:text=Given%20an%20array%20arr%20of,13%2C...%5D.",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Aggressive Cows",
+            "url": "https://takeuforward.org/plus/dsa/problems/aggressive-cows",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Book Allocation Problem",
+            "url": "https://takeuforward.org/plus/dsa/problems/book-allocation-problem",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Split array - Largest Sum",
+            "url": "https://leetcode.com/problems/split-array-largest-sum/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Painter's partition",
+            "url": "https://takeuforward.org/plus/dsa/problems/painters-partition",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Minimize Max Distance to Gas Station",
+            "url": "https://leetcode.com/problems/minimize-max-distance-to-gas-station/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Median of 2 sorted arrays",
+            "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Kth element of 2 sorted arrays",
+            "url": "https://takeuforward.org/plus/dsa/problems/kth-element-of-2-sorted-arrays",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 3: BS on 2D Arrays",
+        "problems": [
+          {
+            "title": "Find the row with maximum number of 1's",
+            "url": "https://takeuforward.org/plus/dsa/problems/find-row-with-maximum-1's",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Search in a 2 D matrix",
+            "url": "https://leetcode.com/problems/search-a-2d-matrix/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Search in a row and column wise sorted matrix",
+            "url": "https://leetcode.com/problems/search-a-2d-matrix-ii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Find Peak Element (2D Matrix)",
+            "url": "https://leetcode.com/problems/find-a-peak-element-ii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Matrix Median",
+            "url": "https://takeuforward.org/plus/dsa/problems/matrix-median",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 5 : Strings [Basic and Medium]",
+    "topics": [
+      {
+        "title": "Lec 1: Basic and Easy String Problems",
+        "problems": [
+          {
+            "title": "Remove outermost Paranthesis",
+            "url": "https://leetcode.com/problems/remove-outermost-parentheses/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Reverse words in a given string / Palindrome Check",
+            "url": "https://leetcode.com/problems/reverse-words-in-a-string/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Largest odd number in a string",
+            "url": "https://leetcode.com/problems/largest-odd-number-in-string/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Longest Common Prefix",
+            "url": "https://leetcode.com/problems/longest-common-prefix/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Isomorphic String",
+            "url": "https://leetcode.com/problems/isomorphic-strings/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "check whether one string is a rotation of another",
+            "url": "https://leetcode.com/problems/rotate-string/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Check if two strings are anagram of each other",
+            "url": "https://leetcode.com/problems/valid-anagram/#:~:text=Given%20two%20strings%20s%20and,the%20original%20letters%20exactly%20once.&text=Constraints%3A,.length%20%3C%3D%205%20*%2010",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: Medium String Problems",
+        "problems": [
+          {
+            "title": "Sort Characters by frequency",
+            "url": "https://leetcode.com/problems/sort-characters-by-frequency/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Maximum Nesting Depth of Paranthesis",
+            "url": "https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Roman Number to Integer and vice versa",
+            "url": "https://leetcode.com/problems/roman-to-integer/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Implement Atoi",
+            "url": "https://leetcode.com/problems/string-to-integer-atoi/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Count Number of Substrings",
+            "url": "https://takeuforward.org/data-structure/count-number-of-substrings",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Longest Palindromic Substring[Do it without DP]",
+            "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Sum of Beauty of all substring",
+            "url": "https://leetcode.com/problems/sum-of-beauty-of-all-substrings/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Reverse Every Word in A String",
+            "url": "https://leetcode.com/problems/reverse-words-in-a-string/",
+            "platform": "LEETCODE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]",
+    "topics": [
+      {
+        "title": "Lec 1: Learn 1D LinkedList",
+        "problems": [
+          {
+            "title": "Introduction to LinkedList, learn about struct, and how is node represented",
+            "url": "https://takeuforward.org/linked-list/linked-list-introduction",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Inserting a node in LinkedList",
+            "url": "https://takeuforward.org/plus/dsa/problems/insertion-at-the-head-of-ll",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Deleting a node in LinkedList",
+            "url": "https://leetcode.com/problems/delete-node-in-a-linked-list/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Find the length of the linkedlist [learn traversal]",
+            "url": "https://takeuforward.org/plus/dsa/problems/find-the-length-of-the-linked-list",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Search an element in the LL",
+            "url": "https://takeuforward.org/plus/dsa/problems/search-in-linked-list",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: Learn Doubly LinkedList",
+        "problems": [
+          {
+            "title": "Introduction to DLL, learn about struct, and how is node represented",
+            "url": "https://takeuforward.org/plus/dsa/problems/introduction-to-doubly-ll",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Insert a node in DLL",
+            "url": "https://takeuforward.org/plus/dsa/problems/insert-node-before-head-in-dll",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Delete a node in DLL",
+            "url": "https://takeuforward.org/plus/dsa/problems/delete-head-of-dll",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Reverse a DLL",
+            "url": "https://takeuforward.org/plus/dsa/problems/reverse-a-doubly-linked-list",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 3: Medium Problems of LL",
+        "problems": [
+          {
+            "title": "Middle of a LinkedList [TortoiseHare Method]",
+            "url": "https://leetcode.com/problems/middle-of-the-linked-list/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Reverse a LinkedList [Iterative]",
+            "url": "https://leetcode.com/problems/reverse-linked-list/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Reverse a LL [Recursive]",
+            "url": "https://leetcode.com/problems/reverse-linked-list/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Detect a loop in LL",
+            "url": "https://leetcode.com/problems/linked-list-cycle/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Find the starting point in LL",
+            "url": "https://leetcode.com/problems/linked-list-cycle-ii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Length of Loop in LL",
+            "url": "https://takeuforward.org/plus/dsa/problems/length-of-loop-in-ll",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Check if LL is palindrome or not",
+            "url": "https://leetcode.com/problems/palindrome-linked-list/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Segrregate odd and even nodes in LL",
+            "url": "https://leetcode.com/problems/odd-even-linked-list/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Remove Nth node from the back of the LL",
+            "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Delete the middle node of LL",
+            "url": "https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/#:~:text=You%20are%20given%20the%20head,than%20or%20equal%20to%20x%20.",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Sort LL",
+            "url": "https://leetcode.com/problems/sort-list/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Sort a LL of 0's 1's and 2's by changing links",
+            "url": "https://takeuforward.org/plus/dsa/problems/sort-a-ll-of-0's-1's-and-2's",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Find the intersection point of Y LL",
+            "url": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Add 1 to a number represented by LL",
+            "url": "https://takeuforward.org/plus/dsa/problems/add-one-to-a-number-represented-by-ll/",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Add 2 numbers in LL",
+            "url": "https://leetcode.com/problems/add-two-numbers/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 4: Medium Problems of DLL",
+        "problems": [
+          {
+            "title": "Delete all occurrences of a key in DLL",
+            "url": "https://takeuforward.org/plus/dsa/problems/delete-all-occurrences-of-a-key-in-dll",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Find pairs with given sum in DLL",
+            "url": "https://takeuforward.org/plus/dsa/problems/find-pairs-with-given-sum-in-doubly-linked-list",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Remove duplicates from sorted DLL",
+            "url": "https://takeuforward.org/plus/dsa/problems/remove-duplicated-from-sorted-dll",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 5: Hard Problems of LL",
+        "problems": [
+          {
+            "title": "Reverse LL in group of given size K",
+            "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Rotate a LL",
+            "url": "https://leetcode.com/problems/rotate-list/description/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Flattening of LL",
+            "url": "https://takeuforward.org/plus/dsa/problems/flattening-of-ll",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Clone a Linked List with random and next pointer",
+            "url": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+            "platform": "LEETCODE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 7 : Recursion [PatternWise]",
+    "topics": [
+      {
+        "title": "Lec 1: Get a Strong Hold",
+        "problems": [
+          {
+            "title": "Recursive Implementation of atoi()",
+            "url": "https://leetcode.com/problems/string-to-integer-atoi/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Pow(x, n)",
+            "url": "https://leetcode.com/problems/powx-n/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Count Good numbers",
+            "url": "https://leetcode.com/problems/count-good-numbers/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Sort a stack using recursion",
+            "url": "https://takeuforward.org/plus/dsa/problems/sort-a-stack",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Reverse a stack using recursion",
+            "url": "https://takeuforward.org/plus/dsa/problems/reverse-a-stack",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: Subsequences Pattern",
+        "problems": [
+          {
+            "title": "Generate all binary strings",
+            "url": "https://takeuforward.org/plus/dsa/problems/generate-binary-strings-without-consecutive-1s",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Generate Paranthesis",
+            "url": "https://leetcode.com/problems/generate-parentheses/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Print all subsequences/Power Set",
+            "url": "https://leetcode.com/problems/subsets/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Learn All Patterns of Subsequences (Theory)",
+            "url": "https://takeuforward.org/data-structure/learn-all-patterns-of-subsequences-theory",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Count all subsequences with sum K",
+            "url": "https://takeuforward.org/plus/dsa/problems/count-all-subsequences-with-sum-k",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Check if there exists a subsequence with sum K",
+            "url": "https://takeuforward.org/plus/dsa/problems/check-if-there-exists-a-subsequence-with-sum-k",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Combination Sum",
+            "url": "https://leetcode.com/problems/combination-sum/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Combination Sum-II",
+            "url": "https://leetcode.com/problems/combination-sum-ii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Subset Sum-I",
+            "url": "https://takeuforward.org/plus/dsa/problems/subsets-i",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Subset Sum-II",
+            "url": "https://leetcode.com/problems/subsets-ii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Combination Sum - III",
+            "url": "https://leetcode.com/problems/combination-sum-iii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Letter Combinations of a Phone number",
+            "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 3: Trying out all Combos / Hard",
+        "problems": [
+          {
+            "title": "Palindrome Partitioning",
+            "url": "https://leetcode.com/problems/palindrome-partitioning/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Word Search",
+            "url": "https://leetcode.com/problems/word-search/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "N Queen",
+            "url": "https://leetcode.com/problems/n-queens/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Rat in a Maze",
+            "url": "https://takeuforward.org/plus/dsa/problems/rat-in-a-maze",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Word Break",
+            "url": "https://leetcode.com/problems/word-break/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "M Coloring Problem",
+            "url": "https://takeuforward.org/plus/dsa/problems/m-coloring-problem",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Sudoko Solver",
+            "url": "https://leetcode.com/problems/sudoku-solver/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Expression Add Operators",
+            "url": "https://leetcode.com/problems/expression-add-operators/",
+            "platform": "LEETCODE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 8 : Bit Manipulation [Concepts & Problems]",
+    "topics": [
+      {
+        "title": "Lec 1: Learn Bit Manipulation",
+        "problems": [
+          {
+            "title": "Introduction to Bit Manipulation [Theory]",
+            "url": "https://takeuforward.org/plus/dsa/problems/introduction-to-bits-and-tricks",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Check if the i-th bit is set or not",
+            "url": "https://takeuforward.org/plus/dsa/problems/check-if-the-i-th-bit-is-set-or-not",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Check if a number is odd or not",
+            "url": "https://takeuforward.org/plus/dsa/problems/check-if-a-number-is-odd-or-not",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Check if a number is power of 2 or not",
+            "url": "https://leetcode.com/problems/power-of-two/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Count the number of set bits",
+            "url": "https://takeuforward.org/plus/dsa/problems/count-the-number-of-set-bits",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Set/Unset the rightmost unset bit",
+            "url": "https://takeuforward.org/data-structure/set-the-rightmost-bit",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Swap two numbers",
+            "url": "https://takeuforward.org/plus/dsa/problems/swap-two-numbers",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Divide two integers without using multiplication, division and mod operator",
+            "url": "https://leetcode.com/problems/divide-two-integers/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: Interview Problems",
+        "problems": [
+          {
+            "title": "Count number of bits to be flipped to convert A to B",
+            "url": "https://leetcode.com/problems/minimum-bit-flips-to-convert-number/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Find the number that appears odd number of times",
+            "url": "https://leetcode.com/problems/single-number/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Power Set",
+            "url": "https://leetcode.com/problems/subsets/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Find xor of numbers from L to R",
+            "url": "https://takeuforward.org/plus/dsa/problems/xor-of-numbers-in-a-given-range",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Find the two numbers appearing odd number of times",
+            "url": "https://takeuforward.org/plus/dsa/problems/single-number---iii",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 3: Advanced Maths",
+        "problems": [
+          {
+            "title": "Print Prime Factors of a Number",
+            "url": "https://takeuforward.org/plus/dsa/problems/prime-factorisation-of-a-number",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "All Divisors of a Number",
+            "url": "https://takeuforward.org/plus/dsa/problems/divisors-of-a-number",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Sieve of Eratosthenes",
+            "url": "https://leetcode.com/problems/count-primes/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Find Prime Factorisation of a Number using Sieve",
+            "url": "https://takeuforward.org/plus/dsa/problems/prime-factorisation-of-a-number",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Power(n, x)",
+            "url": "https://leetcode.com/problems/powx-n/",
+            "platform": "LEETCODE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]",
+    "topics": [
+      {
+        "title": "Lec 1: Learning",
+        "problems": [
+          {
+            "title": "Implement Stack using Arrays",
+            "url": "https://takeuforward.org/plus/dsa/problems/implement-stack-using-arrays",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Implement Queue using Arrays",
+            "url": "https://takeuforward.org/plus/dsa/problems/implement-queue-using-arrays",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Implement Stack using Queue",
+            "url": "https://leetcode.com/problems/implement-stack-using-queues/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Implement Queue using Stack",
+            "url": "https://leetcode.com/problems/implement-queue-using-stacks/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Implement stack using Linkedlist",
+            "url": "https://takeuforward.org/plus/dsa/problems/implement-stack-using-linkedlist",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Implement queue using Linkedlist",
+            "url": "https://takeuforward.org/plus/dsa/problems/implement-queue-using-linkedlist",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Check for balanced paranthesis",
+            "url": "https://leetcode.com/problems/valid-parentheses/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Implement Min Stack",
+            "url": "https://leetcode.com/problems/min-stack/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: Prefix, Infix, PostFix Conversion Problems",
+        "problems": [
+          {
+            "title": "Infix to Postfix Conversion using Stack",
+            "url": "https://takeuforward.org/plus/dsa/problems/infix-to-postfix-conversion",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Prefix to Infix Conversion",
+            "url": "https://takeuforward.org/plus/dsa/problems/prefix-to-infix-conversion",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Prefix to Postfix Conversion",
+            "url": "https://takeuforward.org/plus/dsa/problems/prefix-to-postfix-conversion",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Postfix to Prefix Conversion",
+            "url": "https://takeuforward.org/plus/dsa/problems/postfix-to-prefix-conversion",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Postfix to Infix",
+            "url": "https://takeuforward.org/data-structure/postfix-to-infix",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Convert Infix To Prefix Notation",
+            "url": "https://takeuforward.org/plus/dsa/problems/infix-to-prefix-conversion",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 3: Monotonic Stack/Queue Problems [VVV. Imp]",
+        "problems": [
+          {
+            "title": "Next Greater Element",
+            "url": "https://leetcode.com/problems/next-greater-element-i/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Next Greater Element 2",
+            "url": "https://leetcode.com/problems/next-greater-element-ii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Next Smaller Element",
+            "url": "https://takeuforward.org/plus/dsa/problems/next-smaller-element",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Number of NGEs to the right",
+            "url": "https://takeuforward.org/plus/dsa/problems/number-of-greater-elements-to-the-right",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Trapping Rainwater",
+            "url": "https://leetcode.com/problems/trapping-rain-water/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Sum of subarray minimum",
+            "url": "https://leetcode.com/problems/sum-of-subarray-minimums/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Asteroid Collision",
+            "url": "https://leetcode.com/problems/asteroid-collision/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Sum of subarray ranges",
+            "url": "https://leetcode.com/problems/sum-of-subarray-ranges/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Remove k Digits",
+            "url": "https://leetcode.com/problems/remove-k-digits/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Largest rectangle in a histogram",
+            "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Maximal Rectangles",
+            "url": "https://leetcode.com/problems/maximal-rectangle/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 4: Implementation Problems",
+        "problems": [
+          {
+            "title": "Sliding Window maximum",
+            "url": "https://leetcode.com/problems/sliding-window-maximum/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Stock span problem",
+            "url": "https://leetcode.com/problems/online-stock-span/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "The Celebrity Problem",
+            "url": "https://leetcode.com/accounts/login/?next=/problems/find-the-celebrity/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "LRU cache (IMPORTANT)",
+            "url": "https://leetcode.com/problems/lru-cache/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "LFU cache",
+            "url": "https://leetcode.com/problems/lfu-cache/",
+            "platform": "LEETCODE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 10 : Sliding Window & Two Pointer Combined Problems",
+    "topics": [
+      {
+        "title": "Lec 1: Medium Problems",
+        "problems": [
+          {
+            "title": "Longest Substring Without Repeating Characters",
+            "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Max Consecutive Ones III",
+            "url": "https://leetcode.com/problems/max-consecutive-ones-iii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Fruit Into Baskets",
+            "url": "https://takeuforward.org/plus/dsa/problems/fruit-into-baskets",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "longest repeating character replacement",
+            "url": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Binary subarray with sum",
+            "url": "https://leetcode.com/problems/binary-subarrays-with-sum/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Count number of nice subarrays",
+            "url": "https://leetcode.com/problems/count-number-of-nice-subarrays/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Number of substring containing all three characters",
+            "url": "https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Maximum point you can obtain from cards",
+            "url": "https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: Hard Problems",
+        "problems": [
+          {
+            "title": "Longest Substring with At Most K Distinct Characters",
+            "url": "https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Subarray with k different integers",
+            "url": "https://leetcode.com/problems/subarrays-with-k-different-integers/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Minimum Window Substring",
+            "url": "https://leetcode.com/problems/minimum-window-substring/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Minimum Window Subsequence",
+            "url": "https://leetcode.com/problems/minimum-window-subsequence/",
+            "platform": "LEETCODE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 11 : Heaps [Learning, Medium, Hard Problems]",
+    "topics": [
+      {
+        "title": "Lec 1: Learning",
+        "problems": [
+          {
+            "title": "Introduction to Priority Queues using Binary Heaps",
+            "url": "https://takeuforward.org/data-structure/introduction-to-priority-queues-using-binary-heaps",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Min Heap and Max Heap Implementation",
+            "url": "https://takeuforward.org/plus/dsa/problems/implement-min-heap",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Check if an array represents a min-heap or not",
+            "url": "https://takeuforward.org/plus/dsa/problems/check-if-an-array-represents-a-min-heap-",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Convert min Heap to max Heap",
+            "url": "https://takeuforward.org/plus/dsa/problems/convert-min-heap-to-max-heap",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: Medium Problems",
+        "problems": [
+          {
+            "title": "Kth largest element in an array [use priority queue]",
+            "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Kth smallest element in an array [use priority queue]",
+            "url": "https://takeuforward.org/data-structure/kth-largest-smallest-element-in-an-array/",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Sort K sorted array",
+            "url": "https://takeuforward.org/data-structure/sort-k-sorted-array",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Merge M sorted Lists",
+            "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Replace each array element by its corresponding rank",
+            "url": "https://takeuforward.org/data-structure/replace-elements-by-its-rank-in-the-array/",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Task Scheduler",
+            "url": "https://leetcode.com/problems/task-scheduler/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Hands of Straights",
+            "url": "https://leetcode.com/problems/hand-of-straights/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 3: Hard Problems",
+        "problems": [
+          {
+            "title": "Design twitter",
+            "url": "https://leetcode.com/problems/design-twitter/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Connect `n` ropes with minimal cost",
+            "url": "https://takeuforward.org/plus/dsa/problems/minimum-cost-to-connect-sticks",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Kth largest element in a stream of running integers",
+            "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/#:~:text=Implement%20KthLargest%20class%3A,largest%20element%20in%20the%20stream.",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Maximum Sum Combination",
+            "url": "https://takeuforward.org/plus/dsa/problems/maximum-sum-combination",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Find Median from Data Stream",
+            "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "K most frequent elements",
+            "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+            "platform": "LEETCODE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 12 : Greedy Algorithms [Easy, Medium/Hard]",
+    "topics": [
+      {
+        "title": "Lec 1: Easy Problems",
+        "problems": [
+          {
+            "title": "Assign Cookies",
+            "url": "https://leetcode.com/problems/assign-cookies/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Fractional Knapsack Problem",
+            "url": "https://takeuforward.org/plus/dsa/problems/fractional-knapsack",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Greedy algorithm to find minimum number of coins",
+            "url": "https://takeuforward.org/plus/dsa/problems/minimum-coins",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Lemonade Change",
+            "url": "https://leetcode.com/problems/lemonade-change/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Valid Paranthesis Checker",
+            "url": "https://leetcode.com/problems/valid-parenthesis-string/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: Medium/Hard",
+        "problems": [
+          {
+            "title": "N meetings in one room",
+            "url": "https://takeuforward.org/plus/dsa/problems/n-meetings-in-one-room",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Jump Game",
+            "url": "https://leetcode.com/problems/jump-game/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Jump Game 2",
+            "url": "https://leetcode.com/problems/jump-game-ii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Minimum number of platforms required for a railway",
+            "url": "https://takeuforward.org/plus/dsa/problems/minimum-number-of-platforms-required-for-a-railway",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Job sequencing Problem",
+            "url": "https://takeuforward.org/plus/dsa/problems/job-sequencing-problem",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Candy",
+            "url": "https://leetcode.com/problems/candy/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Program for Shortest Job First (or SJF) CPU Scheduling",
+            "url": "https://takeuforward.org/plus/dsa/problems/shortest-job-first",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Program for Least Recently Used (LRU) Page Replacement Algorithm",
+            "url": "https://takeuforward.org/plus/dsa/problems/lru-cache",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Insert Interval",
+            "url": "https://leetcode.com/problems/insert-interval/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Merge Intervals",
+            "url": "https://leetcode.com/problems/merge-intervals/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Non-overlapping Intervals",
+            "url": "https://leetcode.com/problems/non-overlapping-intervals/",
+            "platform": "LEETCODE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 13 : Binary Trees [Traversals, Medium and Hard Problems]",
+    "topics": [
+      {
+        "title": "Lec 1: Traversals",
+        "problems": [
+          {
+            "title": "Introduction to Trees",
+            "url": "https://takeuforward.org/binary-tree/introduction-to-trees/",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Binary Tree Representation in C++",
+            "url": "https://takeuforward.org/binary-tree/binary-tree-representation-in-c/",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Binary Tree Representation in Java",
+            "url": "https://takeuforward.org/binary-tree/binary-tree-representation-in-java/",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Binary Tree Traversals in Binary Tree",
+            "url": "https://takeuforward.org/binary-tree/binary-tree-traversal-inorder-preorder-postorder/",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Preorder Traversal of Binary Tree",
+            "url": "https://leetcode.com/problems/binary-tree-preorder-traversal/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Inorder Traversal of Binary Tree",
+            "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Post-order Traversal of Binary Tree",
+            "url": "https://leetcode.com/problems/binary-tree-postorder-traversal/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Level order Traversal / Level order traversal in spiral form",
+            "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Iterative Preorder Traversal of Binary Tree",
+            "url": "https://leetcode.com/problems/binary-tree-preorder-traversal/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Iterative Inorder Traversal of Binary Tree",
+            "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Post-order Traversal of Binary Tree using 2 stack",
+            "url": "https://leetcode.com/problems/binary-tree-postorder-traversal/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Post-order Traversal of Binary Tree using 1 stack",
+            "url": "https://leetcode.com/problems/binary-tree-postorder-traversal/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Preorder, Inorder, and Postorder Traversal in one Traversal",
+            "url": "https://takeuforward.org/plus/dsa/problems/pre,-post,-inorder-in-one-traversal",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: Medium Problems",
+        "problems": [
+          {
+            "title": "Height of a Binary Tree",
+            "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Check if the Binary tree is height-balanced or not",
+            "url": "https://leetcode.com/problems/balanced-binary-tree/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Diameter of Binary Tree",
+            "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Maximum path sum",
+            "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Check if two trees are identical or not",
+            "url": "https://leetcode.com/problems/same-tree/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Zig Zag Traversal of Binary Tree",
+            "url": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Boundary Traversal of Binary Tree",
+            "url": "https://leetcode.com/problems/boundary-of-binary-tree/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Vertical Order Traversal of Binary Tree",
+            "url": "https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Top View of Binary Tree",
+            "url": "https://takeuforward.org/plus/dsa/problems/top-view-of-bt",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Bottom View of Binary Tree",
+            "url": "https://takeuforward.org/plus/dsa/problems/bottom-view-of-bt",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Right/Left View of Binary Tree",
+            "url": "https://leetcode.com/problems/binary-tree-right-side-view/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Symmetric Binary Tree",
+            "url": "https://leetcode.com/problems/symmetric-tree/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 3: Hard Problems",
+        "problems": [
+          {
+            "title": "Root to Node Path in Binary Tree",
+            "url": "https://takeuforward.org/plus/dsa/problems/print-root-to-note-path-in-bt",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "LCA in Binary Tree",
+            "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Maximum width of a Binary Tree",
+            "url": "https://leetcode.com/problems/maximum-width-of-binary-tree/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Check for Children Sum Property",
+            "url": "https://takeuforward.org/plus/dsa/problems/children-sum-property-in-binary-tree",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Print all the Nodes at a distance of K in a Binary Tree",
+            "url": "https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Minimum time taken to BURN the Binary Tree from a Node",
+            "url": "https://takeuforward.org/plus/dsa/problems/minimum-time-taken-to-burn-the-bt-from-a-given-node",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Count total Nodes in a COMPLETE Binary Tree",
+            "url": "https://leetcode.com/problems/count-complete-tree-nodes/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Requirements needed to construct a Unique Binary Tree | Theory",
+            "url": "https://takeuforward.org/plus/dsa/problems/requirements-needed-to-construct-a-unique-bt",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Construct Binary Tree from inorder and preorder",
+            "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Construct the Binary Tree from Postorder and Inorder Traversal",
+            "url": "https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Serialize and deserialize Binary Tree",
+            "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Morris Preorder Traversal of a Binary Tree",
+            "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Morris Inorder Traversal of a Binary Tree",
+            "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Flatten Binary Tree to LinkedList",
+            "url": "https://leetcode.com/problems/flatten-binary-tree-to-linked-list/",
+            "platform": "LEETCODE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 14 : Binary Search Trees [Concept and Problems]",
+    "topics": [
+      {
+        "title": "Lec 1: Concepts",
+        "problems": [
+          {
+            "title": "Introduction to Binary Search Tree",
+            "url": "https://takeuforward.org/binary-search-tree/introduction-to-binary-search-trees/",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Search in a Binary Search Tree",
+            "url": "https://leetcode.com/problems/search-in-a-binary-search-tree/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Find Min/Max in BST",
+            "url": "https://takeuforward.org/data-structure/find-minmax-in-a-bst",
+            "platform": "ARTICLE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: Practice Problems",
+        "problems": [
+          {
+            "title": "Ceil in a Binary Search Tree",
+            "url": "https://takeuforward.org/plus/dsa/problems/floor-and-ceil-in-a-bst",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Floor in a Binary Search Tree",
+            "url": "https://takeuforward.org/plus/dsa/problems/floor-and-ceil-in-a-bst",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Insert a given Node in Binary Search Tree",
+            "url": "https://leetcode.com/problems/insert-into-a-binary-search-tree/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Delete a Node in Binary Search Tree",
+            "url": "https://leetcode.com/problems/delete-node-in-a-bst/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Find K-th smallest/largest element in BST",
+            "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Check if a tree is a BST or BT",
+            "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "LCA in Binary Search Tree",
+            "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Construct a BST from a preorder traversal",
+            "url": "https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Inorder Successor/Predecessor in BST",
+            "url": "https://leetcode.com/problems/inorder-successor-in-bst/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Merge 2 BST's",
+            "url": "https://leetcode.com/problems/binary-search-tree-iterator/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Two Sum In BST | Check if there exists a pair with Sum K",
+            "url": "https://leetcode.com/problems/two-sum-iv-input-is-a-bst/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Recover BST | Correct BST with two nodes swapped",
+            "url": "https://leetcode.com/problems/recover-binary-search-tree/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Largest BST in Binary Tree",
+            "url": "https://takeuforward.org/plus/dsa/problems/largest-bst-in-binary-tree",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 15 : Graphs [Concepts & Problems]",
+    "topics": [
+      {
+        "title": "Lec 1: Learning",
+        "problems": [
+          {
+            "title": "Graph and Types",
+            "url": "https://takeuforward.org/graph/introduction-to-graph/",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Graph Representation | C++",
+            "url": "https://takeuforward.org/graph/graph-representation-in-c/",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Graph Representation | Java",
+            "url": "https://takeuforward.org/data-structure/graph-representation-in-java",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Connected Components | Logic Explanation",
+            "url": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "BFS",
+            "url": "https://takeuforward.org/plus/dsa/problems/traversal-techniques",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "DFS",
+            "url": "https://takeuforward.org/plus/dsa/problems/traversal-techniques",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: Problems on BFS/DFS",
+        "problems": [
+          {
+            "title": "Number of provinces (leetcode)",
+            "url": "https://leetcode.com/problems/number-of-provinces/#:~:text=A%20province%20is%20a%20group,the%20total%20number%20of%20provinces.",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Connected Components Problem in Matrix",
+            "url": "https://takeuforward.org/plus/dsa/problems/connected-components",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Rotten Oranges",
+            "url": "https://leetcode.com/problems/rotting-oranges/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Flood fill",
+            "url": "https://leetcode.com/problems/flood-fill/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Cycle Detection in Undirected Graph (bfs)",
+            "url": "https://takeuforward.org/plus/dsa/problems/detect-a-cycle-in-an-undirected-graph",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Cycle Detection in Undirected Graph (dfs)",
+            "url": "https://takeuforward.org/plus/dsa/problems/detect-a-cycle-in-an-undirected-graph",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "0/1 Matrix (Bfs Problem)",
+            "url": "https://leetcode.com/problems/01-matrix/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Surrounded Regions (dfs)",
+            "url": "https://leetcode.com/problems/surrounded-regions/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Number of Enclaves [flood fill implementation - multisource]",
+            "url": "https://leetcode.com/problems/number-of-enclaves/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Word ladder - 1",
+            "url": "https://leetcode.com/problems/word-ladder/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Word ladder - 2",
+            "url": "https://leetcode.com/problems/word-ladder-ii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Number of Distinct Islands [dfs multisource]",
+            "url": "https://leetcode.com/problems/number-of-distinct-islands-ii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Bipartite Graph (DFS)",
+            "url": "https://leetcode.com/problems/is-graph-bipartite/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Cycle Detection in Directed Graph (DFS)",
+            "url": "https://leetcode.com/problems/course-schedule-ii/discuss/293048/detecting-cycle-in-directed-graph-problem",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 3: Topo Sort and Problems",
+        "problems": [
+          {
+            "title": "Topo Sort",
+            "url": "https://takeuforward.org/plus/dsa/problems/topological-sort-or-kahns-algorithm",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Kahn's Algorithm",
+            "url": "https://takeuforward.org/plus/dsa/problems/topological-sort-or-kahns-algorithm",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Cycle Detection in Directed Graph (BFS)",
+            "url": "https://takeuforward.org/plus/dsa/problems/detect-a-cycle-in-a-directed-graph",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Course Schedule - I",
+            "url": "https://leetcode.com/problems/course-schedule/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Course Schedule - II",
+            "url": "https://leetcode.com/problems/course-schedule-ii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Find eventual safe states",
+            "url": "https://leetcode.com/problems/find-eventual-safe-states/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Alien dictionary",
+            "url": "https://leetcode.com/problems/alien-dictionary/solution/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 4: Shortest Path Algorithms and Problems",
+        "problems": [
+          {
+            "title": "Shortest Path in UG with unit weights",
+            "url": "https://takeuforward.org/plus/dsa/problems/shortest-path-in-undirected-graph-with-unit-weights",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Shortest Path in DAG",
+            "url": "https://takeuforward.org/plus/dsa/problems/shortest-path-in-dag",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Djisktra's Algorithm",
+            "url": "https://takeuforward.org/plus/dsa/problems/dijkstra's-algorithm",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Why priority Queue is used in Djisktra's Algorithm",
+            "url": "https://takeuforward.org/plus/dsa/problems/dijkstra's-algorithm",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Shortest path in a binary maze",
+            "url": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Path with minimum effort",
+            "url": "https://leetcode.com/problems/path-with-minimum-effort/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Cheapest flights within k stops",
+            "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Network Delay time",
+            "url": "https://leetcode.com/problems/network-delay-time/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Number of ways to arrive at destination",
+            "url": "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Minimum steps to reach end from start by performing multiplication and mod operations with array elements",
+            "url": "https://takeuforward.org/plus/dsa/problems/minimum-multiplications-to-reach-end",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Bellman Ford Algorithm",
+            "url": "https://takeuforward.org/plus/dsa/problems/bellman-ford-algorithm",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Floyd Warshal Algorithm",
+            "url": "https://takeuforward.org/plus/dsa/problems/floyd-warshall-algorithm",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Find the city with the smallest number of neighbors in a threshold distance",
+            "url": "https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 5: MinimumSpanningTree/Disjoint Set and Problems",
+        "problems": [
+          {
+            "title": "Minimum Spanning Tree",
+            "url": "https://takeuforward.org/plus/dsa/problems/mst-theory",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Prim's Algorithm",
+            "url": "https://takeuforward.org/plus/dsa/problems/find-the-mst-weight",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Disjoint Set [Union by Rank]",
+            "url": "https://takeuforward.org/plus/dsa/problems/disjoint-set-",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Disjoint Set [Union by Size]",
+            "url": "https://takeuforward.org/plus/dsa/problems/disjoint-set-",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Kruskal's Algorithm",
+            "url": "https://takeuforward.org/plus/dsa/problems/find-the-mst-weight",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Number of operations to make network connected",
+            "url": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Most stones removed with same rows or columns",
+            "url": "https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Accounts merge",
+            "url": "https://leetcode.com/problems/accounts-merge/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Number of island II",
+            "url": "https://leetcode.com/problems/number-of-islands-ii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Making a Large Island",
+            "url": "https://leetcode.com/problems/making-a-large-island/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Swim in rising water",
+            "url": "https://leetcode.com/problems/swim-in-rising-water/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 6: Other Algorithms",
+        "problems": [
+          {
+            "title": "Bridges in Graph",
+            "url": "https://leetcode.com/problems/critical-connections-in-a-network/discuss/382385/find-bridges-in-a-graph",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Articulation Point",
+            "url": "https://takeuforward.org/plus/dsa/problems/articulation-point-in-graph",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Kosaraju's Algorithm",
+            "url": "https://takeuforward.org/plus/dsa/problems/kosaraju's-algorithm",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 16 : Dynamic Programming [Patterns and Problems]",
+    "topics": [
+      {
+        "title": "Lec 1: Introduction to DP",
+        "problems": [
+          {
+            "title": "Dynamic Programming Introduction",
+            "url": "https://takeuforward.org/plus/dsa/problems/introduction-to-dp",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: 1D DP",
+        "problems": [
+          {
+            "title": "Climbing Stars",
+            "url": "https://leetcode.com/problems/climbing-stairs/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Frog Jump(DP-3)",
+            "url": "https://takeuforward.org/plus/dsa/problems/frog-jump",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Frog Jump with k distances(DP-4)",
+            "url": "https://takeuforward.org/plus/dsa/problems/frog-jump-with-k-distances",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Maximum sum of non-adjacent elements (DP 5)",
+            "url": "https://leetcode.com/problems/house-robber/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "House Robber (DP 6)",
+            "url": "https://leetcode.com/problems/house-robber-ii/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 3: 2D/3D DP and DP on Grids",
+        "problems": [
+          {
+            "title": "Ninja's Training (DP 7)",
+            "url": "https://takeuforward.org/plus/dsa/problems/ninja's-training",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Grid Unique Paths : DP on Grids (DP8)",
+            "url": "https://leetcode.com/problems/unique-paths/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Grid Unique Paths 2 (DP 9)",
+            "url": "https://leetcode.com/problems/unique-paths-ii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Minimum path sum in Grid (DP 10)",
+            "url": "https://leetcode.com/problems/minimum-path-sum/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Minimum path sum in Triangular Grid (DP 11)",
+            "url": "https://leetcode.com/problems/triangle/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Minimum/Maximum Falling Path Sum (DP-12)",
+            "url": "https://leetcode.com/problems/minimum-falling-path-sum/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "3-d DP : Ninja and his friends (DP-13)",
+            "url": "https://takeuforward.org/plus/dsa/problems/ninja-and-his-friends",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 4: DP on Subsequences",
+        "problems": [
+          {
+            "title": "Subset sum equal to target (DP- 14)",
+            "url": "https://takeuforward.org/plus/dsa/problems/subset-sum-equals-to-target",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Partition Equal Subset Sum (DP- 15)",
+            "url": "https://leetcode.com/problems/partition-equal-subset-sum/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Partition Set Into 2 Subsets With Min Absolute Sum Diff (DP- 16)",
+            "url": "https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Count Subsets with Sum K (DP - 17)",
+            "url": "https://takeuforward.org/plus/dsa/problems/count-subsets-with-sum-k",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Count Partitions with Given Difference (DP - 18)",
+            "url": "https://takeuforward.org/plus/dsa/problems/count-partitions-with-given-difference",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Assign Cookies",
+            "url": "https://leetcode.com/problems/assign-cookies/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Minimum Coins (DP - 20)",
+            "url": "https://leetcode.com/problems/coin-change/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Target Sum (DP - 21)",
+            "url": "https://leetcode.com/problems/target-sum/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Coin Change 2 (DP - 22)",
+            "url": "https://leetcode.com/problems/coin-change-2/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Unbounded Knapsack (DP - 23)",
+            "url": "https://takeuforward.org/plus/dsa/problems/unbounded-knapsack",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Rod Cutting Problem | (DP - 24)",
+            "url": "https://takeuforward.org/plus/dsa/problems/rod-cutting-problem",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      },
+      {
+        "title": "Lec 5: DP on Strings",
+        "problems": [
+          {
+            "title": "Longest Common Subsequence | (DP - 25)",
+            "url": "https://leetcode.com/problems/longest-common-subsequence/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Print Longest Common Subsequence | (DP - 26)",
+            "url": "https://takeuforward.org/plus/dsa/problems/longest-common-subsequence",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Longest Common Substring | (DP - 27)",
+            "url": "https://takeuforward.org/plus/dsa/problems/longest-common-substring",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Longest Palindromic Subsequence | (DP-28)",
+            "url": "https://leetcode.com/problems/longest-palindromic-subsequence/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Minimum insertions to make string palindrome | DP-29",
+            "url": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Minimum Insertions/Deletions to Convert String | (DP- 30)",
+            "url": "https://leetcode.com/problems/delete-operation-for-two-strings/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Shortest Common Supersequence | (DP - 31)",
+            "url": "https://leetcode.com/problems/shortest-common-supersequence/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Distinct Subsequences| (DP-32)",
+            "url": "https://leetcode.com/problems/distinct-subsequences/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Edit Distance | (DP-33)",
+            "url": "https://leetcode.com/problems/edit-distance/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Wildcard Matching | (DP-34)",
+            "url": "https://leetcode.com/problems/wildcard-matching/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 6: DP on Stocks",
+        "problems": [
+          {
+            "title": "Best Time to Buy and Sell Stock |(DP-35)",
+            "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Buy and Sell Stock - II|(DP-36)",
+            "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Buy and Sell Stocks III|(DP-37)",
+            "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/description/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Buy and Stock Sell IV |(DP-38)",
+            "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Buy and Sell Stocks With Cooldown|(DP-39)",
+            "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Buy and Sell Stocks With Transaction Fee|(DP-40)",
+            "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 7: DP on LIS",
+        "problems": [
+          {
+            "title": "Longest Increasing Subsequence |(DP-41)",
+            "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Printing Longest Increasing Subsequence|(DP-42)",
+            "url": "https://takeuforward.org/plus/dsa/problems/print-longest-increasing-subsequence",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Longest Increasing Subsequence |(DP-43)",
+            "url": "https://takeuforward.org/plus/dsa/problems/longest-increasing-subsequence",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Largest Divisible Subset|(DP-44)",
+            "url": "https://leetcode.com/problems/largest-divisible-subset/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Longest String Chain|(DP-45)",
+            "url": "https://leetcode.com/problems/longest-string-chain/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Longest Bitonic Subsequence |(DP-46)",
+            "url": "https://takeuforward.org/plus/dsa/problems/longest-bitonic-subsequence",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Number of Longest Increasing Subsequences|(DP-47)",
+            "url": "https://leetcode.com/problems/number-of-longest-increasing-subsequence/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 8: MCM DP | Partition DP",
+        "problems": [
+          {
+            "title": "Matrix Chain Multiplication|(DP-48)",
+            "url": "https://takeuforward.org/plus/dsa/problems/matrix-chain-multiplication",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Matrix Chain Multiplication | Bottom-Up|(DP-49)",
+            "url": "https://takeuforward.org/plus/dsa/problems/matrix-chain-multiplication",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Minimum Cost to Cut the Stick|(DP-50)",
+            "url": "https://leetcode.com/problems/minimum-cost-to-cut-a-stick/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Burst Balloons|(DP-51)",
+            "url": "https://leetcode.com/problems/burst-balloons/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Evaluate Boolean Expression to True|(DP-52)",
+            "url": "https://leetcode.com/problems/parsing-a-boolean-expression/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Palindrome Partitioning - II|(DP-53)",
+            "url": "https://leetcode.com/problems/palindrome-partitioning-ii/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Partition Array for Maximum Sum|(DP-54)",
+            "url": "https://leetcode.com/problems/partition-array-for-maximum-sum/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 9: DP on Squares",
+        "problems": [
+          {
+            "title": "Maximum Rectangle Area with all 1's|(DP-55)",
+            "url": "https://leetcode.com/problems/maximal-rectangle/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Count Square Submatrices with All Ones|(DP-56)",
+            "url": "https://leetcode.com/problems/count-square-submatrices-with-all-ones/",
+            "platform": "LEETCODE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 17 : Tries",
+    "topics": [
+      {
+        "title": "Lec 1: Theory",
+        "problems": [
+          {
+            "title": "Implement TRIE | INSERT | SEARCH | STARTSWITH",
+            "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+            "platform": "LEETCODE"
+          }
+        ]
+      },
+      {
+        "title": "Lec 2: Problems",
+        "problems": [
+          {
+            "title": "Implement Trie - 2 (Prefix Tree)",
+            "url": "https://takeuforward.org/plus/dsa/problems/trie-implementation-and-advanced-operations",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Longest String with All Prefixes",
+            "url": "https://takeuforward.org/plus/dsa/problems/longest-word-with-all-prefixes",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Number of Distinct Substrings in a String",
+            "url": "https://takeuforward.org/plus/dsa/problems/number-of-distinct-substrings-in-a-string",
+            "platform": "TUF_PLUS"
+          },
+          {
+            "title": "Maximum XOR of two numbers in an array",
+            "url": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Maximum XOR With an Element From Array",
+            "url": "https://leetcode.com/problems/maximum-xor-with-an-element-from-array/",
+            "platform": "LEETCODE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Step 18 : Strings",
+    "topics": [
+      {
+        "title": "Lec 1: Hard Problems",
+        "problems": [
+          {
+            "title": "Minimum number of bracket reversals needed to make an expression balanced",
+            "url": "https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Count and say",
+            "url": "https://leetcode.com/problems/count-and-say/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Hashing In Strings | Theory",
+            "url": "https://takeuforward.org/data-structure/hashing-in-strings",
+            "platform": "ARTICLE"
+          },
+          {
+            "title": "Rabin Karp",
+            "url": "https://leetcode.com/problems/repeated-string-match/discuss/416144/Rabin-Karp-algorithm-C%2B%2B-implementation",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Z-Function",
+            "url": "https://leetcode.com/problems/implement-strstr/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "KMP algo / LPS(pi) array",
+            "url": "https://leetcode.com/problems/implement-strstr/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Shortest Palindrome",
+            "url": "https://leetcode.com/problems/shortest-palindrome/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Longest happy prefix",
+            "url": "https://leetcode.com/problems/longest-happy-prefix/",
+            "platform": "LEETCODE"
+          },
+          {
+            "title": "Count palindromic subsequence in given string",
+            "url": "https://takeuforward.org/plus/dsa/problems/count-palindromic-subsequences",
+            "platform": "TUF_PLUS"
+          }
+        ]
+      }
+    ]
+  }
+]

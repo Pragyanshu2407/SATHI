@@ -1,0 +1,562 @@
+[
+  {
+    "title": "Array / String",
+    "problems": [
+      {
+        "title": "Merge Strings Alternately",
+        "url": "https://leetcode.com/problems/merge-strings-alternately/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Greatest Common Divisor of Strings",
+        "url": "https://leetcode.com/problems/greatest-common-divisor-of-strings/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Kids With the Greatest Number of Candies",
+        "url": "https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Can Place Flowers",
+        "url": "https://leetcode.com/problems/can-place-flowers/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Reverse Vowels of a String",
+        "url": "https://leetcode.com/problems/reverse-vowels-of-a-string/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Reverse Words in a String",
+        "url": "https://leetcode.com/problems/reverse-words-in-a-string/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Product of Array Except Self",
+        "url": "https://leetcode.com/problems/product-of-array-except-self/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Increasing Triplet Subsequence",
+        "url": "https://leetcode.com/problems/increasing-triplet-subsequence/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "String Compression",
+        "url": "https://leetcode.com/problems/string-compression/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Two Pointers",
+    "problems": [
+      {
+        "title": "Move Zeroes",
+        "url": "https://leetcode.com/problems/move-zeroes/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Is Subsequence",
+        "url": "https://leetcode.com/problems/is-subsequence/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Container With Most Water",
+        "url": "https://leetcode.com/problems/container-with-most-water/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Max Number of K-Sum Pairs",
+        "url": "https://leetcode.com/problems/max-number-of-k-sum-pairs/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Sliding Window",
+    "problems": [
+      {
+        "title": "Maximum Average Subarray I",
+        "url": "https://leetcode.com/problems/maximum-average-subarray-i/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Maximum Number of Vowels in a Substring of Given Length",
+        "url": "https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Max Consecutive Ones III",
+        "url": "https://leetcode.com/problems/max-consecutive-ones-iii/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Longest Subarray of 1's After Deleting One Element",
+        "url": "https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Prefix Sum",
+    "problems": [
+      {
+        "title": "Find the Highest Altitude",
+        "url": "https://leetcode.com/problems/find-the-highest-altitude/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Find Pivot Index",
+        "url": "https://leetcode.com/problems/find-pivot-index/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Hash Map / Set",
+    "problems": [
+      {
+        "title": "Find the Difference of Two Arrays",
+        "url": "https://leetcode.com/problems/find-the-difference-of-two-arrays/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Unique Number of Occurrences",
+        "url": "https://leetcode.com/problems/unique-number-of-occurrences/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Determine if Two Strings Are Close",
+        "url": "https://leetcode.com/problems/determine-if-two-strings-are-close/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Equal Row and Column Pairs",
+        "url": "https://leetcode.com/problems/equal-row-and-column-pairs/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Stack",
+    "problems": [
+      {
+        "title": "Removing Stars From a String",
+        "url": "https://leetcode.com/problems/removing-stars-from-a-string/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Asteroid Collision",
+        "url": "https://leetcode.com/problems/asteroid-collision/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Decode String",
+        "url": "https://leetcode.com/problems/decode-string/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Queue",
+    "problems": [
+      {
+        "title": "Number of Recent Calls",
+        "url": "https://leetcode.com/problems/number-of-recent-calls/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Dota2 Senate",
+        "url": "https://leetcode.com/problems/dota2-senate/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Linked List",
+    "problems": [
+      {
+        "title": "Delete the Middle Node of a Linked List",
+        "url": "https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Odd Even Linked List",
+        "url": "https://leetcode.com/problems/odd-even-linked-list/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Reverse Linked List",
+        "url": "https://leetcode.com/problems/reverse-linked-list/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Maximum Twin Sum of a Linked List",
+        "url": "https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Binary Tree - DFS",
+    "problems": [
+      {
+        "title": "Maximum Depth of Binary Tree",
+        "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Leaf-Similar Trees",
+        "url": "https://leetcode.com/problems/leaf-similar-trees/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Count Good Nodes in Binary Tree",
+        "url": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Path Sum III",
+        "url": "https://leetcode.com/problems/path-sum-iii/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Longest ZigZag Path in a Binary Tree",
+        "url": "https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Lowest Common Ancestor of a Binary Tree",
+        "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Binary Tree - BFS",
+    "problems": [
+      {
+        "title": "Binary Tree Right Side View",
+        "url": "https://leetcode.com/problems/binary-tree-right-side-view/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Maximum Level Sum of a Binary Tree",
+        "url": "https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Binary Search Tree",
+    "problems": [
+      {
+        "title": "Search in a Binary Search Tree",
+        "url": "https://leetcode.com/problems/search-in-a-binary-search-tree/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Delete Node in a BST",
+        "url": "https://leetcode.com/problems/delete-node-in-a-bst/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Graphs - DFS",
+    "problems": [
+      {
+        "title": "Keys and Rooms",
+        "url": "https://leetcode.com/problems/keys-and-rooms/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Number of Provinces",
+        "url": "https://leetcode.com/problems/number-of-provinces/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Reorder Routes to Make All Paths Lead to the City Zero",
+        "url": "https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Evaluate Division",
+        "url": "https://leetcode.com/problems/evaluate-division/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Graphs - BFS",
+    "problems": [
+      {
+        "title": "Nearest Exit from Entrance in Maze",
+        "url": "https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Rotting Oranges",
+        "url": "https://leetcode.com/problems/rotting-oranges/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Heap / Priority Queue",
+    "problems": [
+      {
+        "title": "Kth Largest Element in an Array",
+        "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Smallest Number in Infinite Set",
+        "url": "https://leetcode.com/problems/smallest-number-in-infinite-set/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Maximum Subsequence Score",
+        "url": "https://leetcode.com/problems/maximum-subsequence-score/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Total Cost to Hire K Workers",
+        "url": "https://leetcode.com/problems/total-cost-to-hire-k-workers/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Binary Search",
+    "problems": [
+      {
+        "title": "Guess Number Higher or Lower",
+        "url": "https://leetcode.com/problems/guess-number-higher-or-lower/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Successful Pairs of Spells and Potions",
+        "url": "https://leetcode.com/problems/successful-pairs-of-spells-and-potions/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Find Peak Element",
+        "url": "https://leetcode.com/problems/find-peak-element/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Koko Eating Bananas",
+        "url": "https://leetcode.com/problems/koko-eating-bananas/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Backtracking",
+    "problems": [
+      {
+        "title": "Letter Combinations of a Phone Number",
+        "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Combination Sum III",
+        "url": "https://leetcode.com/problems/combination-sum-iii/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "DP - 1D",
+    "problems": [
+      {
+        "title": "N-th Tribonacci Number",
+        "url": "https://leetcode.com/problems/n-th-tribonacci-number/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Min Cost Climbing Stairs",
+        "url": "https://leetcode.com/problems/min-cost-climbing-stairs/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "House Robber",
+        "url": "https://leetcode.com/problems/house-robber/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Domino and Tromino Tiling",
+        "url": "https://leetcode.com/problems/domino-and-tromino-tiling/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "DP - Multidimensional",
+    "problems": [
+      {
+        "title": "Unique Paths",
+        "url": "https://leetcode.com/problems/unique-paths/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Longest Common Subsequence",
+        "url": "https://leetcode.com/problems/longest-common-subsequence/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Best Time to Buy and Sell Stock with Transaction Fee",
+        "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Edit Distance",
+        "url": "https://leetcode.com/problems/edit-distance/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Bit Manipulation",
+    "problems": [
+      {
+        "title": "Counting Bits",
+        "url": "https://leetcode.com/problems/counting-bits/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Single Number",
+        "url": "https://leetcode.com/problems/single-number/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Easy",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Minimum Flips to Make a OR b Equal to c",
+        "url": "https://leetcode.com/problems/minimum-flips-to-make-a-or-b-equal-to-c/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Trie",
+    "problems": [
+      {
+        "title": "Implement Trie (Prefix Tree)",
+        "url": "https://leetcode.com/problems/implement-trie-prefix-tree/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Search Suggestions System",
+        "url": "https://leetcode.com/problems/search-suggestions-system/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Intervals",
+    "problems": [
+      {
+        "title": "Non-overlapping Intervals",
+        "url": "https://leetcode.com/problems/non-overlapping-intervals/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Minimum Number of Arrows to Burst Balloons",
+        "url": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  },
+  {
+    "title": "Monotonic Stack",
+    "problems": [
+      {
+        "title": "Daily Temperatures",
+        "url": "https://leetcode.com/problems/daily-temperatures/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      },
+      {
+        "title": "Online Stock Span",
+        "url": "https://leetcode.com/problems/online-stock-span/editorial/?envType=study-plan-v2&envId=leetcode-75",
+        "difficulty": "Medium",
+        "platform": "LEETCODE"
+      }
+    ]
+  }
+]

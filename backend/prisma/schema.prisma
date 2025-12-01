@@ -202,7 +202,8 @@ model SheetProblem {
   section   SheetSection? @relation(fields: [sectionId], references: [id])
   problem   Problem  @relation(fields: [problemId], references: [id])
 
-  @@unique([sheetId, problemId])
+  // Removed unique constraint to allow same problem multiple times (e.g. different approaches)
+  // @@unique([sheetId, problemId])
 }
 
 model UserSheetProgress {
