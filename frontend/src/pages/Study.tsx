@@ -95,8 +95,8 @@ const Study = () => {
           {/* Header */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
             <div>
-              <h1 className="text-3xl font-bold mb-2">Study Sheets</h1>
-              <p className="text-muted-foreground">Curated paths to master Data Structures & Algorithms</p>
+              <h1 className="text-3xl font-bold mb-2">Study <span className="text-primary">Guide</span></h1>
+              <p className="text-muted-foreground">Structured learning paths to excel in competitive programming</p>
             </div>
             <Button className="gap-2" onClick={() => navigate('/study/create')}>
               <Plus className="h-4 w-4" /> Create Custom Sheet
@@ -128,13 +128,21 @@ const Study = () => {
                             : "bg-background/50 border-border hover:border-primary/30"
                         )}
                       >
-                        <div className="font-medium text-sm truncate flex items-center gap-2">
+                        <div className="font-medium text-sm truncate flex items-center gap-2 mb-2">
                           {p.title}
                           {p.isLeetCodeDaily && <Badge variant="outline" className="text-[10px] border-yellow-500 text-yellow-500 h-4 px-1">Daily</Badge>}
                         </div>
-                        <div className="flex gap-2 mt-1">
+                        <div className="flex gap-2">
                           <Badge variant="secondary" className="text-[10px] h-5">{p.difficulty}</Badge>
-                          <span className="text-[10px] text-muted-foreground uppercase">{p.platform}</span>
+                          <Badge className={cn("text-[10px] h-5 border", 
+                            p.platform.toUpperCase() === 'CODEFORCES' ? "bg-red-500/10 text-red-500 border-red-500/20 hover:bg-red-500/10" :
+                            p.platform.toUpperCase() === 'LEETCODE' ? "bg-yellow-500/10 text-yellow-500 border-yellow-500/20 hover:bg-yellow-500/10" :
+                            p.platform.toUpperCase() === 'ATCODER' ? "bg-blue-500/10 text-blue-500 border-blue-500/20 hover:bg-blue-500/10" :
+                            p.platform.toUpperCase() === 'CODECHEF' ? "bg-orange-500/10 text-orange-500 border-orange-500/20 hover:bg-orange-500/10" :
+                            "bg-secondary text-foreground border-border/20 hover:bg-secondary"
+                          )}>
+                            {p.platform}
+                          </Badge>
                         </div>
                       </a>
                     ))

@@ -1,4 +1,6 @@
 import { Navbar } from "@/components/layout/Navbar";
+import { Link } from "react-router-dom";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Footer } from "@/components/layout/Footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -45,6 +47,8 @@ type Sheet = {
   authorId: string;
   author: {
     displayName: string;
+    username: string;
+    avatarUrl?: string;
   };
   sections: Section[];
   ungroupedProblems: Problem[];
@@ -340,7 +344,21 @@ const SheetDetail = () => {
                     rows={3}
                   />
               ) : (
-                  <p className="text-muted-foreground max-w-3xl mb-4">{sheet.description}</p>
+                  <div className="mb-4">
+                    <p className="text-muted-foreground max-w-3xl mb-2">{sheet.description}</p>
+                    {sheet.type !== 'SYSTEM' && (
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <span>Created by</span>
+                        <Link to={`/profile?u=${sheet.author.username}`} className="flex items-center gap-2 hover:text-primary transition-colors font-medium text-foreground">
+                          <Avatar className="h-5 w-5">
+                            <AvatarImage src={sheet.author.avatarUrl} />
+                            <AvatarFallback>{sheet.author.displayName[0]}</AvatarFallback>
+                          </Avatar>
+                          {sheet.author.displayName}
+                        </Link>
+                      </div>
+                    )}
+                  </div>
               )}
               
               {isAuthor && (
