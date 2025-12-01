@@ -9,11 +9,9 @@ import {
   isSameMonth, 
   startOfMonth, 
   subMonths, 
-  isAfter,
-  startOfWeek,
-  endOfWeek,
-  isSameDay
 } from "date-fns";
+import { Tooltip } from "react-tooltip";
+import "react-tooltip/dist/react-tooltip.css";
 
 interface ContributionHeatmapProps {
   data?: Record<string, number>;
@@ -25,19 +23,15 @@ export function ContributionHeatmap({ data = {}, profile }: ContributionHeatmapP
   const [dynamicData, setDynamicData] = useState<Record<string, number>>(data);
 
   useEffect(() => {
-    const effective = profile || user?.profile;
-    const handle = effective?.codeforces;
-    if (!handle) return;
-    api.safeGet(`/integrations/codeforces/${encodeURIComponent(handle)}`).then((resp) => {
-      const counts: Record<string, number> = {};
-      for (const p of (resp?.solvedProblems || [])) {
-        if (!p.solvedAtSeconds) continue;
-        const d = new Date(p.solvedAtSeconds * 1000).toISOString().split('T')[0];
-        counts[d] = (counts[d] || 0) + 1;
+    const userId = profile?.userId || user?.id;
+    if (!userId) return;
+
+    api.safeGet(`/social/users/${userId}/heatmap`).then((resp) => {
+      if (resp && resp.heatmap) {
+        setDynamicData(resp.heatmap);
       }
-      setDynamicData(counts);
     });
-  }, [profile?.codeforces, user?.profile?.codeforces]);
+  }, [profile?.userId, user?.id]);
 
   const getColorClass = (count: number) => {
     if (count === 0) return "bg-secondary";
@@ -94,7 +88,8 @@ export function ContributionHeatmap({ data = {}, profile }: ContributionHeatmapP
                         "w-3 h-3 rounded-full transition-colors",
                         getColorClass(count)
                       )}
-                      title={`${format(day, "PPP")}: ${count} submissions`}
+                      data-tooltip-id="heatmap-tooltip"
+                      data-tooltip-content={`${count} submissions on ${format(day, "MMM d, yyyy")}`}
                     />
                   );
                 })}
@@ -103,6 +98,8 @@ export function ContributionHeatmap({ data = {}, profile }: ContributionHeatmapP
           );
         })}
       </div>
+
+      <Tooltip id="heatmap-tooltip" className="z-50 !bg-popover !text-popover-foreground !px-3 !py-1.5 !text-xs !rounded-md !shadow-md border border-border" />
 
       {/* Legend */}
       <div className="flex items-center justify-end gap-2 text-xs text-muted-foreground pr-4">

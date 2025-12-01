@@ -129,4 +129,61 @@ socialRouter.get('/users/:userId/following', requireAuth, async (req, res) => {
   res.json({ users: following.map(f => f.following) })
 })
 
+// Get Aggregated Heatmap
+socialRouter.get('/users/:userId/heatmap', requireAuth, async (req, res) => {
+  const targetId = req.params.userId
+  
+  // 1. Get user handles
+  const profile = await prisma.profile.findUnique({ 
+    where: { userId: targetId },
+    select: { 
+      leetcode: true,
+      codeforces: true,
+      codechef: true
+    }
+  })
+  
+  if (!profile) {
+    return res.json({ heatmap: {} })
+  }
+  
+  const { leetcode, codeforces, codechef } = profile
+  console.log(`Fetching heatmap for ${targetId}: LC=${leetcode}, CF=${codeforces}, CC=${codechef}`)
+  
+  // 2. Fetch data in parallel
+  const scraper = require('../../services/scraper')
+  const promises = []
+  
+  if (leetcode) promises.push(scraper.getLeetCodeHeatmap(leetcode))
+  else promises.push(Promise.resolve({}))
+    
+  if (codeforces) promises.push(scraper.getCodeforcesHeatmap(codeforces))
+  else promises.push(Promise.resolve({}))
+    
+  if (codechef) promises.push(scraper.getCodeChefHeatmap(codechef))
+  else promises.push(Promise.resolve({}))
+    
+  const [lcData, cfData, ccData] = await Promise.all(promises)
+  console.log(`Heatmap data: LC=${Object.keys(lcData).length}, CF=${Object.keys(cfData).length}, CC=${Object.keys(ccData).length}`)
+  
+  // 3. Aggregate
+  const aggregated = {}
+  
+  const merge = (data) => {
+    Object.entries(data).forEach(([ts, count]) => {
+      // LeetCode and my scraper return timestamps (seconds)
+      // Convert to YYYY-MM-DD
+      const date = new Date(parseInt(ts) * 1000)
+      const dateStr = date.toISOString().split('T')[0]
+      aggregated[dateStr] = (aggregated[dateStr] || 0) + count
+    })
+  }
+  
+  merge(lcData)
+  merge(cfData)
+  merge(ccData)
+  
+  res.json({ heatmap: aggregated })
+})
+
 module.exports = { socialRouter }

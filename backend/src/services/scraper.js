@@ -188,6 +188,87 @@ async function scrapeCoderbyte(username) {
   return { username, problemsSolved: solved, currentRating: null }
 }
 
+// Heatmap Fetching
+
+async function getLeetCodeHeatmap(username) {
+  try {
+    const query = `query getUserProfile($username: String!) {
+      matchedUser(username: $username) {
+        submissionCalendar
+      }
+    }`
+    const resp = await fetch('https://leetcode.com/graphql', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...headers },
+      body: JSON.stringify({ operationName: 'getUserProfile', variables: { username }, query })
+    })
+    const data = await resp.json()
+    if (!data?.data?.matchedUser?.submissionCalendar) return {}
+    return JSON.parse(data.data.matchedUser.submissionCalendar)
+  } catch (e) {
+    console.error(`LeetCode heatmap error for ${username}:`, e.message)
+    return {}
+  }
+}
+
+async function getCodeforcesHeatmap(username) {
+  try {
+    const resp = await fetch(`https://codeforces.com/api/user.status?handle=${encodeURIComponent(username)}&from=1&count=10000`)
+    const data = await resp.json()
+    if (data.status !== 'OK') return {}
+    
+    const heatmap = {}
+    data.result.forEach(sub => {
+      const date = new Date(sub.creationTimeSeconds * 1000).toISOString().split('T')[0]
+      // Convert date to timestamp (seconds) for consistency if needed, or keep as YYYY-MM-DD
+      // LeetCode uses unix timestamp (seconds). Let's standardize on Unix Timestamp (seconds) keys (stringified)
+      // Actually LeetCode returns specific timestamps.
+      // Let's return a map of { timestamp: count } where timestamp is start of day?
+      // LeetCode returns { "1733097600": 3 }.
+      
+      // For Codeforces, let's just count per day and convert that day to a timestamp
+      // But wait, LeetCode's timestamps are just the submission time normalized? 
+      // "submissionCalendar": "{\"1729382400\": 1, ...}"
+      // 1729382400 is 2024-10-20T00:00:00.000Z. So it is start of day UTC.
+      
+      const dayStart = new Date(sub.creationTimeSeconds * 1000)
+      dayStart.setUTCHours(0, 0, 0, 0)
+      const ts = Math.floor(dayStart.getTime() / 1000).toString()
+      
+      heatmap[ts] = (heatmap[ts] || 0) + 1
+    })
+    return heatmap
+  } catch (e) {
+    console.error(`Codeforces heatmap error for ${username}:`, e.message)
+    return {}
+  }
+}
+
+async function getCodeChefHeatmap(username) {
+  try {
+    const resp = await fetch(`https://www.codechef.com/users/${encodeURIComponent(username)}`, { headers })
+    const html = await resp.text()
+    const match = html.match(/var\s+user_daily_submission_stats\s*=\s*(\[[^;]+\])/)
+    if (match) {
+      const data = JSON.parse(match[1])
+      // Data is [{ "date": "2024-5-4", "value": 30 }, ...]
+      const heatmap = {}
+      data.forEach(item => {
+        // Parse date "2024-5-4"
+        const parts = item.date.split('-')
+        const date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2])) // Month is 0-indexed
+        const ts = Math.floor(date.getTime() / 1000).toString()
+        heatmap[ts] = item.value
+      })
+      return heatmap
+    }
+    return {}
+  } catch (e) {
+    console.error(`CodeChef heatmap error for ${username}:`, e.message)
+    return {}
+  }
+}
+
 module.exports = {
   scrapeLeetcode,
   scrapeCodeforces,
@@ -196,5 +277,8 @@ module.exports = {
   scrapeGfg,
   scrapeAtCoder,
   scrapeCodeStudio,
-  scrapeCoderbyte
+  scrapeCoderbyte,
+  getLeetCodeHeatmap,
+  getCodeforcesHeatmap,
+  getCodeChefHeatmap
 }
