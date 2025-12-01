@@ -126,6 +126,7 @@ model ThreadParticipant {
   userId   String
   thread   MessageThread @relation(fields: [threadId], references: [id])
   user     User          @relation(fields: [userId], references: [id])
+  lastReadAt DateTime    @default(now())
 
   @@unique([threadId, userId])
 }

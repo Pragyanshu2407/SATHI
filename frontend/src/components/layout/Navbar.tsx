@@ -10,7 +10,8 @@ import {
   MessageSquare,
   Menu,
   X,
-  Bell
+  Bell,
+  Globe
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
@@ -20,7 +21,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { api } from "@/lib/api";
+import { api, messagingApi } from "@/lib/api";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const navLinks = [
@@ -30,7 +31,8 @@ const navLinks = [
   { href: "/contests", label: "Contests", icon: Calendar },
   { href: "/problems", label: "Problems", icon: Code },
   { href: "/study", label: "Study", icon: BookOpen },
-  { href: "/feed", label: "Feed", icon: MessageSquare },
+  { href: "/study", label: "Study", icon: BookOpen },
+  { href: "/feed", label: "Feed", icon: Globe },
 ];
 
 export function Navbar() {
@@ -39,6 +41,7 @@ export function Navbar() {
   const { user, logout } = useAuth();
   const [notifications, setNotifications] = useState<any[]>([])
   const [unreadCount, setUnreadCount] = useState(0)
+  const [unreadMessages, setUnreadMessages] = useState(0)
 
   useEffect(() => {
     if (!user) return
@@ -48,6 +51,11 @@ export function Navbar() {
         setUnreadCount(data.notifications.filter((n: any) => !n.read).length)
       }
     })
+    messagingApi.getUnreadCount().then(data => {
+      if (data && typeof data.unreadCount === 'number') {
+        setUnreadMessages(data.unreadCount)
+      }
+    }).catch(() => {})
   }, [user, location.pathname]) // Refresh on nav change too
 
   const markRead = async () => {
@@ -108,6 +116,14 @@ export function Navbar() {
               </>
             ) : (
               <>
+                <Button variant="ghost" size="icon" className="relative" asChild>
+                  <Link to="/chats">
+                    <MessageSquare className="h-5 w-5" />
+                    {unreadMessages > 0 && (
+                      <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-red-500 ring-2 ring-background" />
+                    )}
+                  </Link>
+                </Button>
                 <Popover>
                   <PopoverTrigger asChild>
                     <Button variant="ghost" size="icon" className="relative" onClick={markRead}>

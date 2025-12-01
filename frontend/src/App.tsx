@@ -16,6 +16,10 @@ import NotFound from "./pages/NotFound";
 
 import { AuthProvider, useAuth } from "@/hooks/useAuth";
 import CreateSheet from "./pages/CreateSheet";
+import Threads from "./pages/Threads";
+import ThreadDetail from "./pages/ThreadDetail";
+import Chat from "./pages/Chat";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 
 const queryClient = new QueryClient();
 
@@ -36,7 +40,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/auth" element={<Auth />} />
-            <Route path="/profile" element={<RequireAuth><Profile /></RequireAuth>} />
+            <Route path="/profile" element={<RequireAuth><ErrorBoundary><Profile /></ErrorBoundary></RequireAuth>} />
             <Route path="/leaderboard" element={<RequireAuth><Leaderboard /></RequireAuth>} />
             <Route path="/contests" element={<RequireAuth><Contests /></RequireAuth>} />
             <Route path="/study" element={<RequireAuth><Study /></RequireAuth>} />
@@ -44,6 +48,10 @@ const App = () => (
             <Route path="/study/sheet/:id" element={<RequireAuth><SheetDetail /></RequireAuth>} />
             <Route path="/problems" element={<RequireAuth><Problems /></RequireAuth>} />
             <Route path="/feed" element={<RequireAuth><Feed /></RequireAuth>} />
+            <Route path="/threads" element={<RequireAuth><Threads /></RequireAuth>} />
+            <Route path="/threads/:id" element={<RequireAuth><ThreadDetail /></RequireAuth>} />
+            <Route path="/chats" element={<RequireAuth><Chat /></RequireAuth>} />
+            <Route path="/chats/:userId" element={<RequireAuth><Chat /></RequireAuth>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>

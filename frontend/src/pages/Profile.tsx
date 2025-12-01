@@ -20,17 +20,21 @@ import {
   Target,
   TrendingUp,
   Code,
-  Activity
+  Activity,
+  Mail,
+  MessageSquare
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
  
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
+
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
 type LeaderRow = { rank: number, posts: number, followers: number, problems: number }
@@ -38,7 +42,8 @@ type LeaderRow = { rank: number, posts: number, followers: number, problems: num
 const Profile = () => {
   const { user, refresh } = useAuth()
   const [searchParams] = useSearchParams()
-  const [viewUser, setViewUser] = useState<any | null>(null)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const [viewUser, setViewUser] = useState<Record<string, any> | null>(null)
   const [stats, setStats] = useState<LeaderRow | null>(null)
   const [problemsTotal, setProblemsTotal] = useState<number | null>(null)
   const [recent, setRecent] = useState<Array<{ id: string, content: string, createdAt: string }>>([])
@@ -66,6 +71,10 @@ const Profile = () => {
   const [followersCount, setFollowersCount] = useState(0)
   const [followingCount, setFollowingCount] = useState(0)
   const isLoading = !viewUser
+
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const [realTimeChats, setRealTimeChats] = useState(true)
+  const [threadMessages, setThreadMessages] = useState(true)
 
   useEffect(() => {
     const targetKey = searchParams.get('u')
@@ -101,12 +110,12 @@ const Profile = () => {
     })
 
     api.safeGet('/users/leaderboard').then((data) => {
-      const row = (data?.rows || []).find((r: any) => r.user.id === id)
+      const row = (data?.rows || []).find((r: { user: { id: string }, rank: number, posts: number, followers: number, problems: number }) => r.user.id === id)
       if (row) setStats({ rank: row.rank, posts: row.posts, followers: row.followers, problems: row.problems })
     })
     api.safeGet('/social/feed').then((data) => {
-      const mine = (data?.posts || []).filter((p: any) => p.authorId === id).slice(0,4)
-      setRecent(mine.map((p: any) => ({ id: p.id, content: p.content, createdAt: p.createdAt })))
+      const mine = (data?.posts || []).filter((p: { authorId: string, id: string, content: string, createdAt: string }) => p.authorId === id).slice(0,4)
+      setRecent(mine.map((p: { authorId: string, id: string, content: string, createdAt: string }) => ({ id: p.id, content: p.content, createdAt: p.createdAt })))
     })
   }, [viewUser?.id, user?.id])
 
@@ -114,7 +123,7 @@ const Profile = () => {
     const sum = async () => {
       // Use platformStats if available (new method)
       if (viewUser?.platformStats && Array.isArray(viewUser.platformStats)) {
-        const total = viewUser.platformStats.reduce((acc: number, curr: any) => acc + (curr.problemsSolved || 0), 0)
+        const total = viewUser.platformStats.reduce((acc: number, curr: { problemsSolved?: number }) => acc + (curr.problemsSolved || 0), 0)
         setProblemsTotal(total)
         return
       }
@@ -170,6 +179,9 @@ const Profile = () => {
     setLinkedin(user.profile?.linkedin || "")
     setTwitter(user.profile?.twitter || "")
     setAvatarUrl(user.avatarUrl || "")
+    
+    setRealTimeChats(user.profile?.realTimeChats ?? true)
+    setThreadMessages(user.profile?.threadMessages ?? true)
   }, [user])
   if (isLoading) {
     return (
@@ -233,18 +245,20 @@ const Profile = () => {
                 </AvatarFallback>
               </Avatar>
             </div>
-            
+
             {/* Edit button */}
             <div className="absolute bottom-4 right-4 flex gap-2">
-              <Button variant="outline" size="sm">
-                <Settings className="h-4 w-4 mr-2" />
-                Settings
-              </Button>
               {(!searchParams.get('u') || searchParams.get('u') === user?.id || searchParams.get('u') === user?.username) && (
-              <Button variant="glow" size="sm" onClick={() => setOpen(true)}>
-                <Edit className="h-4 w-4 mr-2" />
-                Edit Profile
-              </Button>
+                <>
+                  <Button variant="outline" size="sm" onClick={() => setSettingsOpen(true)}>
+                    <Settings className="h-4 w-4 mr-2" />
+                    Settings
+                  </Button>
+                  <Button variant="glow" size="sm" onClick={() => setOpen(true)}>
+                    <Edit className="h-4 w-4 mr-2" />
+                    Edit Profile
+                  </Button>
+                </>
               )}
             </div>
           </div>
@@ -389,7 +403,7 @@ const Profile = () => {
                         if (w.startsWith('http://') || w.startsWith('https://')) return w
                         return undefined
                       })()
-                      const handles: any = {}
+                      const handles: Record<string, string> = {}
                       if (codeforces !== undefined) handles.codeforces = codeforces.trim()
                       if (codechef !== undefined) handles.codechef = codechef.trim()
                       if (leetcode !== undefined) handles.leetcode = leetcode.trim()
@@ -401,14 +415,14 @@ const Profile = () => {
                       if (github !== undefined) handles.github = github.trim()
                       if (linkedin !== undefined) handles.linkedin = linkedin.trim()
                       if (twitter !== undefined) handles.twitter = twitter.trim()
-                      const solved: any = {}
-                      const body: any = {
+                      const solved: Record<string, number> = {}
+                      const body: Record<string, unknown> = {
                         displayName: displayName?.trim() || undefined,
                         avatarUrl: avatarUrl || null,
                         bio: bio?.trim() || undefined,
                         website: websiteValue,
                         handles: Object.keys(handles).length ? handles : undefined,
-                        settings: {},
+                        // settings: {}, // Don't overwrite settings here
                         solved: Object.keys(solved).length ? solved : undefined
                       }
                       try {
@@ -429,6 +443,60 @@ const Profile = () => {
             </div>
           )}
 
+          {settingsOpen && (
+            <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="bg-card w-full max-w-md rounded-xl border shadow-lg p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <h2 className="text-xl font-semibold">Settings</h2>
+                  <Button variant="ghost" size="sm" onClick={() => setSettingsOpen(false)}>Close</Button>
+                </div>
+                
+                <div className="space-y-6">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-0.5">
+                      <Label className="text-base">Allow Messages</Label>
+                      <p className="text-sm text-muted-foreground">Allow other users to send you direct messages</p>
+                    </div>
+                    <Switch checked={realTimeChats} onCheckedChange={setRealTimeChats} />
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-0.5">
+                      <Label className="text-base">Allow Threads</Label>
+                      <p className="text-sm text-muted-foreground">Allow other users to start threads with you</p>
+                    </div>
+                    <Switch checked={threadMessages} onCheckedChange={setThreadMessages} />
+                  </div>
+                </div>
+
+                <div className="mt-8 flex justify-end gap-2">
+                  <Button variant="outline" onClick={() => setSettingsOpen(false)}>Cancel</Button>
+                  <Button onClick={async () => {
+                    setSaving(true)
+                    try {
+                      const res = await api.put('/users/me', {
+                        settings: {
+                          realTimeChats,
+                          threadMessages
+                        }
+                      })
+                      if (res && res.user) {
+                        await refresh()
+                        setSettingsOpen(false)
+                      }
+                    } catch (e) {
+                      // ignore
+                    } finally {
+                      setSaving(false)
+                    }
+                  }} disabled={saving}>
+                    {saving ? 'Saving...' : 'Save Changes'}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Profile Details */}
           <div className="mt-20 mb-8 px-8">
             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
@@ -438,23 +506,41 @@ const Profile = () => {
                 <div className="flex items-center gap-3">
                   <p className="text-muted-foreground">@{viewUser?.username}</p>
                   {user && viewUser && user.id !== viewUser.id && (
-                    <Button 
-                      size="sm" 
-                      variant={isFollowing ? "secondary" : "default"}
-                      onClick={async () => {
-                        if (isFollowing) {
-                          await api.post(`/social/unfollow/${viewUser.id}`)
-                          setIsFollowing(false)
-                          setFollowersCount(prev => Math.max(0, prev - 1))
-                        } else {
-                          await api.post(`/social/follow/${viewUser.id}`)
-                          setIsFollowing(true)
-                          setFollowersCount(prev => prev + 1)
-                        }
-                      }}
-                    >
-                      {isFollowing ? 'Unfollow' : 'Follow'}
-                    </Button>
+                    <>
+                      <Button 
+                        size="sm" 
+                        variant={isFollowing ? "secondary" : "default"}
+                        onClick={async () => {
+                          if (isFollowing) {
+                            await api.post(`/social/unfollow/${viewUser.id}`)
+                            setIsFollowing(false)
+                            setFollowersCount(prev => Math.max(0, prev - 1))
+                          } else {
+                            await api.post(`/social/follow/${viewUser.id}`)
+                            setIsFollowing(true)
+                            setFollowersCount(prev => prev + 1)
+                          }
+                        }}
+                      >
+                        {isFollowing ? 'Unfollow' : 'Follow'}
+                      </Button>
+                      {viewUser?.id && viewUser?.profile?.realTimeChats !== false && (
+                        <Link to={`/chats/${viewUser.id}`}>
+                          <Button size="sm" variant="outline">
+                            <MessageSquare className="h-4 w-4 mr-2" />
+                            Message
+                          </Button>
+                        </Link>
+                      )}
+                      {viewUser?.username && viewUser?.profile?.threadMessages !== false && (
+                        <Link to={`/threads?compose=${viewUser.username}`}>
+                          <Button size="sm" variant="outline">
+                            <Mail className="h-4 w-4 mr-2" />
+                            Thread
+                          </Button>
+                        </Link>
+                      )}
+                    </>
                   )}
                 </div>
                 {searchParams.get('needUsername') === '1' && user && (viewUser?.id === user.id) && (
