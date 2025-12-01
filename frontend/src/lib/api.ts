@@ -93,9 +93,9 @@ export const clearToken = () => localStorage.removeItem('token')
 
 export const messagingApi = {
   getThreads: () => api.get('/threads'),
-  createThread: (recipientId: string, subject: string, content: string) => api.post('/threads', { recipientId, subject, content }),
+  createThread: (recipientId: string, subject: string, content: string, imageUrl?: string, problemId?: string) => api.post('/threads', { recipientId, subject, content, imageUrl, problemId }),
   getThread: (id: string) => api.get(`/threads/${id}`),
-  replyThread: (id: string, content: string) => api.post(`/threads/${id}/reply`, { content }),
+  replyThread: (id: string, content: string, imageUrl?: string, problemId?: string) => api.post(`/threads/${id}/reply`, { content, imageUrl, problemId }),
   getChats: () => api.get('/chats'),
   getChatWithUser: (userId: string) => api.get(`/chats/${userId}`),
   sendMessage: (chatId: string, content: string) => api.post(`/chats/${chatId}/messages`, { content }),

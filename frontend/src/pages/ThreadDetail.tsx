@@ -8,8 +8,10 @@ import { useAuth } from "@/hooks/useAuth";
 import { useEffect, useState, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
 import { formatDistanceToNow } from "date-fns";
-import { ArrowLeft, Send, User as UserIcon } from "lucide-react";
+import { ArrowLeft, Send, User as UserIcon, Image as ImageIcon, X, FileText } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ProblemSelector } from "@/components/ProblemSelector";
+import { api } from "@/lib/api";
 
 export default function ThreadDetail() {
   const { id } = useParams<{ id: string }>();
@@ -17,6 +19,8 @@ export default function ThreadDetail() {
   const [thread, setThread] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [replyContent, setReplyContent] = useState("");
+  const [imageUrl, setImageUrl] = useState("");
+  const [selectedProblem, setSelectedProblem] = useState<any>(null);
   const [sending, setSending] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -49,9 +53,12 @@ export default function ThreadDetail() {
     if (!replyContent.trim()) return;
     setSending(true);
     try {
-      const res = await messagingApi.replyThread(id!, replyContent);
+      const problemId = selectedProblem?.id;
+      const res = await messagingApi.replyThread(id!, replyContent, imageUrl, problemId);
       if (res && res.message) {
         setReplyContent("");
+        setImageUrl("");
+        setSelectedProblem(null);
         // Optimistically add message or reload
         // Reloading to get full structure is safer for now
         loadThread();
@@ -130,9 +137,25 @@ export default function ThreadDetail() {
                       <span className="font-medium text-sm">{msg.sender.displayName || msg.sender.username}</span>
                       <span className="text-xs text-muted-foreground">{formatDistanceToNow(new Date(msg.createdAt), { addSuffix: true })}</span>
                     </div>
-                    <div className={`rounded-lg p-4 text-sm whitespace-pre-wrap ${isMe ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
-                      {msg.content}
-                    </div>
+                      <div className={`rounded-lg p-4 text-sm whitespace-pre-wrap ${isMe ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                        {msg.content}
+                      </div>
+                      {msg.imageUrl && (
+                        <div className="mt-2">
+                          <img src={msg.imageUrl} alt="Attachment" className="max-w-[200px] rounded-md border" />
+                        </div>
+                      )}
+                      {msg.problem && (
+                        <div className="mt-2 p-3 border rounded-md bg-card flex items-center gap-3 max-w-[300px]">
+                          <div className="bg-primary/10 p-2 rounded-full">
+                            <FileText className="h-4 w-4 text-primary" />
+                          </div>
+                          <div>
+                            <div className="font-medium text-sm">{msg.problem.title}</div>
+                            <div className="text-xs text-muted-foreground">{msg.problem.platform} • {msg.problem.difficulty}</div>
+                          </div>
+                        </div>
+                      )}
                   </div>
                 </div>
               );
@@ -156,6 +179,61 @@ export default function ThreadDetail() {
               <Button className="h-auto px-6" onClick={handleReply} disabled={sending || !replyContent.trim()}>
                 <Send className="h-5 w-5" />
               </Button>
+            </div>
+            
+            <div className="mt-4 space-y-2">
+              <div className="flex flex-col gap-2">
+                 {imageUrl && (
+                    <div className="relative w-fit">
+                      <img src={imageUrl} alt="Attached" className="h-20 w-20 object-cover rounded-md border" />
+                      <button onClick={() => setImageUrl("")} className="absolute -top-2 -right-2 bg-destructive text-destructive-foreground rounded-full p-0.5">
+                        <X className="h-3 w-3" />
+                      </button>
+                    </div>
+                  )}
+                  
+                  <div className="flex items-center gap-2">
+                    {!imageUrl && (
+                      <>
+                        <Button variant="ghost" size="sm" onClick={() => document.getElementById('reply-image-upload')?.click()}>
+                          <ImageIcon className="h-4 w-4 mr-2" />
+                          Attach Image
+                        </Button>
+                        <input 
+                          id="reply-image-upload" 
+                          type="file" 
+                          accept="image/*" 
+                          className="hidden" 
+                          onChange={async (e) => {
+                            const file = e.target.files?.[0];
+                            if (!file) return;
+                            const formData = new FormData();
+                            formData.append('file', file);
+                            try {
+                              const token = localStorage.getItem('token');
+                              const uploadRes = await fetch('http://localhost:4000/api/storage/upload', {
+                                method: 'POST',
+                                headers: { 'Authorization': `Bearer ${token}` },
+                                body: formData
+                              });
+                              const data = await uploadRes.json();
+                              if (data.url) setImageUrl(data.url);
+                            } catch (e) {
+                              console.error(e);
+                            }
+                          }} 
+                        />
+                      </>
+                    )}
+                  </div>
+                  
+                  <div className="max-w-md">
+                    <ProblemSelector 
+                      selectedProblem={selectedProblem} 
+                      onSelect={setSelectedProblem} 
+                    />
+                  </div>
+              </div>
             </div>
           </div>
         </Card>

@@ -73,7 +73,8 @@ async function run() {
     body: JSON.stringify({
       recipientId: userB.user.id,
       subject: 'Test Thread Subject',
-      content: 'Hello from Thread A'
+      content: 'Hello from Thread A',
+      problemId: 'a625cedc-d787-495c-9d6b-84c5e5a20567'
     })
   });
   const threadData = await createThreadRes.json();
@@ -102,6 +103,7 @@ async function run() {
   });
   const viewData = await viewThreadRes.json();
   console.log('View Thread:', viewThreadRes.status, viewData.thread?.messages.length === 2 ? 'Success (2 messages)' : 'Fail');
+  console.log('Check Attachment:', viewData.thread?.messages[0].problemId ? 'Success (Problem Attached)' : 'Fail');
 
 
   // 3. Test Chats

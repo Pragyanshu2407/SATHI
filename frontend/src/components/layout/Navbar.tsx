@@ -8,6 +8,7 @@ import {
   BookOpen, 
   Code, 
   MessageSquare,
+  Mail,
   Menu,
   X,
   Bell,
@@ -31,7 +32,7 @@ const navLinks = [
   { href: "/contests", label: "Contests", icon: Calendar },
   { href: "/problems", label: "Problems", icon: Code },
   { href: "/study", label: "Study", icon: BookOpen },
-  { href: "/study", label: "Study", icon: BookOpen },
+
   { href: "/feed", label: "Feed", icon: Globe },
 ];
 
@@ -116,6 +117,11 @@ export function Navbar() {
               </>
             ) : (
               <>
+                <Button variant="ghost" size="icon" className="relative" asChild>
+                  <Link to="/threads">
+                    <Mail className="h-5 w-5" />
+                  </Link>
+                </Button>
                 <Button variant="ghost" size="icon" className="relative" asChild>
                   <Link to="/chats">
                     <MessageSquare className="h-5 w-5" />

@@ -136,10 +136,13 @@ model Message {
   threadId  String
   senderId  String
   content   String
+  imageUrl  String?
+  problemId String?
   realtime  Boolean       @default(false)
   createdAt DateTime      @default(now())
   sender    User          @relation("messageSender", fields: [senderId], references: [id])
   thread    MessageThread @relation(fields: [threadId], references: [id])
+  problem   Problem?      @relation(fields: [problemId], references: [id])
 }
 
 enum Difficulty {
@@ -162,6 +165,7 @@ model Problem {
 
   @@unique([platform, externalId])
   sheetProblems SheetProblem[]
+  messages      Message[]
 }
 
 model Sheet {

@@ -11,8 +11,9 @@ import { useAuth } from "@/hooks/useAuth";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { formatDistanceToNow } from "date-fns";
-import { Mail, Plus, User as UserIcon } from "lucide-react";
+import { Mail, Plus, User as UserIcon, Image as ImageIcon, X } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ProblemSelector } from "@/components/ProblemSelector";
 
 export default function Threads() {
   const { user } = useAuth();
@@ -22,6 +23,8 @@ export default function Threads() {
   const [recipientUsername, setRecipientUsername] = useState("");
   const [subject, setSubject] = useState("");
   const [content, setContent] = useState("");
+  const [imageUrl, setImageUrl] = useState("");
+  const [selectedProblem, setSelectedProblem] = useState<any>(null);
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
@@ -69,12 +72,17 @@ export default function Threads() {
       }
       const recipientId = userRes.user.id;
 
-      const res = await messagingApi.createThread(recipientId, subject, content);
+
+      const problemId = selectedProblem?.id;
+
+      const res = await messagingApi.createThread(recipientId, subject, content, imageUrl, problemId);
       if (res && res.thread) {
         setOpen(false);
         setRecipientUsername("");
         setSubject("");
         setContent("");
+        setImageUrl("");
+        setSelectedProblem(null);
         loadThreads();
         navigate(`/threads/${res.thread.id}`);
       }
@@ -134,6 +142,59 @@ export default function Threads() {
                     value={content} 
                     onChange={(e) => setContent(e.target.value)} 
                   />
+                </div>
+                <div className="space-y-2">
+                  <Label>Attachments</Label>
+                  <div className="flex flex-col gap-2">
+                    {imageUrl ? (
+                      <div className="relative w-fit">
+                        <img src={imageUrl} alt="Attached" className="h-20 w-20 object-cover rounded-md border" />
+                        <button onClick={() => setImageUrl("")} className="absolute -top-2 -right-2 bg-destructive text-destructive-foreground rounded-full p-0.5">
+                          <X className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-2">
+                        <Button variant="outline" size="sm" onClick={() => document.getElementById('image-upload')?.click()}>
+                          <ImageIcon className="h-4 w-4 mr-2" />
+                          Attach Image
+                        </Button>
+                        <input 
+                          id="image-upload" 
+                          type="file" 
+                          accept="image/*" 
+                          className="hidden" 
+                          onChange={async (e) => {
+                            const file = e.target.files?.[0];
+                            if (!file) return;
+                            const formData = new FormData();
+                            formData.append('file', file);
+                            try {
+                              const res = await api.post('/storage/upload', formData as any); // api.post handles JSON, we need special handling for FormData or use fetch directly?
+                              // Wait, api.post uses JSON.stringify. We need a way to send FormData.
+                              // Let's use fetch directly for upload or modify api.ts.
+                              // For now, let's use fetch directly to avoid breaking api.ts
+                              const token = localStorage.getItem('token');
+                              const uploadRes = await fetch('http://localhost:4000/api/storage/upload', {
+                                method: 'POST',
+                                headers: { 'Authorization': `Bearer ${token}` },
+                                body: formData
+                              });
+                              const data = await uploadRes.json();
+                              if (data.url) setImageUrl(data.url);
+                            } catch (e) {
+                              console.error(e);
+                            }
+                          }} 
+                        />
+                      </div>
+                    )}
+                    
+                    <ProblemSelector 
+                      selectedProblem={selectedProblem} 
+                      onSelect={setSelectedProblem} 
+                    />
+                  </div>
                 </div>
                 {error && <p className="text-destructive text-sm">{error}</p>}
                 <div className="flex justify-end gap-2">

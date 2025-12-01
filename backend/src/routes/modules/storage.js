@@ -6,7 +6,24 @@ const path = require('path')
 const storageRouter = Router()
 
 const assetsDir = path.join(__dirname, '../../assets')
-const isImage = (name) => /\.(png|jpg|jpeg|svg)$/i.test(name)
+if (!fs.existsSync(assetsDir)) fs.mkdirSync(assetsDir, { recursive: true })
+
+const isImage = (name) => /\.(png|jpg|jpeg|svg|gif|webp)$/i.test(name)
+
+storageRouter.post('/upload', requireAuth, (req, res) => {
+  if (!req.files || !req.files.file) return res.status(400).json({ error: 'no_file' })
+  const file = req.files.file
+  const ext = path.extname(file.name)
+  if (!isImage(file.name)) return res.status(400).json({ error: 'invalid_type' })
+  
+  const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}${ext}`
+  const uploadPath = path.join(assetsDir, fileName)
+  
+  file.mv(uploadPath, (err) => {
+    if (err) return res.status(500).json({ error: 'upload_failed' })
+    res.json({ url: `/assets/${fileName}` })
+  })
+})
 
 storageRouter.get('/avatars', requireAuth, async (req, res) => {
   try {

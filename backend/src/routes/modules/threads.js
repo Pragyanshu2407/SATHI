@@ -37,20 +37,10 @@ threadsRouter.get('/', requireAuth, async (req, res) => {
 
 // POST /threads - Create new thread
 threadsRouter.post('/', requireAuth, async (req, res) => {
-  const schema = z.object({
-    recipientId: z.string(),
-    subject: z.string().min(1).max(200),
-    content: z.string().min(1).max(5000)
-  })
-
-  const parsed = schema.safeParse(req.body)
-  if (!parsed.success) return res.status(400).json({ error: 'invalid_input' })
-
-  const { recipientId, subject, content } = parsed.data
-
-  if (recipientId === req.userId) {
-    return res.status(400).json({ error: 'cannot_message_self' })
-  }
+  const { recipientId, subject, content, imageUrl, problemId } = req.body
+  
+  if (!recipientId || !content) return res.status(400).json({ error: 'missing_fields' })
+  if (recipientId === req.userId) return res.status(400).json({ error: 'cannot_message_self' })
 
   // Check recipient privacy settings
   const recipient = await prisma.user.findUnique({
@@ -78,6 +68,8 @@ threadsRouter.post('/', requireAuth, async (req, res) => {
         create: {
           senderId: req.userId,
           content,
+          imageUrl,
+          problemId,
           realtime: false
         }
       }
@@ -95,7 +87,9 @@ threadsRouter.post('/', requireAuth, async (req, res) => {
           }
         }
       },
-      messages: true
+      messages: {
+        include: { problem: true }
+      }
     }
   })
 
@@ -146,7 +140,8 @@ threadsRouter.get('/:id', requireAuth, async (req, res) => {
               displayName: true,
               avatarUrl: true
             }
-          }
+          },
+          problem: true
         }
       }
     }
@@ -163,14 +158,9 @@ threadsRouter.get('/:id', requireAuth, async (req, res) => {
 // POST /threads/:id/reply - Reply to thread
 threadsRouter.post('/:id/reply', requireAuth, async (req, res) => {
   const { id } = req.params
-  const schema = z.object({
-    content: z.string().min(1).max(5000)
-  })
-
-  const parsed = schema.safeParse(req.body)
-  if (!parsed.success) return res.status(400).json({ error: 'invalid_input' })
-
-  const { content } = parsed.data
+  const { content, imageUrl, problemId } = req.body
+  
+  if (!content) return res.status(400).json({ error: 'missing_content' })
 
   const thread = await prisma.messageThread.findUnique({
     where: { id },
@@ -182,14 +172,13 @@ threadsRouter.post('/:id/reply', requireAuth, async (req, res) => {
   const isParticipant = thread.participants.some(p => p.userId === req.userId)
   if (!isParticipant) return res.status(403).json({ error: 'forbidden' })
 
-  // Note: We don't strictly check threadMessages for replies, assuming if thread exists, communication is allowed.
-  // But we could add a block check here if we had a block feature.
-
   const message = await prisma.message.create({
     data: {
       threadId: id,
       senderId: req.userId,
       content,
+      imageUrl,
+      problemId,
       realtime: false
     },
     include: {
@@ -200,7 +189,8 @@ threadsRouter.post('/:id/reply', requireAuth, async (req, res) => {
           displayName: true,
           avatarUrl: true
         }
-      }
+      },
+      problem: true
     }
   })
 
