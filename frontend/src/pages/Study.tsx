@@ -182,6 +182,7 @@ const Study = () => {
                   <TabsTrigger value="popular" onClick={() => setFilter('popular')} className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full border px-4 py-2">Popular</TabsTrigger>
                   <TabsTrigger value="global" onClick={() => setFilter('global')} className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full border px-4 py-2">Global</TabsTrigger>
                   <TabsTrigger value="my_sheets" onClick={() => setFilter('my_sheets')} className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full border px-4 py-2">My Sheets</TabsTrigger>
+                  <TabsTrigger value="followed" onClick={() => setFilter('followed')} className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full border px-4 py-2">Followed</TabsTrigger>
                 </TabsList>
 
                 <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

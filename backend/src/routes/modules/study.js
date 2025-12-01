@@ -13,12 +13,14 @@ router.get('/sheets', requireAuth, async (req, res) => {
           req.query.filter === 'popular' ? { type: 'SYSTEM' } : {},
           req.query.filter === 'global' ? { isPublic: true, type: 'USER' } : {},
           req.query.filter === 'my_sheets' ? { authorId: req.user.userId } : {},
-          // Default 'all' or no filter: (SYSTEM) OR (Public) OR (My Sheets)
+          req.query.filter === 'followed' ? { followers: { some: { userId: req.user.userId } } } : {},
+          // Default 'all' or no filter: (SYSTEM) OR (Public) OR (My Sheets) OR (Followed)
           (!req.query.filter || req.query.filter === 'all') ? {
             OR: [
               { type: 'SYSTEM' },
               { isPublic: true },
-              { authorId: req.user.userId }
+              { authorId: req.user.userId },
+              { followers: { some: { userId: req.user.userId } } }
             ]
           } : {}
         ]
