@@ -53,9 +53,12 @@ const Study = () => {
   const [isCreateOpen, setIsCreateOpen] = useState(false)
   const [newSheet, setNewSheet] = useState({ title: '', description: '', isPublic: false })
 
+  const [filter, setFilter] = useState('all')
+
   useEffect(() => {
     const fetchData = async () => {
       try {
+        setLoading(true)
         // Fetch Codeforces stats
         const handle = user?.profile?.codeforces
         if (handle) {
@@ -71,7 +74,7 @@ const Study = () => {
         }
 
         const [sheetsData, aiData] = await Promise.all([
-          api.safeGet('/study/sheets'),
+          api.safeGet(`/study/sheets?filter=${filter}`),
           api.safeGet('/study/ai/suggest')
         ])
         setSheets(sheetsData || [])
@@ -83,7 +86,7 @@ const Study = () => {
       }
     }
     fetchData()
-  }, [user])
+  }, [user, filter])
 
   const handleCreateSheet = async () => {
     try {
@@ -224,18 +227,26 @@ const Study = () => {
 
             {/* Main Content */}
             <div className="lg:col-span-3">
-              <Tabs defaultValue="all" className="space-y-8">
+              <Tabs defaultValue="all" className="space-y-8" onValueChange={(val) => {
+                setLoading(true);
+                // We'll trigger a re-fetch by adding this to the dependency array of a new effect or modifying the existing one
+                // Actually, let's just use a state for filter and add it to the dependency array
+              }}>
                 <TabsList className="flex flex-wrap h-auto gap-2 bg-transparent p-0 justify-start">
-                  <TabsTrigger value="company" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full border px-4 py-2">Company Wise</TabsTrigger>
-                  <TabsTrigger value="all" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full border px-4 py-2">All</TabsTrigger>
-                  <TabsTrigger value="popular" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full border px-4 py-2">Popular</TabsTrigger>
-                  <TabsTrigger value="revision" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full border px-4 py-2">Quick Revision</TabsTrigger>
-                  <TabsTrigger value="topic" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full border px-4 py-2">Topic Specific</TabsTrigger>
+                  <TabsTrigger value="all" onClick={() => setFilter('all')} className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full border px-4 py-2">All</TabsTrigger>
+                  <TabsTrigger value="popular" onClick={() => setFilter('popular')} className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full border px-4 py-2">Popular</TabsTrigger>
+                  <TabsTrigger value="global" onClick={() => setFilter('global')} className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full border px-4 py-2">Global</TabsTrigger>
+                  <TabsTrigger value="my_sheets" onClick={() => setFilter('my_sheets')} className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full border px-4 py-2">My Sheets</TabsTrigger>
                 </TabsList>
 
-                <TabsContent value="all" className="space-y-8">
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {sheets.map(sheet => (
+                <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {loading ? (
+                     // Simple loading skeleton or text
+                     <div className="col-span-full text-center py-12 text-muted-foreground">Loading sheets...</div>
+                  ) : sheets.length === 0 ? (
+                     <div className="col-span-full text-center py-12 text-muted-foreground">No sheets found for this filter.</div>
+                  ) : (
+                    sheets.map(sheet => (
                       <div 
                         key={sheet.id}
                         onClick={() => navigate(`/study/sheet/${sheet.id}`)}
@@ -285,68 +296,9 @@ const Study = () => {
                           </Button>
                         </div>
                       </div>
-                    ))}
-                  </div>
-                </TabsContent>
-                
-                <TabsContent value="popular" className="space-y-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {sheets.filter(s => s.type === 'SYSTEM' || s.followersCount > 5).map(sheet => (
-                  <div 
-                    key={sheet.id}
-                    onClick={() => navigate(`/study/sheet/${sheet.id}`)}
-                    className="group flex flex-col p-5 rounded-xl bg-card border border-border/50 hover:border-primary/50 transition-all cursor-pointer h-full"
-                  >
-                    <div className="flex justify-between items-start mb-4">
-                      <div className="w-full">
-                        <div className="flex justify-between items-center mb-1">
-                          <span className="text-xs font-medium text-primary bg-primary/10 px-2 py-0.5 rounded-full">
-                            {sheet.progress}% Done
-                          </span>
-                          {sheet.isPublic ? <Globe className="h-3 w-3 text-muted-foreground" /> : <Lock className="h-3 w-3 text-muted-foreground" />}
-                        </div>
-                        <Progress value={sheet.progress} className="h-1 w-full" />
-                      </div>
-                    </div>
-
-                    <h3 className="font-bold text-lg mb-1 line-clamp-1 group-hover:text-primary transition-colors">{sheet.title}</h3>
-                    
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
-                      <Users className="h-3 w-3" />
-                      <span>{sheet.followersCount} Followers</span>
-                    </div>
-
-                    <p className="text-sm text-muted-foreground mb-6 line-clamp-3 flex-1">
-                      {sheet.description || "No description available."}
-                    </p>
-
-                    <div className="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                        <BookOpen className="h-3 w-3" />
-                        <span>{sheet.totalCount} questions</span>
-                      </div>
-                      <Button 
-                        size="sm" 
-                        variant={sheet.isFollowing ? "secondary" : "default"}
-                        className={cn("h-8 px-3", sheet.isFollowing && "bg-primary/10 text-primary hover:bg-primary/20")}
-                        onClick={(e) => handleFollow(e, sheet.id)}
-                      >
-                        {sheet.isFollowing ? (
-                          <>
-                            <Bookmark className="h-3 w-3 mr-1 fill-current" /> Following
-                          </>
-                        ) : (
-                          <>Follow</>
-                        )}
-                      </Button>
-                    </div>
-                  </div>
-                ))}
-                {sheets.filter(s => s.type === 'SYSTEM' || s.followersCount > 5).length === 0 && (
-                   <div className="col-span-full text-center py-12 text-muted-foreground">No popular sheets found.</div>
-                )}
-              </div>
-            </TabsContent>
+                    ))
+                  )}
+                </div>
               </Tabs>
             </div>
           </div>

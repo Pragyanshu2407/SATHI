@@ -9,10 +9,18 @@ router.get('/sheets', requireAuth, async (req, res) => {
   try {
     const sheets = await prisma.sheet.findMany({
       where: {
-        OR: [
-          { type: 'SYSTEM' },
-          { authorId: req.user.userId },
-          { isPublic: true }
+        AND: [
+          req.query.filter === 'popular' ? { type: 'SYSTEM' } : {},
+          req.query.filter === 'global' ? { isPublic: true, type: 'USER' } : {},
+          req.query.filter === 'my_sheets' ? { authorId: req.user.userId } : {},
+          // Default 'all' or no filter: (SYSTEM) OR (Public) OR (My Sheets)
+          (!req.query.filter || req.query.filter === 'all') ? {
+            OR: [
+              { type: 'SYSTEM' },
+              { isPublic: true },
+              { authorId: req.user.userId }
+            ]
+          } : {}
         ]
       },
       include: {
