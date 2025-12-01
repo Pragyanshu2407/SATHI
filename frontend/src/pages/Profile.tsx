@@ -91,18 +91,14 @@ const Profile = () => {
     if (!id) return
     
     // Fetch social stats (isFollowing, counts)
-    if (user && user.id !== id) {
-      api.safeGet(`/social/users/${id}/social-stats`).then((data) => {
-        if (data) {
-          setIsFollowing(data.isFollowing)
-          setFollowersCount(data.followersCount)
-          setFollowingCount(data.followingCount)
-        }
-      })
-    } else if (viewUser?._count) {
-       setFollowersCount(viewUser._count.followers || 0)
-       setFollowingCount(viewUser._count.following || 0)
-    }
+    // Always fetch from API to ensure accuracy, as viewUser._count might be stale or have swapped relations
+    api.safeGet(`/social/users/${id}/social-stats`).then((data) => {
+      if (data) {
+        setIsFollowing(data.isFollowing)
+        setFollowersCount(data.followersCount)
+        setFollowingCount(data.followingCount)
+      }
+    })
 
     api.safeGet('/users/leaderboard').then((data) => {
       const row = (data?.rows || []).find((r: any) => r.user.id === id)
