@@ -84,6 +84,7 @@ model PlatformStat {
   currentRating  Int?
   submissionHistory Json?
   recentActivity Json?
+  tagCounts      Json?
   lastUpdatedAt  DateTime @updatedAt
   user           User     @relation(fields: [userId], references: [id])
 

@@ -81,12 +81,38 @@ async function scrapeLeetcode(username) {
         // ignore
     }
 
+    // Tag Counts (Skills)
+    let tagCounts = {}
+    const skillQuery = `query skillStats($username: String!) { matchedUser(username: $username) { tagProblemCounts { advanced { tagName problemsSolved } intermediate { tagName problemsSolved } fundamental { tagName problemsSolved } } } }`
+    try {
+        const sResp = await fetch('https://leetcode.com/graphql', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...headers },
+            body: JSON.stringify({ query: skillQuery, variables: { username } })
+        })
+        const sData = await sResp.json()
+        const tpc = sData?.data?.matchedUser?.tagProblemCounts
+        if (tpc) {
+            const process = (list) => {
+                if (list) list.forEach(item => {
+                    tagCounts[item.tagName] = item.problemsSolved
+                })
+            }
+            process(tpc.advanced)
+            process(tpc.intermediate)
+            process(tpc.fundamental)
+        }
+    } catch (e) {
+        // ignore
+    }
+
     return {
       username,
       problemsSolved: solved,
       currentRating: cr?.rating ? Math.round(cr.rating) : null,
       submissionHistory: history,
-      recentActivity
+      recentActivity,
+      tagCounts
     }
   } catch (e) {
     return { username, problemsSolved: 0, currentRating: null }

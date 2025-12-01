@@ -711,7 +711,7 @@ const Profile = () => {
               subtitle="Based on problems solved"
               icon={<Target className="h-5 w-5" />}
             >
-              <SkillsRadar profile={viewUser?.profile} />
+              <SkillsRadar platformStats={viewUser?.platformStats} />
             </BentoCard>
 
             {/* Recent Activity */}

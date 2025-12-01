@@ -29,6 +29,10 @@ async function verify() {
       if (s.recentActivity) {
         console.log('Recent Activity Items:', Array.isArray(s.recentActivity) ? s.recentActivity.length : 'Not an array');
       }
+      console.log(`Has Tag Counts: ${!!s.tagCounts}`);
+      if (s.tagCounts) {
+        console.log('Tag Count Keys:', Object.keys(s.tagCounts).length);
+      }
     });
     
   } catch (error) {

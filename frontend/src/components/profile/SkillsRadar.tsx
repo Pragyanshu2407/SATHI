@@ -1,132 +1,86 @@
-import { useEffect, useMemo, useState } from "react";
-import { useAuth } from "@/hooks/useAuth";
-import { api } from "@/lib/api";
+import { useMemo } from "react";
+import { Radar, RadarChart, PolarGrid, PolarAngleAxis, ResponsiveContainer } from 'recharts';
 
 interface Skill {
   name: string;
   level: number; // 0-100
+  fullMark: number;
 }
 
-export function SkillsRadar({ profile }: { profile?: any }) {
-  const [skills, setSkills] = useState<Skill[]>([])
-  const { user } = useAuth()
-  useEffect(() => {
-    const effective = profile || user?.profile
-    const handle = effective?.codeforces
-    if (!handle) return
-    api.safeGet(`/integrations/codeforces/${encodeURIComponent(handle)}`).then((resp) => {
-      const tagCounts: Record<string, number> = {}
-      for (const p of (resp?.solvedProblems || [])) {
-        for (const t of (p.tags || [])) tagCounts[t] = (tagCounts[t] || 0) + 1
-      }
-      const entries = Object.entries(tagCounts)
-      const max = Math.max(1, ...entries.map(([_, c]) => c))
-      const top = entries.sort((a,b) => b[1]-a[1]).slice(0,8)
-      setSkills(top.map(([name, count]) => ({ name, level: Math.round((count / max) * 100) })))
+export function SkillsRadar({ platformStats }: { platformStats?: any[] }) {
+  const data = useMemo(() => {
+    if (!platformStats || !Array.isArray(platformStats)) return []
+    
+    // Find LeetCode stats
+    const lc = platformStats.find(s => s.platformName === 'LEETCODE')
+    if (!lc || !lc.tagCounts) return []
+    
+    const tags = lc.tagCounts as Record<string, number>
+    
+    // Map specific tags to our categories
+    // Categories: Arrays, Strings, DP, Graphs, Trees, Math, Binary Search, Greedy
+    
+    const categories = {
+      'Arrays': ['Array'],
+      'Strings': ['String'],
+      'DP': ['Dynamic Programming'],
+      'Graphs': ['Graph', 'Breadth-First Search', 'Depth-First Search', 'Union Find'],
+      'Trees': ['Tree', 'Binary Tree', 'Binary Search Tree'],
+      'Math': ['Math', 'Bit Manipulation', 'Number Theory'],
+      'Binary Search': ['Binary Search'],
+      'Greedy': ['Greedy']
+    }
+    
+    const result = Object.entries(categories).map(([cat, sourceTags]) => {
+      let count = 0
+      sourceTags.forEach(t => {
+        count += (tags[t] || 0)
+      })
+      
+      return { subject: cat, A: count, fullMark: 100 }
     })
-  }, [profile?.codeforces, user?.profile?.codeforces])
+    
+    const maxVal = Math.max(...result.map(r => r.A)) || 1
+    
+    return result.map(r => ({
+      ...r,
+      A: Math.min(100, Math.round((r.A / Math.max(10, maxVal)) * 100)) // Normalize relative to max
+    }))
+  }, [platformStats])
 
-  const maxLevel = 100;
-  const centerX = 150;
-  const centerY = 150;
-  const radius = 100;
-
-  const points = useMemo(() => {
-    const arr = skills.length ? skills : []
-    return arr.map((skill, index) => {
-      const angle = (Math.PI * 2 * index) / Math.max(arr.length, 1) - Math.PI / 2;
-      const x = centerX + (radius * skill.level / maxLevel) * Math.cos(angle);
-      const y = centerY + (radius * skill.level / maxLevel) * Math.sin(angle);
-      return { x, y, skill };
-    });
-  }, [skills]);
-
-  const polygonPoints = points.map(p => `${p.x},${p.y}`).join(' ');
-
-  const gridLevels = [25, 50, 75, 100];
+  if (data.length === 0) {
+     return (
+        <div className="flex items-center justify-center h-[300px] text-muted-foreground text-sm">
+            No skill data available
+        </div>
+     )
+  }
 
   return (
-    <div className="flex flex-col items-center">
-      <svg width="300" height="300" viewBox="0 0 300 300" className="max-w-full">
-        {/* Grid circles */}
-        {gridLevels.map((level) => (
-          <circle
-            key={level}
-            cx={centerX}
-            cy={centerY}
-            r={(radius * level) / maxLevel}
-            fill="none"
-            stroke="hsl(var(--border))"
-            strokeWidth="1"
-            opacity="0.5"
-          />
-        ))}
-
-        {/* Axis lines */}
-        {(skills.length ? skills : Array.from({ length: 8 }, (_, i) => ({ name: '', level: 0 }))).map((_, index) => {
-          const angle = (Math.PI * 2 * index) / Math.max((skills.length || 8), 1) - Math.PI / 2;
-          const x = centerX + radius * Math.cos(angle);
-          const y = centerY + radius * Math.sin(angle);
-          return (
-            <line
-              key={index}
-              x1={centerX}
-              y1={centerY}
-              x2={x}
-              y2={y}
-              stroke="hsl(var(--border))"
-              strokeWidth="1"
-              opacity="0.3"
+    <div className="flex flex-col items-center w-full h-full min-h-[300px]">
+      <div className="w-full h-[250px] relative">
+        <ResponsiveContainer width="100%" height="100%">
+          <RadarChart cx="50%" cy="50%" outerRadius="70%" data={data}>
+            <PolarGrid stroke="hsl(var(--border))" strokeOpacity={0.2} />
+            <PolarAngleAxis dataKey="subject" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 10 }} />
+            <Radar
+              name="Skills"
+              dataKey="A"
+              stroke="hsl(var(--primary))"
+              strokeWidth={2}
+              fill="hsl(var(--primary))"
+              fillOpacity={0.2}
             />
-          );
-        })}
-
-        {/* Data polygon */}
-        <polygon
-          points={polygonPoints}
-          fill="hsl(var(--primary) / 0.2)"
-          stroke="hsl(var(--primary))"
-          strokeWidth="2"
-        />
-
-        {/* Data points */}
-        {points.map((point, index) => (
-          <circle
-            key={index}
-            cx={point.x}
-            cy={point.y}
-            r="4"
-            fill="hsl(var(--primary))"
-          />
-        ))}
-
-        {/* Labels */}
-        {skills.map((skill, index) => {
-          const angle = (Math.PI * 2 * index) / Math.max(skills.length, 1) - Math.PI / 2;
-          const labelRadius = radius + 25;
-          const x = centerX + labelRadius * Math.cos(angle);
-          const y = centerY + labelRadius * Math.sin(angle);
-          return (
-            <text
-              key={index}
-              x={x}
-              y={y}
-              textAnchor="middle"
-              dominantBaseline="middle"
-              className="text-xs fill-muted-foreground"
-            >
-              {skill.name}
-            </text>
-          );
-        })}
-      </svg>
+          </RadarChart>
+        </ResponsiveContainer>
+      </div>
 
       {/* Skills list */}
-      <div className="grid grid-cols-2 gap-2 w-full mt-4">
-        {skills.map((skill) => (
-          <div key={skill.name} className="flex items-center justify-between">
-            <span className="text-sm text-muted-foreground">{skill.name}</span>
-            <span className="text-sm font-medium text-primary">{skill.level}%</span>
+      <div className="grid grid-cols-2 gap-x-8 gap-y-2 w-full mt-2 px-4">
+        {data.map((skill) => (
+          <div key={skill.subject} className="flex items-center justify-between text-xs">
+            <span className="text-muted-foreground">{skill.subject}</span>
+            <span className="font-medium text-primary">{skill.A}%</span>
           </div>
         ))}
       </div>

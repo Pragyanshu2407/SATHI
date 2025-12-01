@@ -45,7 +45,8 @@ async function fetchStatsForUser(userId) {
               problemsSolved: data.problemsSolved || 0,
               currentRating: data.currentRating || null,
               submissionHistory: data.submissionHistory || undefined,
-              recentActivity: data.recentActivity || undefined
+              recentActivity: data.recentActivity || undefined,
+              tagCounts: data.tagCounts || undefined
             },
             create: {
               userId: user.id,
@@ -54,7 +55,8 @@ async function fetchStatsForUser(userId) {
               problemsSolved: data.problemsSolved || 0,
               currentRating: data.currentRating || null,
               submissionHistory: data.submissionHistory || undefined,
-              recentActivity: data.recentActivity || undefined
+              recentActivity: data.recentActivity || undefined,
+              tagCounts: data.tagCounts || undefined
             }
           })
         }
