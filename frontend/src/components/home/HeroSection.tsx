@@ -15,7 +15,7 @@ export function HeroSection() {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium animate-fade-in">
             <Zap className="h-4 w-4" />
-            Track 9+ Competitive Programming Platforms
+            Track 8+ Competitive Programming Platforms
           </div>
 
           {/* Headline */}
@@ -51,15 +51,15 @@ export function HeroSection() {
           {/* Stats */}
           <div className="grid grid-cols-3 gap-8 pt-12 animate-fade-in" style={{ animationDelay: '0.4s' }}>
             <div className="space-y-2">
-              <div className="text-3xl sm:text-4xl font-bold text-gradient">9+</div>
+              <div className="text-3xl sm:text-4xl font-bold text-gradient">8+</div>
               <div className="text-sm text-muted-foreground">Platforms Supported</div>
             </div>
             <div className="space-y-2">
-              <div className="text-3xl sm:text-4xl font-bold text-gradient">50K+</div>
-              <div className="text-sm text-muted-foreground">Active Users</div>
+              <div className="text-3xl sm:text-4xl font-bold text-gradient">Growing</div>
+              <div className="text-sm text-muted-foreground">Community</div>
             </div>
             <div className="space-y-2">
-              <div className="text-3xl sm:text-4xl font-bold text-gradient">1M+</div>
+              <div className="text-3xl sm:text-4xl font-bold text-gradient">13K+</div>
               <div className="text-sm text-muted-foreground">Problems Tracked</div>
             </div>
           </div>
@@ -71,7 +71,7 @@ export function HeroSection() {
             Integrates with all major competitive programming platforms
           </p>
           <div className="flex flex-wrap justify-center gap-8 items-center opacity-60">
-            {['Codeforces', 'LeetCode', 'CodeChef', 'AtCoder', 'HackerRank', 'HackerEarth', 'GFG', 'Code360'].map((platform) => (
+            {['Codeforces', 'LeetCode', 'CodeChef', 'AtCoder', 'Coderbyte', 'HackerEarth', 'GFG', 'Code360'].map((platform) => (
               <div 
                 key={platform} 
                 className="px-4 py-2 rounded-lg bg-secondary/50 text-sm font-medium hover:bg-secondary transition-colors"
