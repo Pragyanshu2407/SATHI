@@ -3,7 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { BookOpen, Users, Plus, Lock, Globe, Bookmark, Sparkles, Target } from "lucide-react";
+import { BookOpen, Users, Plus, Lock, Globe, Bookmark, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
@@ -16,7 +16,7 @@ import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/components/ui/use-toast";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
-type Overview = { solvedCount: number, topTags: { tag: string, count: number }[] }
+
 type Sheet = {
   id: string;
   title: string;
@@ -44,7 +44,7 @@ const Study = () => {
   const navigate = useNavigate()
   const { toast } = useToast()
   
-  const [overview, setOverview] = useState<Overview>({ solvedCount: 0, topTags: [] })
+
   const [sheets, setSheets] = useState<Sheet[]>([])
   const [suggestions, setSuggestions] = useState<Suggestion[]>([])
   const [loading, setLoading] = useState(true)
@@ -56,19 +56,7 @@ const Study = () => {
     const fetchData = async () => {
       try {
         setLoading(true)
-        // Fetch Codeforces stats
-        const handle = user?.profile?.codeforces
-        if (handle) {
-          api.safeGet(`/integrations/codeforces/${encodeURIComponent(handle)}`).then((data) => {
-            const solved = data?.solvedProblems || []
-            const tagCounts: Record<string, number> = {}
-            for (const p of solved) {
-              for (const t of p.tags || []) tagCounts[t] = (tagCounts[t] || 0) + 1
-            }
-            const topTags = Object.entries(tagCounts).sort((a,b) => b[1]-a[1]).slice(0,8).map(([tag,count]) => ({ tag, count }))
-            setOverview({ solvedCount: data?.solvedCount || solved.length, topTags })
-          })
-        }
+
 
         const [sheetsData, aiData] = await Promise.all([
           api.safeGet(`/study/sheets?filter=${filter}`),
@@ -154,29 +142,7 @@ const Study = () => {
                 </div>
               </div>
 
-              {/* Topic Mastery */}
-              <div className="p-5 rounded-2xl bg-card border border-border/50">
-                <h3 className="font-semibold mb-4 flex items-center gap-2">
-                  <Target className="h-4 w-4 text-muted-foreground" /> Topic Mastery
-                </h3>
-                <div className="space-y-4">
-                  {overview.topTags.length === 0 ? (
-                    <div className="text-sm text-muted-foreground text-center py-4">
-                      Connect Codeforces to see topic stats.
-                    </div>
-                  ) : (
-                    overview.topTags.map((topic) => (
-                      <div key={topic.tag} className="space-y-1">
-                        <div className="flex justify-between text-xs">
-                          <span>{topic.tag}</span>
-                          <span className="text-muted-foreground">{topic.count}</span>
-                        </div>
-                        <Progress value={Math.min((topic.count / 50) * 100, 100)} className="h-1" />
-                      </div>
-                    ))
-                  )}
-                </div>
-              </div>
+
             </div>
 
             {/* Main Content */}
