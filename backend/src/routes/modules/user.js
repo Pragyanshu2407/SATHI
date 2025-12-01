@@ -28,6 +28,8 @@ userRouter.get('/me', requireAuth, async (req, res) => {
   res.json({ user })
 })
 
+const { fetchStatsForUser } = require('../../jobs/fetchStats')
+
 userRouter.put('/me', requireAuth, async (req, res) => {
   const schema = z.object({
     displayName: z.string().min(1).optional(),
@@ -93,6 +95,12 @@ userRouter.put('/me', requireAuth, async (req, res) => {
       create: { userId: req.userId, ...profileUpdate }
     })
   }
+  
+  // Trigger stats update if handles changed
+  if (data.handles) {
+    fetchStatsForUser(req.userId).catch(e => console.error('Background stats update failed:', e))
+  }
+
   const user = await prisma.user.findUnique({ where: { id: req.userId }, include: { profile: true } })
   res.json({ user })
 })
@@ -108,47 +116,7 @@ userRouter.post('/me/toggle', requireAuth, async (req, res) => {
 
 userRouter.post('/me/refresh-stats', requireAuth, async (req, res) => {
   try {
-    const user = await prisma.user.findUnique({ where: { id: req.userId }, include: { profile: true } })
-    if (!user || !user.profile) return res.status(404).json({ error: 'profile_not_found' })
-
-    const p = user.profile
-    const tasks = []
-
-    const updateStat = async (platformName, scraperFn, handle) => {
-      try {
-        const data = await scraperFn(handle)
-        if (data) {
-          await prisma.platformStat.upsert({
-            where: { userId_platformName: { userId: user.id, platformName } },
-            update: {
-              username: handle,
-              problemsSolved: data.problemsSolved || 0,
-              currentRating: data.currentRating || null
-            },
-            create: {
-              userId: user.id,
-              platformName,
-              username: handle,
-              problemsSolved: data.problemsSolved || 0,
-              currentRating: data.currentRating || null
-            }
-          })
-        }
-      } catch (e) {
-        console.error(`Failed to refresh ${platformName} for ${user.username}:`, e)
-      }
-    }
-
-    if (p.codeforces) tasks.push(updateStat('CODEFORCES', scrapeCodeforces, p.codeforces))
-    if (p.leetcode) tasks.push(updateStat('LEETCODE', scrapeLeetcode, p.leetcode))
-    if (p.codechef) tasks.push(updateStat('CODECHEF', scrapeCodechef, p.codechef))
-    if (p.gfg) tasks.push(updateStat('GEEKSFORGEEKS', scrapeGfg, p.gfg))
-    if (p.atcoder) tasks.push(updateStat('ATCODER', scrapeAtCoder, p.atcoder))
-    if (p.hackerearth) tasks.push(updateStat('HACKEREARTH', scrapeHackerEarth, p.hackerearth))
-    if (p.code360) tasks.push(updateStat('CODE360', scrapeCodeStudio, p.code360))
-    if (p.coderbyte) tasks.push(updateStat('CODERBYTE', scrapeCoderbyte, p.coderbyte))
-
-    await Promise.all(tasks)
+    await fetchStatsForUser(req.userId)
     
     // Return updated user with stats
     const updatedUser = await prisma.user.findUnique({ 

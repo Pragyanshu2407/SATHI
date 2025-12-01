@@ -140,55 +140,36 @@ socialRouter.get('/users/:userId/following', requireAuth, async (req, res) => {
 socialRouter.get('/users/:userId/heatmap', requireAuth, async (req, res) => {
   const targetId = req.params.userId
   
-  // 1. Get user handles
-  const profile = await prisma.profile.findUnique({ 
-    where: { userId: targetId },
-    select: { 
-      leetcode: true,
-      codeforces: true,
-      codechef: true
-    }
+  // 1. Get user platform stats
+  const stats = await prisma.platformStat.findMany({
+    where: { userId: targetId }
   })
   
-  if (!profile) {
-    return res.json({ heatmap: {} })
-  }
-  
-  const { leetcode, codeforces, codechef } = profile
-  console.log(`Fetching heatmap for ${targetId}: LC=${leetcode}, CF=${codeforces}, CC=${codechef}`)
-  
-  // 2. Fetch data in parallel
-  const scraper = require('../../services/scraper')
-  const promises = []
-  
-  if (leetcode) promises.push(scraper.getLeetCodeHeatmap(leetcode))
-  else promises.push(Promise.resolve({}))
-    
-  if (codeforces) promises.push(scraper.getCodeforcesHeatmap(codeforces))
-  else promises.push(Promise.resolve({}))
-    
-  if (codechef) promises.push(scraper.getCodeChefHeatmap(codechef))
-  else promises.push(Promise.resolve({}))
-    
-  const [lcData, cfData, ccData] = await Promise.all(promises)
-  console.log(`Heatmap data: LC=${Object.keys(lcData).length}, CF=${Object.keys(cfData).length}, CC=${Object.keys(ccData).length}`)
-  
-  // 3. Aggregate
   const aggregated = {}
   
-  const merge = (data) => {
-    Object.entries(data).forEach(([ts, count]) => {
-      // LeetCode and my scraper return timestamps (seconds)
-      // Convert to YYYY-MM-DD
-      const date = new Date(parseInt(ts) * 1000)
-      const dateStr = date.toISOString().split('T')[0]
-      aggregated[dateStr] = (aggregated[dateStr] || 0) + count
-    })
-  }
-  
-  merge(lcData)
-  merge(cfData)
-  merge(ccData)
+  stats.forEach(stat => {
+    if (stat.submissionHistory) {
+      const history = stat.submissionHistory
+      Object.entries(history).forEach(([ts, count]) => {
+        // Ensure ts is a date string YYYY-MM-DD or convert if needed
+        // Scraper returns YYYY-MM-DD keys for CodeChef/Codeforces (converted)
+        // LeetCode returns unix timestamp string.
+        
+        // Let's normalize in scraper or here.
+        // Scraper for LC returns: { "1733097600": 3 }
+        // Scraper for CF returns: { "1733097600": 1 } (we changed it to match LC style)
+        // Scraper for CC returns: { "1733097600": 5 } (we changed it to match LC style)
+        
+        // So keys are unix timestamps (seconds) as strings.
+        // We need to convert to YYYY-MM-DD for the frontend heatmap component?
+        // Frontend expects: "2024-05-04": 5
+        
+        const date = new Date(parseInt(ts) * 1000)
+        const dateStr = date.toISOString().split('T')[0]
+        aggregated[dateStr] = (aggregated[dateStr] || 0) + (count || 0)
+      })
+    }
+  })
   
   res.json({ heatmap: aggregated })
 })

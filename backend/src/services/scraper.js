@@ -47,10 +47,13 @@ async function scrapeLeetcode(username) {
       solved = all ? all.count : 0
     }
     
+    const history = await getLeetCodeHeatmap(username)
+    
     return {
       username,
       problemsSolved: solved,
-      currentRating: cr?.rating ? Math.round(cr.rating) : null
+      currentRating: cr?.rating ? Math.round(cr.rating) : null,
+      submissionHistory: history
     }
   } catch (e) {
     return { username, problemsSolved: 0, currentRating: null }
@@ -78,7 +81,9 @@ async function scrapeCodeforces(username) {
       solved = unique.size
     }
 
-    return { username, problemsSolved: solved, currentRating: rating }
+    const history = await getCodeforcesHeatmap(username)
+
+    return { username, problemsSolved: solved, currentRating: rating, submissionHistory: history }
   } catch (e) {
     return { username, problemsSolved: 0, currentRating: null }
   }
@@ -100,7 +105,10 @@ async function scrapeCodechef(username) {
   const mSolved = html.match(/Fully\s*Solved[^\d]*(\d+)/i) || html.match(/Problems\s*Solved[^\d]*(\d+)/i) || html.match(/Total\s*Problems\s*Solved\s*:\s*(\d+)/i)
   if (mSolved) solved = parseInt(mSolved[1], 10)
 
-  return { username, problemsSolved: solved, currentRating: rating }
+  // Heatmap
+  const history = await getCodeChefHeatmap(username)
+
+  return { username, problemsSolved: solved, currentRating: rating, submissionHistory: history }
 }
 
 // 4. HackerEarth

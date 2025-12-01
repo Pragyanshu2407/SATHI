@@ -82,6 +82,7 @@ model PlatformStat {
   username       String
   problemsSolved Int      @default(0)
   currentRating  Int?
+  submissionHistory Json?
   lastUpdatedAt  DateTime @updatedAt
   user           User     @relation(fields: [userId], references: [id])
 

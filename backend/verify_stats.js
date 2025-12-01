@@ -1,0 +1,37 @@
+const { fetchStatsForUser } = require('./src/jobs/fetchStats');
+const { prisma } = require('./src/db/client');
+
+async function verify() {
+  const username = 'snehilsr91';
+  console.log(`Verifying stats refresh for: ${username}`);
+  
+  try {
+    const user = await prisma.user.findFirst({ where: { username } });
+    if (!user) {
+      console.log('User not found');
+      return;
+    }
+    
+    console.log('Triggering fetchStatsForUser...');
+    await fetchStatsForUser(user.id);
+    
+    console.log('Checking PlatformStat...');
+    const stats = await prisma.platformStat.findMany({ where: { userId: user.id } });
+    
+    stats.forEach(s => {
+      console.log(`Platform: ${s.platformName}`);
+      console.log(`Solved: ${s.problemsSolved}`);
+      console.log(`Has History: ${!!s.submissionHistory}`);
+      if (s.submissionHistory) {
+        console.log('History Keys:', Object.keys(s.submissionHistory).length);
+      }
+    });
+    
+  } catch (error) {
+    console.error('Error:', error);
+  } finally {
+    await prisma.$disconnect();
+  }
+}
+
+verify();

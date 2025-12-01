@@ -169,26 +169,6 @@ const Profile = () => {
       ].filter(v => typeof v === 'number' && isFinite(v)) as number[]
       let total = overrides.reduce((a, b) => a + (b || 0), 0)
       
-      // If we have platformStats, we shouldn't need to fetch manually, but keeping as fallback
-      // ... (rest of the old logic omitted for brevity as we prefer platformStats)
-      // Actually, let's keep the old logic as a fallback if platformStats is empty/missing
-      
-      const tasks: Array<Promise<number>> = []
-      const addFetch = (path?: string) => {
-        if (!path) return
-        tasks.push(api.safeGet(path).then((d) => (Number.isFinite(d?.solvedCount) ? d.solvedCount : 0)).catch(() => 0))
-      }
-      if (typeof p.codeforcesSolved !== 'number' && p.codeforces) addFetch(`/integrations/codeforces/${encodeURIComponent(p.codeforces)}`)
-      if (typeof p.leetcodeSolved !== 'number' && p.leetcode) addFetch(`/integrations/leetcode/${encodeURIComponent(p.leetcode)}`)
-      if (typeof p.codechefSolved !== 'number' && p.codechef) addFetch(`/integrations/codechef/${encodeURIComponent(p.codechef)}`)
-      if (typeof p.gfgSolved !== 'number' && p.gfg) addFetch(`/integrations/gfg/${encodeURIComponent(p.gfg)}`)
-      if (typeof p.code360Solved !== 'number' && p.code360) addFetch(`/integrations/code360/${encodeURIComponent(p.code360)}`)
-      if (typeof p.hackerearthSolved !== 'number' && p.hackerearth) addFetch(`/integrations/hackerearth/${encodeURIComponent(p.hackerearth)}`)
-      if (typeof p.coderbyteSolved !== 'number' && p.coderbyte) addFetch(`/integrations/coderbyte/${encodeURIComponent(p.coderbyte)}`)
-      if (tasks.length) {
-        const vals = await Promise.all(tasks)
-        total += vals.reduce((a, b) => a + (b || 0), 0)
-      }
       setProblemsTotal(total)
     }
     sum()
