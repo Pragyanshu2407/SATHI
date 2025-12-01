@@ -16,8 +16,8 @@ model User {
   avatarUrl    String?
   createdAt    DateTime               @default(now())
   updatedAt    DateTime               @updatedAt
-  followers    Follow[]               @relation("followers")
-  following    Follow[]               @relation("following")
+  followers    Follow[]               @relation("following")
+  following    Follow[]               @relation("followers")
   messages     Message[]              @relation("messageSender")
   posts        Post[]
   profile      Profile?
