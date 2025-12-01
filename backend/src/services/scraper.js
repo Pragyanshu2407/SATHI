@@ -49,11 +49,44 @@ async function scrapeLeetcode(username) {
     
     const history = await getLeetCodeHeatmap(username)
     
+    // Recent Activity
+    let recentActivity = []
+    if (u?.submitStats?.acSubmissionNum) {
+        // We can't get recent submissions from the previous query easily without another query or field
+        // But we can try to get it if available in matchedUser
+        // Actually, let's add a separate query or update the existing one if possible.
+        // The 'getUserProfile' query usually has recentSubmissionList
+    }
+    
+    // Let's do a separate quick fetch for recent submissions if needed, or just use what we have.
+    // We need a new query for recent submissions
+    const recentQuery = `query getRecent($username: String!) { recentAcSubmissionList(username: $username, limit: 5) { title titleSlug timestamp } }`
+    try {
+        const rResp = await fetch('https://leetcode.com/graphql', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...headers },
+            body: JSON.stringify({ query: recentQuery, variables: { username } })
+        })
+        const rData = await rResp.json()
+        if (rData?.data?.recentAcSubmissionList) {
+            recentActivity = rData.data.recentAcSubmissionList.map(s => ({
+                title: s.title,
+                titleSlug: s.titleSlug,
+                timestamp: s.timestamp,
+                platform: 'LeetCode',
+                type: 'Accepted'
+            }))
+        }
+    } catch (e) {
+        // ignore
+    }
+
     return {
       username,
       problemsSolved: solved,
       currentRating: cr?.rating ? Math.round(cr.rating) : null,
-      submissionHistory: history
+      submissionHistory: history,
+      recentActivity
     }
   } catch (e) {
     return { username, problemsSolved: 0, currentRating: null }
@@ -83,7 +116,27 @@ async function scrapeCodeforces(username) {
 
     const history = await getCodeforcesHeatmap(username)
 
-    return { username, problemsSolved: solved, currentRating: rating, submissionHistory: history }
+    // Recent Activity (already fetched in getCodeforcesHeatmap but we didn't return it)
+    // Let's just fetch it again or refactor. 
+    // getCodeforcesHeatmap calls user.status. We can reuse that logic if we refactor, but for now let's just do it here or inside getCodeforcesHeatmap?
+    // Better to do it here to keep getCodeforcesHeatmap focused.
+    // Actually, we can just call the API again, it's cheap.
+    
+    let recentActivity = []
+    try {
+        const rResp = await fetch(`https://codeforces.com/api/user.status?handle=${encodeURIComponent(username)}&from=1&count=5`)
+        const rData = await rResp.json()
+        if (rData.status === 'OK') {
+            recentActivity = rData.result.map(s => ({
+                title: `${s.problem.index}. ${s.problem.name}`,
+                timestamp: s.creationTimeSeconds,
+                platform: 'Codeforces',
+                type: s.verdict === 'OK' ? 'Accepted' : 'Participated' // Simplified
+            }))
+        }
+    } catch (e) {}
+
+    return { username, problemsSolved: solved, currentRating: rating, submissionHistory: history, recentActivity }
   } catch (e) {
     return { username, problemsSolved: 0, currentRating: null }
   }

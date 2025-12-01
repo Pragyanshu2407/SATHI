@@ -25,6 +25,10 @@ async function verify() {
       if (s.submissionHistory) {
         console.log('History Keys:', Object.keys(s.submissionHistory).length);
       }
+      console.log(`Has Recent Activity: ${!!s.recentActivity}`);
+      if (s.recentActivity) {
+        console.log('Recent Activity Items:', Array.isArray(s.recentActivity) ? s.recentActivity.length : 'Not an array');
+      }
     });
     
   } catch (error) {

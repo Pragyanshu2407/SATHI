@@ -721,13 +721,92 @@ const Profile = () => {
               icon={<Activity className="h-5 w-5" />}
             >
               <div className="space-y-3">
-                {recent.length === 0 && <div className="text-muted-foreground text-sm">No recent posts</div>}
-                {recent.map((a) => (
-                  <div key={a.id} className="flex items-center justify-between py-2 border-b border-border/50 last:border-0">
-                    <div className="text-sm font-medium max-w-md truncate">{a.content}</div>
-                    <div className="text-xs text-muted-foreground">{new Date(a.createdAt).toLocaleString()}</div>
-                  </div>
-                ))}
+                {(() => {
+                  // Merge posts and platform activity
+                  const activities: Array<{
+                    id: string, 
+                    type: 'post' | 'submission', 
+                    title: string, 
+                    platform?: string, 
+                    timestamp: number,
+                    badge?: string
+                  }> = []
+
+                  // Add posts
+                  recent.forEach(p => {
+                    activities.push({
+                      id: `post-${p.id}`,
+                      type: 'post',
+                      title: p.content,
+                      platform: 'Sathi',
+                      timestamp: new Date(p.createdAt).getTime(),
+                      badge: 'Post'
+                    })
+                  })
+
+                  // Add platform activity
+                  if (viewUser?.platformStats) {
+                    viewUser.platformStats.forEach((stat: any) => {
+                      if (stat.recentActivity && Array.isArray(stat.recentActivity)) {
+                        stat.recentActivity.forEach((act: any) => {
+                          // act: { title, timestamp (seconds or ms), platform, type }
+                          // LeetCode/CF timestamps are in seconds usually, need to check scraper
+                          // LeetCode: timestamp is string seconds? "173..."
+                          // Codeforces: creationTimeSeconds (number)
+                          
+                          let ts = Number(act.timestamp)
+                          if (ts < 10000000000) ts *= 1000 // Convert seconds to ms
+                          
+                          activities.push({
+                            id: `${stat.platformName}-${act.title}-${ts}`,
+                            type: 'submission',
+                            title: act.title,
+                            platform: stat.platformName, // e.g. LEETCODE
+                            timestamp: ts,
+                            badge: act.type || 'Solved'
+                          })
+                        })
+                      }
+                    })
+                  }
+
+                  // Sort desc
+                  activities.sort((a, b) => b.timestamp - a.timestamp)
+                  
+                  // Take top 6
+                  const top = activities.slice(0, 6)
+
+                  if (top.length === 0) return <div className="text-muted-foreground text-sm">No recent activity</div>
+
+                  return top.map((item) => (
+                    <div key={item.id} className="flex items-center justify-between py-2 border-b border-border/50 last:border-0">
+                      <div className="flex flex-col gap-0.5 max-w-[70%]">
+                        <span className="text-sm font-medium truncate" title={item.title}>{item.title}</span>
+                        <span className="text-xs text-muted-foreground capitalize">
+                          {item.platform?.toLowerCase()}
+                        </span>
+                      </div>
+                      <div className="flex flex-col items-end gap-1">
+                        <Badge variant={item.type === 'post' ? 'secondary' : 'outline'} className={cn(
+                          "text-[10px] h-5 px-1.5 font-normal",
+                          item.badge === 'Accepted' ? "border-green-500/30 text-green-500" : 
+                          item.badge === 'Participated' ? "border-blue-500/30 text-blue-500" : ""
+                        )}>
+                          {item.badge}
+                        </Badge>
+                        <span className="text-[10px] text-muted-foreground">
+                          {(() => {
+                             const diff = (Date.now() - item.timestamp) / 1000
+                             if (diff < 60) return 'Just now'
+                             if (diff < 3600) return `${Math.floor(diff/60)}m ago`
+                             if (diff < 86400) return `${Math.floor(diff/3600)}h ago`
+                             return `${Math.floor(diff/86400)}d ago`
+                          })()}
+                        </span>
+                      </div>
+                    </div>
+                  ))
+                })()}
               </div>
             </BentoCard>
           </div>
