@@ -32,13 +32,12 @@ userRouter.put('/me', requireAuth, async (req, res) => {
   const schema = z.object({
     displayName: z.string().min(1).optional(),
     bio: z.string().max(1000).optional(),
-    avatarUrl: z.string().optional(),
+    avatarUrl: z.string().nullable().optional(),
     website: z.string().url().optional(),
     handles: z.object({
       codeforces: z.string().optional(),
       codechef: z.string().optional(),
       leetcode: z.string().optional(),
-      atcoder: z.string().optional(),
       atcoder: z.string().optional(),
       hackerearth: z.string().optional(),
       gfg: z.string().optional(),
@@ -57,7 +56,6 @@ userRouter.put('/me', requireAuth, async (req, res) => {
       codeforces: z.number().int().nonnegative().optional(),
       leetcode: z.number().int().nonnegative().optional(),
       codechef: z.number().int().nonnegative().optional(),
-      gfg: z.number().int().nonnegative().optional(),
       gfg: z.number().int().nonnegative().optional(),
       code360: z.number().int().nonnegative().optional(),
       hackerearth: z.number().int().nonnegative().optional(),
@@ -89,7 +87,11 @@ userRouter.put('/me', requireAuth, async (req, res) => {
     if (typeof data.solved.coderbyte === 'number') profileUpdate.coderbyteSolved = data.solved.coderbyte
   }
   if (Object.keys(profileUpdate).length > 0) {
-    await prisma.profile.update({ where: { userId: req.userId }, data: profileUpdate })
+    await prisma.profile.upsert({
+      where: { userId: req.userId },
+      update: profileUpdate,
+      create: { userId: req.userId, ...profileUpdate }
+    })
   }
   const user = await prisma.user.findUnique({ where: { id: req.userId }, include: { profile: true } })
   res.json({ user })

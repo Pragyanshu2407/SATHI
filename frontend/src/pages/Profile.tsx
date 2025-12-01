@@ -390,17 +390,17 @@ const Profile = () => {
                         return undefined
                       })()
                       const handles: any = {}
-                      if (codeforces?.trim()) handles.codeforces = codeforces.trim()
-                      if (codechef?.trim()) handles.codechef = codechef.trim()
-                      if (leetcode?.trim()) handles.leetcode = leetcode.trim()
-                      if (atcoder?.trim()) handles.atcoder = atcoder.trim()
-                      if (hackerearth?.trim()) handles.hackerearth = hackerearth.trim()
-                      if (gfg?.trim()) handles.gfg = gfg.trim()
-                      if (code360?.trim()) handles.code360 = code360.trim()
-                      if (coderbyte?.trim()) handles.coderbyte = coderbyte.trim()
-                      if (github?.trim()) handles.github = github.trim()
-                      if (linkedin?.trim()) handles.linkedin = linkedin.trim()
-                      if (twitter?.trim()) handles.twitter = twitter.trim()
+                      if (codeforces !== undefined) handles.codeforces = codeforces.trim()
+                      if (codechef !== undefined) handles.codechef = codechef.trim()
+                      if (leetcode !== undefined) handles.leetcode = leetcode.trim()
+                      if (atcoder !== undefined) handles.atcoder = atcoder.trim()
+                      if (hackerearth !== undefined) handles.hackerearth = hackerearth.trim()
+                      if (gfg !== undefined) handles.gfg = gfg.trim()
+                      if (code360 !== undefined) handles.code360 = code360.trim()
+                      if (coderbyte !== undefined) handles.coderbyte = coderbyte.trim()
+                      if (github !== undefined) handles.github = github.trim()
+                      if (linkedin !== undefined) handles.linkedin = linkedin.trim()
+                      if (twitter !== undefined) handles.twitter = twitter.trim()
                       const solved: any = {}
                       const body: any = {
                         displayName: displayName?.trim() || undefined,

@@ -1,23 +1,30 @@
-const PRIMARY = import.meta.env.VITE_API_URL || 'http://localhost:4000/api'
-const FALLBACK = 'http://localhost:4001/api'
+const PRIMARY = import.meta.env.VITE_API_URL || 'http://127.0.0.1:4000/api'
+const FALLBACKS = ['http://127.0.0.1:4001/api', 'http://127.0.0.1:4002/api', 'http://127.0.0.1:4003/api']
+
 const withFallback = async (fn: (base: string) => Promise<Response>) => {
+  // Try primary
   try {
     const res = await fn(PRIMARY)
     if (res.ok) return res
+  } catch (e) {
+    // ignore
+  }
+
+  // Try fallbacks
+  for (const base of FALLBACKS) {
     try {
-      const res2 = await fn(FALLBACK)
-      if (res2.ok) return res2
-      return res
-    } catch {
-      return res
+      const res = await fn(base)
+      if (res.ok) return res
+    } catch (e) {
+      // ignore
     }
-  } catch {
-    try {
-      const res2 = await fn(FALLBACK)
-      return res2
-    } catch {
-      throw new Error('fetch_failed')
-    }
+  }
+
+  // If all failed, try primary again to return the actual error
+  try {
+    return await fn(PRIMARY)
+  } catch (e) {
+    throw new Error('fetch_failed')
   }
 }
 
@@ -31,23 +38,11 @@ export const api = {
   },
   async safeGet(path: string) {
     try {
-      const res1 = await fetch(`${PRIMARY}${path}`, { headers: { Authorization: `Bearer ${getToken()}` } })
-      if (res1.ok) return res1.json()
-      try {
-        const res2 = await fetch(`${FALLBACK}${path}`, { headers: { Authorization: `Bearer ${getToken()}` } })
-        if (res2.ok) return res2.json()
-        return null
-      } catch {
-        return null
-      }
+      const res = await withFallback((base) => fetch(`${base}${path}`, { headers: { Authorization: `Bearer ${getToken()}` } }))
+      if (res.ok) return res.json()
+      return null
     } catch {
-      try {
-        const res2 = await fetch(`${FALLBACK}${path}`, { headers: { Authorization: `Bearer ${getToken()}` } })
-        if (res2.ok) return res2.json()
-        return null
-      } catch {
-        return null
-      }
+      return null
     }
   },
   async post(path: string, body?: Record<string, unknown>) {
@@ -61,19 +56,12 @@ export const api = {
   },
   async safePost(path: string, body?: Record<string, unknown>) {
     try {
-      const res1 = await fetch(`${PRIMARY}${path}`, {
+      const res = await withFallback((base) => fetch(`${base}${path}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
         body: body ? JSON.stringify(body) : undefined
-      })
-      if (res1.ok) return await res1.json()
-      try {
-        const res2 = await fetch(`${FALLBACK}${path}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
-          body: body ? JSON.stringify(body) : undefined
-        })
-        if (res2.ok) return await res2.json()
-        return null
-      } catch { return null }
+      }))
+      if (res.ok) return await res.json()
+      return null
     } catch { return null }
   },
   async put(path: string, body?: Record<string, unknown>) {
