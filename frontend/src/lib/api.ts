@@ -83,10 +83,7 @@ export const api = {
   }
 }
 
-export const oauth = {
-  github: () => { window.location.href = `${PRIMARY.replace('/api','')}/auth/github?redirect=${encodeURIComponent(window.location.origin)}` },
-  google: () => { window.location.href = `${PRIMARY.replace('/api','')}/auth/google?redirect=${encodeURIComponent(window.location.origin)}` }
-}
+
 
 export const setToken = (t: string) => localStorage.setItem('token', t)
 export const clearToken = () => localStorage.removeItem('token')

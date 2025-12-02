@@ -7,8 +7,7 @@ const path = require('path')
 const { env } = require('./config/env')
 const { router } = require('./routes')
 const { authRouter } = require('./routes/modules/auth')
-const passport = require('passport')
-require('./security/passport')
+
 
 const createApp = () => {
   const app = express()
@@ -18,7 +17,7 @@ const createApp = () => {
   app.use(express.urlencoded({ extended: true }))
   app.use(cookieParser())
   app.use(morgan('tiny'))
-  app.use(passport.initialize())
+
   app.use('/assets', express.static(path.join(__dirname, '../assets')))
   app.use('/api', router)
   app.use('/auth', authRouter)

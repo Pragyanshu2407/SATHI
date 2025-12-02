@@ -5,8 +5,7 @@ const jwt = require('jsonwebtoken')
 const { prisma } = require('../../db/client')
 const { env } = require('../../config/env')
 const { requireAuth } = require('../../security/auth')
-const passport = require('passport')
-const { oauthEnabled } = require('../../security/passport')
+
 const fs = require('fs')
 const path = require('path')
 
@@ -84,52 +83,6 @@ authRouter.get('/me', requireAuth, async (req, res) => {
 
 authRouter.post('/logout', (req, res) => { res.json({ ok: true }) })
 
-authRouter.get('/google', (req, res, next) => {
-  if (!oauthEnabled.google) return res.status(501).json({ error: 'oauth_disabled' })
-  const redirect = (req.query.redirect || '').toString()
-  if (redirect) res.cookie('return_to', redirect, { httpOnly: false })
-  return (passport.authenticate('google', { scope: ['profile', 'email'], session: false }))(req, res, next)
-})
-authRouter.get('/google/callback', (req, res, next) => {
-  return passport.authenticate('google', { session: false }, (err, user) => {
-    const returnTo = req.cookies.return_to || env.corsOrigin[0]
-    const redirectUrl = new URL(returnTo)
-    if (err || !user) {
-      redirectUrl.hash = `error=oauth_failed`
-      return res.redirect(redirectUrl.toString())
-    }
-    const token = jwt.sign({ sub: user.id }, env.jwtSecret, { expiresIn: '7d' })
-    const needUsername = user && user.oauthNew ? 'needUsername=1' : ''
-    redirectUrl.hash = `token=${encodeURIComponent(token)}${needUsername ? '&'+needUsername : ''}`
-    return res.redirect(redirectUrl.toString())
-  })(req, res, next)
-})
 
-authRouter.get('/failure', (req, res) => {
-  const redirectUrl = new URL(req.cookies.return_to || env.corsOrigin[0])
-  redirectUrl.searchParams.set('error', 'oauth_failed')
-  res.redirect(redirectUrl.toString())
-})
-
-authRouter.get('/github', (req, res, next) => {
-  if (!oauthEnabled.github) return res.status(501).json({ error: 'oauth_disabled' })
-  const redirect = (req.query.redirect || '').toString()
-  if (redirect) res.cookie('return_to', redirect, { httpOnly: false })
-  return (passport.authenticate('github', { scope: ['user:email'], session: false }))(req, res, next)
-})
-authRouter.get('/github/callback', (req, res, next) => {
-  return passport.authenticate('github', { session: false }, (err, user) => {
-    const returnTo = req.cookies.return_to || env.corsOrigin[0]
-    const redirectUrl = new URL(returnTo)
-    if (err || !user) {
-      redirectUrl.hash = `error=oauth_failed`
-      return res.redirect(redirectUrl.toString())
-    }
-    const token = jwt.sign({ sub: user.id }, env.jwtSecret, { expiresIn: '7d' })
-    const needUsername = user && user.oauthNew ? 'needUsername=1' : ''
-    redirectUrl.hash = `token=${encodeURIComponent(token)}${needUsername ? '&'+needUsername : ''}`
-    return res.redirect(redirectUrl.toString())
-  })(req, res, next)
-})
 
 module.exports = { authRouter }
